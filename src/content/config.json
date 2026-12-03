@@ -1,0 +1,57 @@
+{
+  "enabled": {
+    "hero": true,
+    "about_me": true,
+    "featured_projects": true,
+    "project_library": true,
+    "core_capabilities": true,
+    "technical_stack": true,
+    "automation_lab": true,
+    "services": true,
+    "methodology": true,
+    "experience": false,
+    "education": false,
+    "certifications": false,
+    "resources": false,
+    "testimonials": false,
+    "articles": false,
+    "contact": true
+  },
+  "navigation": [
+    {
+      "label": "Home",
+      "target": "hero",
+      "enabled": true
+    },
+    {
+      "label": "Projects",
+      "target": "featured_projects",
+      "enabled": true
+    },
+    {
+      "label": "Lab",
+      "target": "automation_lab",
+      "enabled": true
+    },
+    {
+      "label": "Expertise",
+      "target": "core_capabilities",
+      "enabled": true
+    },
+    {
+      "label": "About",
+      "target": "about_me",
+      "enabled": true
+    },
+    {
+      "label": "Resources",
+      "target": "resources",
+      "enabled": true
+    },
+    {
+      "label": "Contact",
+      "target": "contact",
+      "enabled": true
+    }
+  ]
+}

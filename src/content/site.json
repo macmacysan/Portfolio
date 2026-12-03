@@ -1,0 +1,53 @@
+{
+  "brand": "Signalform",
+  "role": "AI AUTOMATION SPECIALIST",
+  "title": ["Automation", "by design."],
+  "intro": "A working portfolio template for exploring intelligent workflows, agent systems, and the engineering behind them.",
+  "about": "Placeholder biography. Introduce your practice, the problems you care about, and how you approach automation.",
+  "contact": "Prepare a local message draft. This template does not send messages.",
+  "demos": [
+    {
+      "name": "Signal routing",
+      "steps": [
+        ["Capture", "Receive a sample event."],
+        ["Interpret", "Classify the event as a review request."],
+        ["Route", "Place the sample in the review queue."]
+      ]
+    }
+  ],
+  "sections": {
+    "featured_projects": "Selected projects",
+    "automation_lab": "Automation lab",
+    "project_library": "Project library",
+    "about_me": "About",
+    "core_capabilities": "Core capabilities",
+    "technical_stack": "Technical stack",
+    "services": "Services",
+    "methodology": "Methodology",
+    "experience": "Experience",
+    "education": "Education",
+    "certifications": "Certifications",
+    "resources": "Resources",
+    "testimonials": "Testimonials",
+    "articles": "Articles",
+    "contact": "Contact"
+  },
+  "lists": {
+    "core_capabilities": ["Workflow design", "Agent orchestration"],
+    "technical_stack": ["Example language · Python", "Example format · JSON"],
+    "services": ["Example service · Workflow mapping"],
+    "methodology": [
+      "Map the process",
+      "Prototype a workflow",
+      "Review the output"
+    ],
+    "experience": [],
+    "education": [],
+    "certifications": [],
+    "resources": [],
+    "testimonials": [],
+    "articles": []
+  },
+  "contentLabel": "Template preview / Sample content",
+  "contactEmail": ""
+}

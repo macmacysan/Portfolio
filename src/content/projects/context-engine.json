@@ -1,0 +1,8 @@
+{
+  "title": "Context engine",
+  "category": "Knowledge systems",
+  "summary": "A sample retrieval workflow for organizing reference material.",
+  "order": 2,
+  "featured": true,
+  "figure": "orbit"
+}

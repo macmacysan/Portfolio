@@ -1,0 +1,8 @@
+{
+  "title": "Review loop",
+  "category": "Human in the loop",
+  "summary": "A sample approval sequence with an explicit human checkpoint.",
+  "order": 3,
+  "featured": true,
+  "figure": "grid"
+}
