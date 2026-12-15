@@ -1,0 +1,45 @@
+{
+  "title": "Example project",
+  "category": "Event orchestration",
+  "summary": "A simulated intake flow that classifies incoming signals and routes them for review.",
+  "order": 1,
+  "featured": true,
+  "figure": "wave",
+  "publication": "sample",
+  "status": "Prototype",
+  "classification": "Example design",
+  "complexity": "Example classification",
+  "technologies": ["Example technology"],
+  "integrations": ["Example integration"],
+  "cover": {
+    "src": "/media/cover.webp",
+    "alt": "Example cover"
+  },
+  "screenshots": [
+    {
+      "src": "/media/screenshot.webp",
+      "alt": "Example interface"
+    }
+  ],
+  "diagrams": [
+    {
+      "src": "/media/architecture.svg",
+      "alt": "Example architecture"
+    }
+  ],
+  "videos": [
+    {
+      "label": "Watch walkthrough",
+      "url": "https://example.org/video"
+    }
+  ],
+  "github": "https://example.org/repository",
+  "demo": "https://example.org/demo",
+  "documentation": "https://example.org/docs",
+  "workflows": [
+    {
+      "label": "Example workflow",
+      "url": "/downloads/example.json"
+    }
+  ]
+}

@@ -53,5 +53,6 @@
       "target": "contact",
       "enabled": true
     }
-  ]
+  ],
+  "publishingMode": "auto"
 }

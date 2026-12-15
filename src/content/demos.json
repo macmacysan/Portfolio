@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Signal routing",
+    "steps": [
+      ["Capture", "Receive a sample event."],
+      ["Interpret", "Classify the event as a review request."],
+      ["Route", "Place the sample in the review queue."]
+    ],
+    "kind": "simulation",
+    "publication": "sample"
+  }
+]

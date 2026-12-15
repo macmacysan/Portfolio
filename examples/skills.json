@@ -1,0 +1,11 @@
+[
+  {
+    "publication": "sample",
+    "name": "Example technology",
+    "category": "Example category",
+    "description": "[Describe use]",
+    "proficiency": "[Verified classification]",
+    "icon": "/media/technology.svg",
+    "relatedProjects": ["signal-router"]
+  }
+]

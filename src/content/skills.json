@@ -1,0 +1,13 @@
+[
+  {
+    "publication": "sample",
+    "name": "Python",
+    "category": "Example language",
+    "relatedProjects": ["signal-router"]
+  },
+  {
+    "publication": "sample",
+    "name": "JSON",
+    "category": "Example format"
+  }
+]

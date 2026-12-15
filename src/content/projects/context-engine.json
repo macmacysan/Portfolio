@@ -4,5 +4,8 @@
   "summary": "A sample retrieval workflow for organizing reference material.",
   "order": 2,
   "featured": true,
-  "figure": "orbit"
+  "figure": "orbit",
+  "publication": "sample",
+  "status": "Concept",
+  "classification": "Example design"
 }

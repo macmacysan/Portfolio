@@ -1,31 +1,8 @@
-import site from "./content/site.json";
+import data from "virtual:portfolio";
 import config from "./content/config.json";
-export { site, config };
+export { config };
+export const { site, profile, projects, skills, demos } = data;
 export type Section = keyof typeof config.enabled;
-export type Project = {
-  title: string;
-  category: string;
-  summary: string;
-  order: number;
-  featured: boolean;
-  figure: string;
-};
-const metadata = import.meta.glob<Project>("./content/projects/*.json", {
-  eager: true,
-  import: "default",
-});
-const bodies = import.meta.glob<string>("./content/projects/*.md", {
-  eager: true,
-  query: "?raw",
-  import: "default",
-});
-export const projects = Object.entries(metadata)
-  .map(([path, project]) => ({
-    ...project,
-    slug: path.split("/").pop()!.replace(".json", ""),
-    body: bodies[path.replace(/\.json$/, ".md")],
-  }))
-  .sort((a, b) => a.order - b.order);
 export function visible(key: Section) {
   if (!config.enabled[key]) return false;
   switch (key) {
@@ -36,12 +13,25 @@ export function visible(key: Section) {
     case "project_library":
       return projects.length > 0;
     case "about_me":
-      return Boolean(site.about.trim());
+      return (
+        !!profile &&
+        Object.entries(profile).some(
+          ([k, v]) =>
+            k !== "publication" && (Array.isArray(v) ? v.length : !!v),
+        )
+      );
     case "automation_lab":
-      return site.demos.some((d) => d.steps.length);
+      return demos.length > 0;
+    case "technical_stack":
+      return skills.length > 0;
     case "contact":
-      return Boolean(site.contact.trim());
+      return !!site.contact;
     default:
-      return Boolean(site.lists[key].length);
+      return !!site.lists[key]?.length;
   }
+}
+export function accessibleProject(p: (typeof projects)[number]) {
+  return (
+    visible("project_library") || (p.featured && visible("featured_projects"))
+  );
 }

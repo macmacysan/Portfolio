@@ -1,0 +1,54 @@
+[
+  {
+    "kind": "simulation",
+    "steps": [["Read", "Inspect example input."]],
+    "name": "Example simulation",
+    "publication": "sample"
+  },
+  {
+    "kind": "workflow",
+    "steps": [
+      ["Input", "Inspect the input schema."],
+      ["Output", "Inspect the output schema."]
+    ],
+    "name": "Example workflow",
+    "publication": "sample"
+  },
+  {
+    "kind": "form",
+    "prompt": "Choose a sample input",
+    "choices": [
+      {
+        "label": "Review",
+        "result": "Sample queued for review."
+      }
+    ],
+    "name": "Example form",
+    "publication": "sample"
+  },
+  {
+    "kind": "chat",
+    "prompt": "Enter a sample message",
+    "replies": [
+      {
+        "keyword": "help",
+        "reply": "Use a sample request."
+      }
+    ],
+    "fallback": "No matching sample response.",
+    "name": "Example chat",
+    "publication": "sample"
+  },
+  {
+    "kind": "document",
+    "name": "Example document",
+    "publication": "sample"
+  },
+  {
+    "kind": "webhook",
+    "enabled": false,
+    "prompt": "Enter a request for the configured server",
+    "name": "Example webhook",
+    "publication": "sample"
+  }
+]

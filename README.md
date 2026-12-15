@@ -1,22 +1,38 @@
 # Signalform
 
-A static React, TypeScript, and Vite portfolio for an AI Automation Specialist. The violet signal field, project illustrations, and lab simulation are drawn locally. All seeded professional material is illustrative.
+A static React, TypeScript and Vite portfolio. The existing SVG signal field, responsive layout and section switches are shared across preview and published builds.
 
-## Run and deploy
+## Run and verify
 
-Use Node 22.12+ and npm. Run `npm ci`, then `npm run dev`. Run `npm run build` to validate content, type-check, and build into `dist/`. Use `npm run preview` to inspect the production bundle. Deploy the contents of `dist/` to a static web root. For subdirectory hosting, pass the deployment prefix to Vite with `--base` and use matching paths for downloads. Hash-based project links survive reloads without server rewrites.
+Use Node 22.12+ and npm. Run `npm ci` and `npm run dev`. Run `npm test` for the content checks, then `npm run build` for checks, TypeScript and the production bundle. Preview the build with `npm run preview`. Deploy `dist/` at a static web root. Project deep links use hashes and survive refreshes. For subdirectory hosting, configure Vite's base and prefix authored root-relative asset URLs accordingly.
 
-## Edit content
+## Publishing
 
-- **Identity and home.** Edit `src/content/site.json` for the brand, role, hero title lines, introduction, biography, template label, contact copy, and section headings. Update the initial browser title in `index.html` when rebranding.
-- **Visibility and navigation.** Edit `src/content/config.json`. The supplied switches control each section. Each navigation entry has its own label, target section key, and enabled flag. Empty collections and disabled sections disappear along with their navigation links. Reorder navigation entries or the section headings in `site.json` to change their order. The hero leads when enabled.
-- **Projects.** Add `src/content/projects/my-project.json` and `my-project.md`. Copy an existing pair. Use a unique lowercase, hyphenated slug. Metadata includes title, category, summary, numeric order, featured boolean, and figure style (wave, orbit, or grid). Both indexes and the `#/project/my-project` route derive from the files. The library lists all projects. When only the showcase is enabled, only featured cases are accessible. Markdown supports paragraphs and level-two headings separated by blank lines. HTML is rendered as text.
-- **Skills and other lists.** Add strings to the corresponding array under `lists` in `site.json`. Technical tools, capabilities, services, and methodology have separate arrays. For timeline entries, include the date and description in each string, ordered as they should appear. Enable experience, education, certifications, testimonials, and articles only when their content is ready.
-- **Demonstrations.** Append an object to `demos` with a unique name and an ordered array of `[step label, output description]` pairs. The lab supports manual inspection and step-by-step simulated execution. All output is deterministic and local. A live integration needs its own server-side credential handling and explicit live status.
-- **Downloads.** Place a file under `public/downloads/`. Add an object such as `{"label":"Workflow worksheet","file":"/downloads/worksheet.pdf"}` to `lists.resources`, then enable resources.
-- **Contact.** By default the form downloads a text draft locally. Set `contactEmail` to the intended public address and update the contact copy to enable a prefilled email draft in the visitor's mail app. Sending remains the visitor's action.
-- **New sections.** Add the key to the enabled map and section headings. For a text list, add a same-key array under `lists`. The default renderer picks it up automatically. For a new content shape, add its visibility predicate in `src/content.ts` and its renderer in `Body` in `src/main.tsx`. Add a navigation entry if desired.
-- **Design.** Global tokens and responsive layout live in `src/style.css`. The SVG figures use `src/Figure.module.css`. Reusable content components live in `src/components.tsx`.
+Set `publishingMode` in `src/content/config.json`. The default `auto` shows samples during development and includes only published records during a production build. `published` previews that restricted selection locally. `preview` deliberately includes all records, including in a template demonstration build. Rebuild after changing content.
 
-Before publishing, review every example, replace the placeholder copy and case studies with approved content, and update the template label. Keep unsupported credentials, results, and testimonials empty.
+Give every project, profile, demo, skill, resource or list entry a `publication` of `sample`, `placeholder` or `published`. Review the whole record, including its Markdown, attachments and links, before marking it published. The build validates records before filtering and supplies the browser with the selected dataset. Navigation, case routes, related-project links and section visibility use that dataset. Keep private or unreleased files outside `public/`: Vite copies that directory verbatim. Never store secrets in content.
 
+The brand, role, hero title lines, contact instructions, headings and navigation labels in the site/config files are public interface copy in all modes. `introPublication` controls the hero introduction. The template label appears in preview. Until professional content is approved, the default public build presents the hero and local contact draft form.
+
+## Authoring
+
+Runtime schemas in `content/schema.mjs` and their derived TypeScript models in `src/types.ts` define the formats. Copy records from `examples/` into the corresponding content file. Example media URLs illustrate paths; supply your own assets. Optional strings can be omitted or left empty. Omit missing media objects and incomplete links. Use root-relative asset paths and HTTPS external URLs.
+
+| Content | Where and how to edit |
+| --- | --- |
+| Profile | Edit `src/content/profile.json`. Populate verified name, portrait, title, tagline, biography, location, availability, résumé URL, email, LinkedIn, GitHub and labeled professional links. The About section hides empty fields. A visible email switches contact from local text download to a mail-app draft. Update the contact instructions when enabling email. |
+| Projects | Pair `src/content/projects/<slug>.json` with `<slug>.md`. Use lowercase hyphenated slugs. Metadata drives both indexes, deep links, search and sorting. Editorial order uses ascending numeric order and then slug. Category and status filters derive from visible records. Search covers title, summary, classification, category, status, technologies and integrations. |
+| Case studies | Use GitHub-flavored Markdown including headings, lists, code fences, tables and task lists. Raw HTML is escaped. Use root-relative or HTTPS links and images. Optional cover, screenshots and diagrams need descriptive alt text. Videos are labeled links. Workflow downloads should use local files. |
+| Skills | Append objects to `src/content/skills.json`. Name and publication are required. Optional category, icon, description, proficiency and related project slugs supply detail. Only accessible cases receive links. |
+| Lab | Append a discriminated demo record to `src/content/demos.json`. The six shapes in `examples/demos.json` cover step execution, workflow inspection, choice forms, keyword chat, local text-file word counts and webhooks. Names must be unique. |
+| Lists and resources | Use records in `site.json` under `lists`. Timeline and text records have text and publication. Download entries have label, file and publication. See `examples/list-entries.json`. |
+| Sections | Preserve the keys in `config.enabled`. Toggle sections and navigation items independently. Order section headings in `site.sections` and navigation in `config.navigation`. To add a list section, add its switch, heading, list and optional navigation entry. For a new data shape, extend the schema, loader, TypeScript model, visibility predicate and renderer. |
+| Design | Edit existing tokens and layout in `src/style.css`. The interactive SVG and its module styles live in `src/Figures.tsx` and `src/Figure.module.css`. |
+
+## Optional live integration
+
+The webhook demo remains offline until both `enabled: true` and a same-origin `/api/...` endpoint are supplied. It sends an explicit user submission as JSON `{"input":"..."}` via POST and expects JSON `{"reply":"..."}`. The response renders as text. Provision the endpoint yourself, with authentication, request limits and secrets handled server-side. No backend is needed for the other demo types. The document example processes a local plain-text file up to 1 MB. The chat example uses configured replies.
+
+## Dependencies
+
+Marked compiles Markdown and Zod validates authored JSON in the Vite content loader. Both are development dependencies. The browser receives the filtered content and rendered case studies.

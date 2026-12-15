@@ -3,18 +3,7 @@
   "role": "AI AUTOMATION SPECIALIST",
   "title": ["Automation", "by design."],
   "intro": "A working portfolio template for exploring intelligent workflows, agent systems, and the engineering behind them.",
-  "about": "Placeholder biography. Introduce your practice, the problems you care about, and how you approach automation.",
-  "contact": "Prepare a local message draft. This template does not send messages.",
-  "demos": [
-    {
-      "name": "Signal routing",
-      "steps": [
-        ["Capture", "Receive a sample event."],
-        ["Interpret", "Classify the event as a review request."],
-        ["Route", "Place the sample in the review queue."]
-      ]
-    }
-  ],
+  "contact": "Prepare a message draft to save locally.",
   "sections": {
     "featured_projects": "Selected projects",
     "automation_lab": "Automation lab",
@@ -33,13 +22,35 @@
     "contact": "Contact"
   },
   "lists": {
-    "core_capabilities": ["Workflow design", "Agent orchestration"],
-    "technical_stack": ["Example language · Python", "Example format · JSON"],
-    "services": ["Example service · Workflow mapping"],
+    "core_capabilities": [
+      {
+        "publication": "sample",
+        "text": "Workflow design"
+      },
+      {
+        "publication": "sample",
+        "text": "Agent orchestration"
+      }
+    ],
+    "services": [
+      {
+        "publication": "sample",
+        "text": "Example service · Workflow mapping"
+      }
+    ],
     "methodology": [
-      "Map the process",
-      "Prototype a workflow",
-      "Review the output"
+      {
+        "publication": "sample",
+        "text": "Map the process"
+      },
+      {
+        "publication": "sample",
+        "text": "Prototype a workflow"
+      },
+      {
+        "publication": "sample",
+        "text": "Review the output"
+      }
     ],
     "experience": [],
     "education": [],
@@ -49,5 +60,5 @@
     "articles": []
   },
   "contentLabel": "Template preview / Sample content",
-  "contactEmail": ""
+  "introPublication": "sample"
 }

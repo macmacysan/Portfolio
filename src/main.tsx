@@ -1,16 +1,18 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { site, config, projects, visible, type Section } from "./content";
 import {
-  Hero,
-  ProjectShowcase,
-  ProjectCaseStudy,
-  AgentDemo,
-  Skills,
-  Timeline,
-  Downloads,
-  ContactForm,
-} from "./components";
+  site,
+  config,
+  projects,
+  demos,
+  accessibleProject,
+  visible,
+  type Section,
+} from "./content";
+import { Hero, Skills, Timeline, Downloads, ContactForm } from "./components";
+import { ProjectShowcase, ProjectCaseStudy } from "./Projects";
+import { AgentDemo } from "./Lab";
+import { ProfessionalProfile, TechnicalSkills } from "./Profile";
 import "./style.css";
 function Header() {
   return (
@@ -47,7 +49,9 @@ function Body({ id }: { id: Exclude<Section, "hero"> }) {
     case "project_library":
       return <ProjectShowcase />;
     case "about_me":
-      return <p>{site.about}</p>;
+      return <ProfessionalProfile />;
+    case "technical_stack":
+      return <TechnicalSkills />;
     case "contact":
       return (
         <>
@@ -56,18 +60,16 @@ function Body({ id }: { id: Exclude<Section, "hero"> }) {
         </>
       );
     case "automation_lab":
-      return site.demos
-        .filter((d) => d.steps.length)
-        .map((d) => <AgentDemo key={d.name} demo={d} />);
+      return demos.map((d) => <AgentDemo key={d.name} demo={d} />);
     case "resources":
       return <Downloads items={site.lists.resources} />;
     case "experience":
     case "education":
     case "certifications":
     case "methodology":
-      return <Timeline items={site.lists[id]} />;
+      return <Timeline items={site.lists[id].map((r) => r.text)} />;
     default:
-      return <Skills items={site.lists[id]} />;
+      return <Skills items={site.lists[id].map((r) => r.text)} />;
   }
 }
 const order = Object.keys(site.sections) as (keyof typeof site.sections)[];
@@ -80,10 +82,7 @@ function App() {
   }, []);
   const detail = hash.startsWith("#/project/");
   const project = projects.find(
-    (p) =>
-      p.slug === hash.slice(10) &&
-      (visible("project_library") ||
-        (p.featured && visible("featured_projects"))),
+    (p) => p.slug === hash.slice(10) && accessibleProject(p),
   );
   useEffect(() => {
     if (detail || !hash) window.scrollTo(0, 0);
@@ -122,7 +121,7 @@ function App() {
               <section className="section" id={id} key={id}>
                 <div className="sectionHead">
                   <div>
-                    {id === "featured_projects" && (
+                    {site.contentLabel && id === "featured_projects" && (
                       <small className="sampleLabel">{site.contentLabel}</small>
                     )}
                     <h2>{site.sections[id]}</h2>
@@ -139,7 +138,7 @@ function App() {
       </main>
       <footer>
         {site.brand}
-        <small>{site.contentLabel}</small>
+        {site.contentLabel && <small>{site.contentLabel}</small>}
       </footer>
     </div>
   );

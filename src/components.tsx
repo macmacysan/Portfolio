@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { projects, site, visible } from "./content";
-import { SignalFigure, ProjectFigure } from "./Figures";
+import { profile, site, visible } from "./content";
+import { SignalFigure } from "./Figures";
 export function Hero() {
   return (
     <section id="hero" className="hero">
@@ -15,7 +15,7 @@ export function Hero() {
             </span>
           ))}
         </h1>
-        <p className="intro">{site.intro}</p>
+        {site.intro && <p className="intro">{site.intro}</p>}
         <div className="actions">
           {visible("featured_projects") && (
             <a className="primary" href="#featured_projects">
@@ -33,62 +33,7 @@ export function Hero() {
     </section>
   );
 }
-export function ProjectShowcase({ featured = false }: { featured?: boolean }) {
-  return (
-    <div>
-      {projects
-        .filter((p) => !featured || p.featured)
-        .map((p, i) => (
-          <a className="project" href={"#/project/" + p.slug} key={p.slug}>
-            <span className="index">{String(i + 1).padStart(2, "0")} /</span>
-            {featured && (
-              <div className="thumbnail">
-                <ProjectFigure kind={p.figure} />
-              </div>
-            )}
-            <div>
-              <small>{p.category}</small>
-              <h3>{p.title}</h3>
-              {featured && <p>{p.summary}</p>}
-            </div>
-            <span className="arrow">↗</span>
-          </a>
-        ))}
-    </div>
-  );
-}
-export function ProjectCaseStudy({
-  project: p,
-}: {
-  project: (typeof projects)[number];
-}) {
-  return (
-    <article className="study">
-      <a
-        href={
-          visible("project_library") ? "#project_library" : "#featured_projects"
-        }
-      >
-        ← Projects
-      </a>
-      <p className="eyebrow">{p.category}</p>
-      <h1>{p.title}</h1>
-      <p className="intro">{p.summary}</p>
-      <ProjectFigure kind={p.figure} />
-      {p.body
-        .trim()
-        .split(/\r?\n\s*\r?\n/)
-        .map((s, i) =>
-          s.startsWith("## ") ? (
-            <h2 key={i}>{s.slice(3)}</h2>
-          ) : (
-            <p key={i}>{s}</p>
-          ),
-        )}
-    </article>
-  );
-}
-type Demo = (typeof site.demos)[number];
+type Demo = Extract<import("./types").Demo, { kind: "simulation" }>;
 export function Workflow({
   steps,
   active,
@@ -128,15 +73,6 @@ export function ExecutionVisualizer({ demo }: { demo: Demo }) {
         →
       </button>
     </>
-  );
-}
-export function AgentDemo({ demo }: { demo: Demo }) {
-  return (
-    <article>
-      <small>LOCAL SIMULATION</small>
-      <h3>{demo.name}</h3>
-      <ExecutionVisualizer demo={demo} />
-    </article>
   );
 }
 export function Skills({ items }: { items: string[] }) {
@@ -182,10 +118,10 @@ export function ContactForm() {
       onSubmit={(e) => {
         e.preventDefault();
         const fields = new FormData(e.currentTarget);
-        if (site.contactEmail) {
+        if (profile?.email) {
           location.href =
             "mailto:" +
-            encodeURIComponent(site.contactEmail) +
+            encodeURIComponent(profile?.email) +
             "?subject=" +
             encodeURIComponent(
               "Portfolio inquiry from " + fields.get("email"),
@@ -216,7 +152,7 @@ export function ContactForm() {
         <textarea name="message" required rows={4} />
       </label>
       <button className="primary">
-        {site.contactEmail ? "Open email draft" : "Download message draft"}
+        {profile?.email ? "Open email draft" : "Download message draft"}
       </button>
       <span role="status">{saved ? "Draft prepared for download." : ""}</span>
     </form>

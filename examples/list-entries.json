@@ -1,0 +1,15 @@
+{
+  "services": [
+    {
+      "publication": "sample",
+      "text": "[Approved service]"
+    }
+  ],
+  "resources": [
+    {
+      "publication": "sample",
+      "label": "Example worksheet",
+      "file": "/downloads/worksheet.pdf"
+    }
+  ]
+}

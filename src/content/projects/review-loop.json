@@ -4,5 +4,8 @@
   "summary": "A sample approval sequence with an explicit human checkpoint.",
   "order": 3,
   "featured": true,
-  "figure": "grid"
+  "figure": "grid",
+  "publication": "sample",
+  "status": "Prototype",
+  "classification": "Example design"
 }

@@ -1,0 +1,20 @@
+{
+  "publication": "sample",
+  "fullName": "[Full name]",
+  "image": "",
+  "professionalTitle": "",
+  "tagline": "",
+  "biography": "[Approved biography]",
+  "location": "",
+  "availability": "",
+  "resume": "",
+  "email": "",
+  "linkedin": "",
+  "github": "",
+  "links": [
+    {
+      "label": "Example professional link",
+      "url": "https://example.org/"
+    }
+  ]
+}
