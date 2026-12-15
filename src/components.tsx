@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { heroProject, reportingSlug, profile, site, visible } from "./content";
+import { heroProject, profile, site, visible } from "./content";
 
-function ReportingExample() {
+export function ReportingExample() {
   const [branch, select] = useState(1);
   const branches = [1, 2, 3, 4, 5];
   return <figure className="reportExample">
@@ -25,16 +25,14 @@ function ReportingExample() {
   </figure>;
 }
 export function Hero() {
-  const reporting = heroProject?.slug === reportingSlug;
   return <section id="hero" className="hero">
-    <div><h1>{heroProject && !reporting ? heroProject.title : site.role}</h1>
-      <p className="intro">{heroProject?.summary || site.intro}</p>
-      <div className="actions">
-        {heroProject && <a className="primary" href={"#/project/" + heroProject.slug}>{reporting ? "View reporting case study" : "View case study"} <span aria-hidden="true">&nbsp;&#8599;</span></a>}
-        {visible("contact") && <a href="#contact">Discuss a project</a>}
-      </div>
+    <h1>{site.title.map(line => <span key={line}>{line}</span>)}</h1>
+    {site.intro && <p className="intro">{site.intro}</p>}
+    {profile?.availability && <p className="heroAvailability">{profile.availability}</p>}
+    <div className="actions">
+      {visible("contact") && <a className="primary" href="#contact">Discuss your project <span aria-hidden="true">&nbsp;&#8599;</span></a>}
+      {heroProject && <a href={visible("featured_projects") ? "#featured_projects" : "#/project/" + heroProject.slug}>See my work</a>}
     </div>
-    {reporting && <ReportingExample />}
   </section>;
 }
 

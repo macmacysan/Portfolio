@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { projects, visible, heroProject } from "./content";
+import { projects, visible, reportingSlug } from "./content";
 import type { Project } from "./types";
+import { ReportingExample } from "./components";
 import { ProjectFigure } from "./Figures";
 function Artwork({ p }: { p: Project }) {
   return p.cover ? (
@@ -16,7 +17,7 @@ export function ProjectShowcase({ featured = false }: { featured?: boolean }) {
     [sort, setSort] = useState("editorial");
   const matches = projects.filter(
     (p) =>
-      (!featured || (p.featured && (!visible("hero") || p !== heroProject))) &&
+      (!featured || p.featured) &&
       (!category || p.category === category) &&
       (!status || p.status === status) &&
       [
@@ -132,7 +133,7 @@ export function ProjectCaseStudy({ project: p }: { project: Project }) {
       {p.category && <p className="eyebrow">{p.category}</p>}
       <h1>{p.title}</h1>
       {p.summary && <p className="intro">{p.summary}</p>}
-      <Artwork p={p} />
+      {p.slug === reportingSlug ? <ReportingExample /> : <Artwork p={p} />}
       {!!details.length && (
         <dl>
           {details.map(([k, v]) => (

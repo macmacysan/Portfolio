@@ -9,7 +9,7 @@ export function visible(key: Section): boolean {
     case "hero":
       return site.title.some(Boolean);
     case "featured_projects":
-      return projects.some(p => p.featured && (!visible("hero") || p !== heroProject));
+      return projects.some(p => p.featured);
     case "project_library":
       return projects.length > 0;
     case "about_me":
