@@ -1,7 +1,7 @@
-# Mark Joseph Verdadero — design system
+# Mark Joseph Verdadero — graphic identity
 
-The portrait establishes a cinematic technical identity: deep teal #091719, raised surfaces #10272b, soft white #eef2ed, blue-gray #a7babb, and coral #ff9b82. Self-hosted variable Manrope carries the typography. The full name leads the hero, followed by the professional role, a concise explanation, and project/inquiry actions. The original portrait blends into the desktop background with CSS masks; mobile presents it below the introduction with a vertical fade. No image pixels were altered.
+A solid vermilion #e34b32 hero field carries the full-name typographic nameplate above an asymmetric content and portrait composition. Dark olive #252820 replaces black; stone #eeeae1 supports the project sections. The supplied portrait is shown directly, with no fade or decorative frame. Manrope is self-hosted. The hero explains connecting tools, automating handoffs, and building workflow software. The same rectangular controls, olive diagrams, and strong section typography extend below the hero.
 
-Projects use teal concept diagrams with explicit illustrative labels. Native skill disclosures keep the tools list compact. Publication controls and content remain in JSON with paired Markdown cases. Existing routes and section switches remain intact. Reduced motion disables entrance animation and transitions.
+Mobile wraps the nameplate and stacks the statement and portrait. The portrait uses object-fit cropping rather than image manipulation. Hover gently enlarges the image; reduced-motion preferences disable transitions. Professional content remains JSON-backed; publication filtering and case routes are preserved.
 
-Verification: npm test and npm run build pass. Desktop 1440×900 and mobile 390×844 hero renders inspected. Full interaction regression has not been completed. Font: Manrope, fetched through the skill font-fetch utility and served locally under public/fonts.
+Validation: npm test and npm run build pass. Hero screenshots reviewed at 1440×900 and 390×844. Full interaction regression pending. Taste skill gate attempted: GATE: OFF (no build active); no gate pass is claimed.

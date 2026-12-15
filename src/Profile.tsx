@@ -18,6 +18,7 @@ export function ProfessionalProfile() {
           alt={p.fullName || "Profile portrait"}
         />
       )}
+      <div>
       {p.fullName && <h3>{p.fullName}</h3>}
       {p.professionalTitle && <strong>{p.professionalTitle}</strong>}
       {p.tagline && <p>{p.tagline}</p>}
@@ -33,6 +34,7 @@ export function ProfessionalProfile() {
           ))}
         </div>
       )}
+      </div>
     </div>
   );
 }

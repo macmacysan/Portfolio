@@ -1,39 +1,43 @@
 import { useState } from "react";
-import { profile, site, visible } from "./content";
-export function Hero() {
-  return (
-    <section id="hero" className="hero">
-      <div>
-        <h1>
-          {site.title.map((line, i) => (
-            <span key={line} className={i ? "accent" : ""}>
-              {line}
-            </span>
-          ))}
-        </h1>
-        <p className="heroRole">{site.role}</p>
-        {site.intro && <p className="intro">{site.intro}</p>}
-        <div className="actions">
-          {visible("featured_projects") && (
-            <a className="primary" href="#featured_projects">
-              Explore projects ↗
-            </a>
-          )}
-          {visible("contact") && <a className="heroContact" href="#contact">Discuss your project ↗</a>}
-          {visible("automation_lab") && (
-            <a href="#automation_lab">
-              Open lab <b>→</b>
-            </a>
-          )}
-        </div>
-      </div>
-      {profile?.image && <div className="heroPortrait">
-        <img src={profile.image} alt={profile.fullName || "Profile portrait"} width="1086" height="1086" fetchPriority="high" />
-      </div>}
+import { heroProject, reportingSlug, profile, site, visible } from "./content";
 
-    </section>
-  );
+function ReportingExample() {
+  const [branch, select] = useState(1);
+  const branches = [1, 2, 3, 4, 5];
+  return <figure className="reportExample">
+    <figcaption>Interactive example</figcaption>
+    <div className="routeMap">
+      <div className="branchInputs">{branches.map(n =>
+        <button key={n} aria-label={`Branch ${n}`} aria-pressed={branch === n} onClick={() => select(n)}>
+          <span>Branch </span>{String(n).padStart(2, "0")}
+        </button>)}</div>
+      <svg viewBox="0 0 100 250" preserveAspectRatio="none" aria-hidden="true">
+        {[...branches.filter(n => n !== branch), branch].map(n =>
+          <path key={n} className={branch === n ? "selected" : ""} d={`M0 ${n * 50 - 25} H22 Q40 ${n * 50 - 25} 50 ${(n * 50 + 100) / 2} T80 125 H100`} />)}
+      </svg>
+      <svg className="phoneRoutes" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+        {[...branches.filter(n => n !== branch), branch].map(n =>
+          <path key={n} className={branch === n ? "selected" : ""} d={`M${n*20-10} 0 V10 Q${n*20-10} 20 ${(n*20+40)/2} 20 T50 30 V40`} />)}
+      </svg>
+      <div className="reportNode"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 3v25h25M10 23v-7m7 7V9m7 14V5"/></svg>Central report</div>
+    </div>
+    <p role="status">Selected route · A sale from branch {branch} flows into the central report.</p>
+  </figure>;
 }
+export function Hero() {
+  const reporting = heroProject?.slug === reportingSlug;
+  return <section id="hero" className="hero">
+    <div><h1>{heroProject && !reporting ? heroProject.title : site.role}</h1>
+      <p className="intro">{heroProject?.summary || site.intro}</p>
+      <div className="actions">
+        {heroProject && <a className="primary" href={"#/project/" + heroProject.slug}>{reporting ? "View reporting case study" : "View case study"} <span aria-hidden="true">&nbsp;&#8599;</span></a>}
+        {visible("contact") && <a href="#contact">Discuss a project</a>}
+      </div>
+    </div>
+    {reporting && <ReportingExample />}
+  </section>;
+}
+
 type Demo = Extract<import("./types").Demo, { kind: "simulation" }>;
 export function Workflow({
   steps,

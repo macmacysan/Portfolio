@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { projects, visible } from "./content";
+import { projects, visible, heroProject } from "./content";
 import type { Project } from "./types";
 import { ProjectFigure } from "./Figures";
 function Artwork({ p }: { p: Project }) {
@@ -16,7 +16,7 @@ export function ProjectShowcase({ featured = false }: { featured?: boolean }) {
     [sort, setSort] = useState("editorial");
   const matches = projects.filter(
     (p) =>
-      (!featured || p.featured) &&
+      (!featured || (p.featured && (!visible("hero") || p !== heroProject))) &&
       (!category || p.category === category) &&
       (!status || p.status === status) &&
       [
@@ -124,7 +124,7 @@ export function ProjectCaseStudy({ project: p }: { project: Project }) {
     <article className="study">
       <a
         href={
-          visible("project_library") ? "#project_library" : "#featured_projects"
+          visible("project_library") ? "#project_library" : visible("featured_projects") ? "#featured_projects" : "#hero"
         }
       >
         ← Projects
@@ -169,6 +169,7 @@ export function ProjectCaseStudy({ project: p }: { project: Project }) {
           ))}
         </div>
       )}
+      {visible("contact") && <a className="caseInquiry" href="#contact">Discuss a project like this &#8599;</a>}
     </article>
   );
 }

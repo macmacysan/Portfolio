@@ -15,6 +15,13 @@ import { AgentDemo } from "./Lab";
 import { ProfessionalProfile, TechnicalSkills } from "./Profile";
 import "./style.css";
 function Header() {
+  const [menu, setMenu] = useState(false);
+  const [theme, setTheme] = useState(document.documentElement.dataset.theme || "system");
+  function changeTheme(value: string) {
+    setTheme(value);
+    document.documentElement.dataset.theme = value;
+    try { localStorage.setItem("portfolio-theme", value); } catch {}
+  }
   return (
     <header>
       <a className="brand" href="#">
@@ -29,7 +36,11 @@ function Header() {
         </svg>
         {site.brand}
       </a>
-      <nav aria-label="Main navigation">
+      <select aria-label="Theme" value={theme} onChange={e => changeTheme(e.target.value)}>
+        <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
+      </select>
+      <button className="menuToggle" aria-expanded={menu} aria-controls="navigation" onClick={() => setMenu(!menu)}>Menu</button>
+      <nav id="navigation" data-open={menu} aria-label="Main navigation" onClick={() => setMenu(false)}>
         {config.navigation
           .filter((n) => n.enabled && visible(n.target as Section))
           .map((n) => (

@@ -5,7 +5,7 @@
   align-self: stretch;
   display: grid;
   align-content: center;
-  background-image: radial-gradient(#35313e 0.75px, transparent 0.9px);
+  background-image: radial-gradient(var(--line) 0.75px, transparent 0.9px);
   background-size: 17px 17px;
 }
 .instrument svg {
@@ -23,7 +23,7 @@
   justify-content: space-between;
   font: 10px var(--mono);
   letter-spacing: 0.12em;
-  color: #ada5ba;
+  color: var(--muted);
 }
 .instrument figcaption {
   top: 4%;
@@ -40,25 +40,11 @@
 }
 .controls button {
   font-size: 19px;
-  width: 36px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   background: var(--bg);
   color: var(--accent);
   border: 1px solid var(--line);
   cursor: pointer;
 }
-.thumb {
-  width: 100%;
-  height: 100%;
-  color: var(--accent);
-  background: #19171f;
-}
-
-.instrument { background: #143e80; border-radius: 24px; overflow: hidden; min-height: 440px; padding: 35px 10px; }
-.instrument figcaption, .controls { color: #e0eaff; font-family: var(--sans); letter-spacing: .02em; }
-.controls button { background: #214d8e; color: white; border-color: #6985ac; width: 44px; height: 44px; border-radius: 50%; }
-.thumb { background: #143e80; color: #b9d6ff; }
-@media(max-width: 540px) { .instrument { border-radius: 16px; min-height: 280px; } }
-
-.thumb { background: #e0e8de; color: #285140; }
-.thumb { background: #102a2e; color: #9ed5cb; }
+.thumb { width: 100%; height: 100%; color: var(--text); background: var(--surface); }

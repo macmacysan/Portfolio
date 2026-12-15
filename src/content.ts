@@ -3,13 +3,13 @@ import config from "./content/config.json";
 export { config };
 export const { site, profile, projects, skills, demos } = data;
 export type Section = keyof typeof config.enabled;
-export function visible(key: Section) {
+export function visible(key: Section): boolean {
   if (!config.enabled[key]) return false;
   switch (key) {
     case "hero":
       return site.title.some(Boolean);
     case "featured_projects":
-      return projects.some((p) => p.featured);
+      return projects.some(p => p.featured && (!visible("hero") || p !== heroProject));
     case "project_library":
       return projects.length > 0;
     case "about_me":
@@ -32,6 +32,10 @@ export function visible(key: Section) {
 }
 export function accessibleProject(p: (typeof projects)[number]) {
   return (
-    visible("project_library") || (p.featured && visible("featured_projects"))
+    config.enabled.project_library || (p.featured && config.enabled.featured_projects)
   );
 }
+
+export const reportingSlug = "context-engine";
+export const heroProject = projects.find(p => p.slug === reportingSlug && accessibleProject(p))
+  ?? projects.find(accessibleProject);

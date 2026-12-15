@@ -5,16 +5,16 @@
     "Mark Joseph",
     "Verdadero"
   ],
-  "intro": "I connect your tools and automate the work between them. AI workflows and custom software, built around how your business runs.",
+  "intro": "",
   "contact": "Tell me what you want to automate or build, and I’ll review your message.",
   "sections": {
     "featured_projects": "Selected projects",
+    "services": "Services",
     "automation_lab": "Automation lab",
     "project_library": "Project library",
     "about_me": "About",
     "core_capabilities": "Core capabilities",
     "technical_stack": "Technical stack",
-    "services": "Services",
     "methodology": "How I work",
     "experience": "Experience",
     "education": "Education",
