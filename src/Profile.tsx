@@ -38,8 +38,11 @@ export function ProfessionalProfile() {
 }
 export function TechnicalSkills() {
   return (
-    <ul className="skills">
-      {skills.map((s) => {
+    <div className="skillGroups">
+      {[...new Set(skills.map(s => s.category || "Other"))].map(category => <details key={category}>
+      <summary>{category}<span>{skills.filter(s => (s.category || "Other") === category).length} tools</span></summary>
+      <ul className="skills">
+      {skills.filter(s => (s.category || "Other") === category).map((s) => {
         const related = projects.filter(
           (p) => s.relatedProjects.includes(p.slug) && accessibleProject(p),
         );
@@ -64,6 +67,7 @@ export function TechnicalSkills() {
           </li>
         );
       })}
-    </ul>
+      </ul></details>)}
+    </div>
   );
 }

@@ -58,35 +58,35 @@ export function SignalFigure() {
   );
 }
 export function ProjectFigure({ kind }: { kind: string }) {
+  const branch = kind === "wave", mobile = kind === "orbit";
   return (
-    <svg viewBox="0 0 240 100" className={styles.thumb} aria-hidden="true">
-      {Array.from({ length: 34 }, (_, i) => {
-        const points = Array.from({ length: 101 }, (_, j) => {
-          const t = (j / 100) * tau;
-          if (kind === "orbit")
-            return [
-              120 + Math.cos(t) * 65 + Math.cos(t + i * 0.09) * 22,
-              50 + Math.sin(t + i * 0.09) * 25,
-            ];
-          if (kind === "grid")
-            return [j * 2.4, 20 + i * 1.7 + Math.cos(t * 2 + i * 0.09) * 12];
-          return [
-            j * 2.4,
-            48 + Math.sin(t * 1.5 + i * 0.1) * Math.sin(t * 0.5) * 35 + i * 0.3,
-          ];
-        })
-          .map((p) => p.join(","))
-          .join(" ");
-        return (
-          <polyline
-            key={i}
-            points={points}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth=".8"
-          />
-        );
-      })}
+    <svg viewBox="0 0 640 320" className={styles.thumb} role="img"
+      aria-label={branch ? "Conceptual diagram: five branches connect to central sales reporting" : mobile ? "Conceptual diagram of Android daily sales entry" : "Conceptual diagram of transaction automation"}>
+      <text x="30" y="32" className="diagramNote">CONCEPT DIAGRAM / NOT A PRODUCT SCREENSHOT</text>
+      {branch ? <>
+        {[0,1,2,3,4].map(i => <g key={i}>
+          <path d={`M140 ${76+i*47} H280 V170 H390`} fill="none" stroke="currentColor" opacity=".32" />
+          <rect x="30" y={58+i*47} width="110" height="34" rx="3" fill="currentColor" opacity=".09" />
+          <text x="44" y={80+i*47}>Branch {i+1}</text>
+        </g>)}
+        <rect x="390" y="105" width="218" height="130" rx="4" fill="currentColor" opacity=".08" />
+        <text x="412" y="138">Central reporting</text>
+        <path d="M414 208h170 M432 194v-25 M466 194v-38 M500 194v-18 M534 194v-45 M568 194v-32" fill="none" stroke="currentColor" strokeWidth="8" />
+      </> : mobile ? <>
+        <rect x="80" y="61" width="170" height="225" rx="14" fill="none" stroke="currentColor" strokeWidth="2" />
+        <text x="104" y="100">Daily sales</text>
+        {[0,1,2].map(i=><path key={i} d={`M104 ${130+i*34}h120`} stroke="currentColor" opacity=".25" />)}
+        <text x="104" y="258">Android / Flutter</text>
+        <path d="M270 170h74" stroke="currentColor" />
+        <text x="366" y="160">Sales entry</text><text x="366" y="187">on Android</text>
+      </> : <>
+        {["Transactions", "Apps Script", "Workflows"].map((label,i)=><g key={label}>
+          <rect x={30+i*207} y="118" width="166" height="85" rx="4" fill="currentColor" opacity=".09" />
+          <text x={44+i*207} y="166">{label}</text>
+          {i<2 && <path d={`M${196+i*207} 160h41`} stroke="currentColor" />}
+        </g>)}
+        <text x="30" y="260">Google Apps Script + local n8n server</text>
+      </>}
     </svg>
   );
 }

@@ -59,3 +59,6 @@
 .controls button { background: #214d8e; color: white; border-color: #6985ac; width: 44px; height: 44px; border-radius: 50%; }
 .thumb { background: #143e80; color: #b9d6ff; }
 @media(max-width: 540px) { .instrument { border-radius: 16px; min-height: 280px; } }
+
+.thumb { background: #e0e8de; color: #285140; }
+.thumb { background: #102a2e; color: #9ed5cb; }

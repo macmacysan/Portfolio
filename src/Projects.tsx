@@ -43,7 +43,7 @@ export function ProjectShowcase({ featured = false }: { featured?: boolean }) {
   }
   return (
     <div>
-      {!featured && (
+      {!featured && projects.length > 6 && (
         <div className="filters">
           <label>
             Search projects
@@ -89,7 +89,7 @@ export function ProjectShowcase({ featured = false }: { featured?: boolean }) {
       )}
       {matches.map((p, i) => (
         <a className="project" href={"#/project/" + p.slug} key={p.slug}>
-          <span className="index">{String(i + 1).padStart(2, "0")} /</span>
+          
           {featured && (p.cover || p.figure) && (
             <div className="thumbnail">
               <Artwork p={p} />
@@ -98,7 +98,7 @@ export function ProjectShowcase({ featured = false }: { featured?: boolean }) {
           <div>
             {p.category && <small>{p.category}</small>}
             <h3>{p.title}</h3>
-            {featured && p.summary && <p>{p.summary}</p>}
+            {p.summary && <p>{p.summary}</p>}<span className="projectAction">Read the case study ↗</span>
           </div>
           <span className="arrow">↗</span>
         </a>

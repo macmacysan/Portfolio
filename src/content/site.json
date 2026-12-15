@@ -1,8 +1,11 @@
 {
-  "brand": "Signalform",
-  "role": "AI AUTOMATION SPECIALIST",
-  "title": ["Practical automation", "and custom software."],
-  "intro": "AI Automation Specialist with 7 years of software development and 5 years of automation experience. Builds AI agents, automated workflows, and custom applications. Developed POS and reporting systems for five retail branches.",
+  "brand": "Mark Joseph Verdadero",
+  "role": "AI Automation & Systems Developer",
+  "title": [
+    "Mark Joseph",
+    "Verdadero"
+  ],
+  "intro": "I connect your tools and automate the work between them. AI workflows and custom software, built around how your business runs.",
   "contact": "Tell me what you want to automate or build, and I’ll review your message.",
   "sections": {
     "featured_projects": "Selected projects",
@@ -23,35 +26,98 @@
   },
   "lists": {
     "core_capabilities": [
-      { "publication": "published", "text": "AI agent development" },
-      { "publication": "published", "text": "Workflow automation" },
-      { "publication": "published", "text": "API and system integration" },
-      { "publication": "published", "text": "Custom Android, Windows, and web applications" },
-      { "publication": "published", "text": "POS systems and sales reporting" },
-      { "publication": "published", "text": "CRM and lead automation" }
+      {
+        "publication": "published",
+        "text": "AI agent development"
+      },
+      {
+        "publication": "published",
+        "text": "Workflow automation"
+      },
+      {
+        "publication": "published",
+        "text": "API and system integration"
+      },
+      {
+        "publication": "published",
+        "text": "Custom Android, Windows, and web applications"
+      },
+      {
+        "publication": "published",
+        "text": "POS systems and sales reporting"
+      },
+      {
+        "publication": "published",
+        "text": "CRM and lead automation"
+      }
     ],
     "services": [
-      { "publication": "published", "text": "AI agent development" },
-      { "publication": "published", "text": "Workflow automation" },
-      { "publication": "published", "text": "API and system integration" },
-      { "publication": "published", "text": "CRM and lead automation" },
-      { "publication": "published", "text": "Reporting and dashboards" },
-      { "publication": "published", "text": "Custom software development" }
+      {
+        "publication": "published",
+        "text": "AI agent development"
+      },
+      {
+        "publication": "published",
+        "text": "Workflow automation"
+      },
+      {
+        "publication": "published",
+        "text": "API and system integration"
+      },
+      {
+        "publication": "published",
+        "text": "CRM and lead automation"
+      },
+      {
+        "publication": "published",
+        "text": "Reporting and dashboards"
+      },
+      {
+        "publication": "published",
+        "text": "Custom software development"
+      }
     ],
     "methodology": [
-      { "publication": "published", "text": "Identify the business need" },
-      { "publication": "published", "text": "Map the workflow" },
-      { "publication": "published", "text": "Choose the right tools" },
-      { "publication": "published", "text": "Build and connect systems" },
-      { "publication": "published", "text": "Test and fix issues" },
-      { "publication": "published", "text": "Deploy, document, and monitor" }
+      {
+        "publication": "published",
+        "text": "Identify the business need"
+      },
+      {
+        "publication": "published",
+        "text": "Map the workflow"
+      },
+      {
+        "publication": "published",
+        "text": "Choose the right tools"
+      },
+      {
+        "publication": "published",
+        "text": "Build and connect systems"
+      },
+      {
+        "publication": "published",
+        "text": "Test and fix issues"
+      },
+      {
+        "publication": "published",
+        "text": "Deploy, document, and monitor"
+      }
     ],
     "experience": [
-      { "publication": "published", "text": "System Developer · Nueva Camsur Home Furnishing · 2025–2026. Built a custom POS and reporting dashboard, an Android POS app, and sales and transaction automations. Centralized sales reporting across five branches." },
-      { "publication": "published", "text": "Freelance Systems Developer & AI Automation Specialist · 2019–Present. Develop Android, Windows, and web applications; build AI agents and automated workflows; connect systems for business operations, content, and online communities." }
+      {
+        "publication": "published",
+        "text": "System Developer · Nueva Camsur Home Furnishing · 2025–2026. Built a custom POS and reporting dashboard, an Android POS app, and sales and transaction automations. Centralized sales reporting across five branches."
+      },
+      {
+        "publication": "published",
+        "text": "Freelance Systems Developer & AI Automation Specialist · 2019–Present. Develop Android, Windows, and web applications; build AI agents and automated workflows; connect systems for business operations, content, and online communities."
+      }
     ],
     "education": [
-      { "publication": "published", "text": "Bachelor of Information in Technology – Cisco · Partido State University · Goa, Camarines Sur, Philippines" }
+      {
+        "publication": "published",
+        "text": "Bachelor of Information in Technology – Cisco · Partido State University · Goa, Camarines Sur, Philippines"
+      }
     ],
     "certifications": [],
     "resources": [],

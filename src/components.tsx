@@ -1,13 +1,9 @@
 import { useState } from "react";
 import { profile, site, visible } from "./content";
-import { SignalFigure } from "./Figures";
 export function Hero() {
   return (
     <section id="hero" className="hero">
       <div>
-        <p className="eyebrow">
-          <span className="dot" /> {site.role}
-        </p>
         <h1>
           {site.title.map((line, i) => (
             <span key={line} className={i ? "accent" : ""}>
@@ -15,6 +11,7 @@ export function Hero() {
             </span>
           ))}
         </h1>
+        <p className="heroRole">{site.role}</p>
         {site.intro && <p className="intro">{site.intro}</p>}
         <div className="actions">
           {visible("featured_projects") && (
@@ -22,6 +19,7 @@ export function Hero() {
               Explore projects ↗
             </a>
           )}
+          {visible("contact") && <a className="heroContact" href="#contact">Discuss your project ↗</a>}
           {visible("automation_lab") && (
             <a href="#automation_lab">
               Open lab <b>→</b>
@@ -29,7 +27,10 @@ export function Hero() {
           )}
         </div>
       </div>
-      <SignalFigure />
+      {profile?.image && <div className="heroPortrait">
+        <img src={profile.image} alt={profile.fullName || "Profile portrait"} width="1086" height="1086" fetchPriority="high" />
+      </div>}
+
     </section>
   );
 }

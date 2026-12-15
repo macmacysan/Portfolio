@@ -130,7 +130,9 @@ function App() {
                     <a href="#project_library">Project library ↗</a>
                   )}
                 </div>
-                <Body id={id} />
+                {id === "project_library" && visible("featured_projects") ? (
+                  <details className="libraryDisclosure"><summary>Browse all projects</summary><Body id={id} /></details>
+                ) : <Body id={id} />}
               </section>
             ))}
           </>
