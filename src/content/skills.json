@@ -1,13 +1,327 @@
 [
   {
-    "publication": "sample",
-    "name": "Python",
-    "category": "Example language",
-    "relatedProjects": ["signal-router"]
+    "publication": "published",
+    "name": "n8n",
+    "category": "Automation"
   },
   {
-    "publication": "sample",
+    "publication": "published",
+    "name": "Make",
+    "category": "Automation"
+  },
+  {
+    "publication": "published",
+    "name": "Zapier",
+    "category": "Automation"
+  },
+  {
+    "publication": "published",
+    "name": "GoHighLevel",
+    "category": "Automation"
+  },
+  {
+    "publication": "published",
+    "name": "Power Automate",
+    "category": "Automation"
+  },
+  {
+    "publication": "published",
+    "name": "Python",
+    "category": "Development"
+  },
+  {
+    "publication": "published",
+    "name": "JavaScript",
+    "category": "Development"
+  },
+  {
+    "publication": "published",
+    "name": "TypeScript",
+    "category": "Development"
+  },
+  {
+    "publication": "published",
+    "name": "Google Apps Script",
+    "category": "Development"
+  },
+  {
+    "publication": "published",
+    "name": "HTML / CSS",
+    "category": "Development"
+  },
+  {
+    "publication": "published",
+    "name": "SQL",
+    "category": "Development"
+  },
+  {
+    "publication": "published",
+    "name": "Git / GitHub",
+    "category": "Development"
+  },
+  {
+    "publication": "published",
+    "name": "Docker",
+    "category": "Development"
+  },
+  {
+    "publication": "published",
+    "name": "OpenAI API",
+    "category": "AI & agents"
+  },
+  {
+    "publication": "published",
+    "name": "ChatGPT",
+    "category": "AI & agents"
+  },
+  {
+    "publication": "published",
+    "name": "Claude AI",
+    "category": "AI & agents"
+  },
+  {
+    "publication": "published",
+    "name": "Anthropic API",
+    "category": "AI & agents"
+  },
+  {
+    "publication": "published",
+    "name": "Gemini",
+    "category": "AI & agents"
+  },
+  {
+    "publication": "published",
+    "name": "AI Agents",
+    "category": "AI & agents"
+  },
+  {
+    "publication": "published",
+    "name": "Dots",
+    "category": "AI & agents"
+  },
+  {
+    "publication": "published",
+    "name": "Ollama",
+    "category": "AI & agents"
+  },
+  {
+    "publication": "published",
+    "name": "Slack",
+    "category": "Collaboration"
+  },
+  {
+    "publication": "published",
+    "name": "Microsoft Teams",
+    "category": "Collaboration"
+  },
+  {
+    "publication": "published",
+    "name": "Telegram",
+    "category": "Collaboration"
+  },
+  {
+    "publication": "published",
+    "name": "Discord",
+    "category": "Collaboration"
+  },
+  {
+    "publication": "published",
+    "name": "WhatsApp Business",
+    "category": "Collaboration"
+  },
+  {
+    "publication": "published",
+    "name": "Gmail",
+    "category": "Collaboration"
+  },
+  {
+    "publication": "published",
+    "name": "Google Workspace",
+    "category": "Collaboration"
+  },
+  {
+    "publication": "published",
+    "name": "Notion",
+    "category": "Collaboration"
+  },
+  {
+    "publication": "published",
+    "name": "ClickUp",
+    "category": "Collaboration"
+  },
+  {
+    "publication": "published",
+    "name": "Asana",
+    "category": "Collaboration"
+  },
+  {
+    "publication": "published",
+    "name": "Monday.com",
+    "category": "Collaboration"
+  },
+  {
+    "publication": "published",
+    "name": "Trello",
+    "category": "Collaboration"
+  },
+  {
+    "publication": "published",
+    "name": "TickTick",
+    "category": "Collaboration"
+  },
+  {
+    "publication": "published",
+    "name": "HubSpot",
+    "category": "CRM & operations"
+  },
+  {
+    "publication": "published",
+    "name": "Airtable",
+    "category": "CRM & operations"
+  },
+  {
+    "publication": "published",
+    "name": "Shopify",
+    "category": "CRM & operations"
+  },
+  {
+    "publication": "published",
+    "name": "Stripe",
+    "category": "CRM & operations"
+  },
+  {
+    "publication": "published",
+    "name": "QuickBooks",
+    "category": "CRM & operations"
+  },
+  {
+    "publication": "published",
+    "name": "Zendesk",
+    "category": "CRM & operations"
+  },
+  {
+    "publication": "published",
+    "name": "Google Sheets",
+    "category": "Data & infrastructure"
+  },
+  {
+    "publication": "published",
+    "name": "Excel",
+    "category": "Data & infrastructure"
+  },
+  {
+    "publication": "published",
+    "name": "Supabase",
+    "category": "Data & infrastructure"
+  },
+  {
+    "publication": "published",
+    "name": "PostgreSQL",
+    "category": "Data & infrastructure"
+  },
+  {
+    "publication": "published",
+    "name": "Firebase",
+    "category": "Data & infrastructure"
+  },
+  {
+    "publication": "published",
+    "name": "MySQL",
+    "category": "Data & infrastructure"
+  },
+  {
+    "publication": "published",
+    "name": "Google Cloud",
+    "category": "Data & infrastructure"
+  },
+  {
+    "publication": "published",
+    "name": "Cloudflare",
+    "category": "Data & infrastructure"
+  },
+  {
+    "publication": "published",
+    "name": "REST APIs",
+    "category": "Integration"
+  },
+  {
+    "publication": "published",
+    "name": "Webhooks",
+    "category": "Integration"
+  },
+  {
+    "publication": "published",
     "name": "JSON",
-    "category": "Example format"
+    "category": "Integration"
+  },
+  {
+    "publication": "published",
+    "name": "OAuth",
+    "category": "Integration"
+  },
+  {
+    "publication": "published",
+    "name": "RAG",
+    "category": "Integration"
+  },
+  {
+    "publication": "published",
+    "name": "Prompt Engineering",
+    "category": "Integration"
+  },
+  {
+    "publication": "published",
+    "name": "Workflow Testing",
+    "category": "Integration"
+  },
+  {
+    "publication": "published",
+    "name": "Error Handling",
+    "category": "Integration"
+  },
+  {
+    "publication": "published",
+    "name": "Process Mapping",
+    "category": "Integration"
+  },
+  {
+    "publication": "published",
+    "name": "Technical Documentation",
+    "category": "Integration"
+  },
+  {
+    "publication": "published",
+    "name": "Android development",
+    "category": "Additional experience"
+  },
+  {
+    "publication": "published",
+    "name": "Windows development",
+    "category": "Additional experience"
+  },
+  {
+    "publication": "published",
+    "name": "Web development",
+    "category": "Additional experience"
+  },
+  {
+    "publication": "published",
+    "name": "POS systems",
+    "category": "Additional experience"
+  },
+  {
+    "publication": "published",
+    "name": "Sales reporting",
+    "category": "Additional experience"
+  },
+  {
+    "publication": "published",
+    "name": "VS Code",
+    "category": "Additional experience"
+  },
+  {
+    "publication": "published",
+    "name": "OpenAI Codex",
+    "category": "Additional experience"
   }
 ]

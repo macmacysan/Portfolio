@@ -1,11 +1,13 @@
 {
-  "title": "Review loop",
-  "category": "Human in the loop",
-  "summary": "A sample approval sequence with an explicit human checkpoint.",
-  "order": 3,
+  "title": "Android Point-of-Sale System",
+  "category": "Mobile applications",
+  "summary": "An Android point-of-sale app developed for daily sales transactions.",
+  "order": 2,
   "featured": true,
-  "figure": "grid",
-  "publication": "sample",
-  "status": "Prototype",
-  "classification": "Example design"
+  "figure": "orbit",
+  "publication": "published",
+  "status": "Delivered",
+  "classification": "Employment",
+  "technologies": ["Android", "Flutter"],
+  "integrations": []
 }

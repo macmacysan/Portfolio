@@ -1,11 +1,11 @@
-## Design brief
+## Context
 
-A sample approval sequence with an explicit human checkpoint. This is a placeholder case study.
+The business needed an Android app for daily sales transactions.
 
-## Workflow
+## Work
 
-Describe the trigger, processing steps, and review points here.
+Developed an Android point-of-sale app for daily sales using Android and Flutter.
 
-## Evaluation
+## Outcome
 
-Replace this paragraph with verified observations when available.
+The app supports daily sales entry on Android devices.

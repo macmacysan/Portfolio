@@ -1,15 +1,20 @@
 {
-  "publication": "sample",
-  "fullName": "",
+  "publication": "published",
+  "fullName": "Mark Joseph Verdadero",
   "image": "",
-  "professionalTitle": "",
-  "tagline": "",
-  "biography": "Placeholder biography. Introduce your practice, the problems you care about, and how you approach automation.",
-  "location": "",
+  "professionalTitle": "AI Automation Specialist | Software & Systems Developer",
+  "tagline": "I build practical AI automation and custom software to reduce manual work and connect business systems.",
+  "biography": "I build AI workflows and custom Android, Windows, and web applications. My work includes POS systems, sales reporting for five retail branches, and business automation. I focus on simple, reliable, and maintainable solutions.",
+  "location": "Philippines",
   "availability": "",
   "resume": "",
-  "email": "",
-  "linkedin": "",
-  "github": "",
-  "links": []
+  "email": "mjosephverdadero@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/markjosephverdadero/",
+  "github": "https://github.com/macmacysan",
+  "links": [
+    {
+      "label": "Portfolio",
+      "url": "https://markverdadero.pages.dev/"
+    }
+  ]
 }

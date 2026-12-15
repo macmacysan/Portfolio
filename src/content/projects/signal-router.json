@@ -1,11 +1,13 @@
 {
-  "title": "Signal router",
-  "category": "Event orchestration",
-  "summary": "A simulated intake flow that classifies incoming signals and routes them for review.",
-  "order": 1,
+  "title": "Business Transaction Automation",
+  "category": "Workflow automation",
+  "summary": "Automated business transactions with Google Apps Script and deployed a local n8n server for workflow automation.",
+  "order": 3,
   "featured": true,
-  "figure": "wave",
-  "publication": "sample",
-  "status": "Prototype",
-  "classification": "Example design"
+  "figure": "grid",
+  "publication": "published",
+  "status": "Delivered",
+  "classification": "Employment",
+  "technologies": ["Google Apps Script", "n8n"],
+  "integrations": []
 }

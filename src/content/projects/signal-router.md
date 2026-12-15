@@ -1,11 +1,11 @@
-## Design brief
+## Context
 
-A simulated intake flow that classifies incoming signals and routes them for review. This is a placeholder case study.
+Business transactions and related reporting included manual work.
 
-## Workflow
+## Work
 
-Describe the trigger, processing steps, and review points here.
+Automated business transactions with Google Apps Script and deployed a local n8n server for workflow automation.
 
-## Evaluation
+## Outcome
 
-Replace this paragraph with verified observations when available.
+The work automated business transaction steps and established a local n8n server for workflows.

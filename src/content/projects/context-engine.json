@@ -1,11 +1,13 @@
 {
-  "title": "Context engine",
-  "category": "Knowledge systems",
-  "summary": "A sample retrieval workflow for organizing reference material.",
-  "order": 2,
+  "title": "Multi-Branch POS & Reporting Dashboard",
+  "category": "Business systems",
+  "summary": "Custom point-of-sale and reporting tools that centralized sales reporting across five retail branches.",
+  "order": 1,
   "featured": true,
-  "figure": "orbit",
-  "publication": "sample",
-  "status": "Concept",
-  "classification": "Example design"
+  "figure": "wave",
+  "publication": "published",
+  "status": "Delivered",
+  "classification": "Employment",
+  "technologies": ["Google Apps Script"],
+  "integrations": []
 }

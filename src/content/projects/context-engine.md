@@ -1,11 +1,11 @@
-## Design brief
+## Context
 
-A sample retrieval workflow for organizing reference material. This is a placeholder case study.
+Sales information across five retail branches needed a central reporting view.
 
-## Workflow
+## Work
 
-Describe the trigger, processing steps, and review points here.
+Built a custom point-of-sale system and reporting dashboard with Google Apps Script.
 
-## Evaluation
+## Outcome
 
-Replace this paragraph with verified observations when available.
+Centralized sales reporting across five branches.

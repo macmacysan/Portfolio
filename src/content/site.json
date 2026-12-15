@@ -1,9 +1,9 @@
 {
   "brand": "Signalform",
   "role": "AI AUTOMATION SPECIALIST",
-  "title": ["Automation", "by design."],
-  "intro": "A working portfolio template for exploring intelligent workflows, agent systems, and the engineering behind them.",
-  "contact": "Prepare a message draft to save locally.",
+  "title": ["Practical automation", "and custom software."],
+  "intro": "AI Automation Specialist with 7 years of software development and 5 years of automation experience. Builds AI agents, automated workflows, and custom applications. Developed POS and reporting systems for five retail branches.",
+  "contact": "Tell me what you want to automate or build, and I’ll review your message.",
   "sections": {
     "featured_projects": "Selected projects",
     "automation_lab": "Automation lab",
@@ -12,7 +12,7 @@
     "core_capabilities": "Core capabilities",
     "technical_stack": "Technical stack",
     "services": "Services",
-    "methodology": "Methodology",
+    "methodology": "How I work",
     "experience": "Experience",
     "education": "Education",
     "certifications": "Certifications",
@@ -23,42 +23,41 @@
   },
   "lists": {
     "core_capabilities": [
-      {
-        "publication": "sample",
-        "text": "Workflow design"
-      },
-      {
-        "publication": "sample",
-        "text": "Agent orchestration"
-      }
+      { "publication": "published", "text": "AI agent development" },
+      { "publication": "published", "text": "Workflow automation" },
+      { "publication": "published", "text": "API and system integration" },
+      { "publication": "published", "text": "Custom Android, Windows, and web applications" },
+      { "publication": "published", "text": "POS systems and sales reporting" },
+      { "publication": "published", "text": "CRM and lead automation" }
     ],
     "services": [
-      {
-        "publication": "sample",
-        "text": "Example service · Workflow mapping"
-      }
+      { "publication": "published", "text": "AI agent development" },
+      { "publication": "published", "text": "Workflow automation" },
+      { "publication": "published", "text": "API and system integration" },
+      { "publication": "published", "text": "CRM and lead automation" },
+      { "publication": "published", "text": "Reporting and dashboards" },
+      { "publication": "published", "text": "Custom software development" }
     ],
     "methodology": [
-      {
-        "publication": "sample",
-        "text": "Map the process"
-      },
-      {
-        "publication": "sample",
-        "text": "Prototype a workflow"
-      },
-      {
-        "publication": "sample",
-        "text": "Review the output"
-      }
+      { "publication": "published", "text": "Identify the business need" },
+      { "publication": "published", "text": "Map the workflow" },
+      { "publication": "published", "text": "Choose the right tools" },
+      { "publication": "published", "text": "Build and connect systems" },
+      { "publication": "published", "text": "Test and fix issues" },
+      { "publication": "published", "text": "Deploy, document, and monitor" }
     ],
-    "experience": [],
-    "education": [],
+    "experience": [
+      { "publication": "published", "text": "System Developer · Nueva Camsur Home Furnishing · 2025–2026. Built a custom POS and reporting dashboard, an Android POS app, and sales and transaction automations. Centralized sales reporting across five branches." },
+      { "publication": "published", "text": "Freelance Systems Developer & AI Automation Specialist · 2019–Present. Develop Android, Windows, and web applications; build AI agents and automated workflows; connect systems for business operations, content, and online communities." }
+    ],
+    "education": [
+      { "publication": "published", "text": "Bachelor of Information in Technology – Cisco · Partido State University · Goa, Camarines Sur, Philippines" }
+    ],
     "certifications": [],
     "resources": [],
     "testimonials": [],
     "articles": []
   },
-  "contentLabel": "Template preview / Sample content",
-  "introPublication": "sample"
+  "contentLabel": "",
+  "introPublication": "published"
 }
