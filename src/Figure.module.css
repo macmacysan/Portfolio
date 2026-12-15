@@ -53,3 +53,9 @@
   color: var(--accent);
   background: #19171f;
 }
+
+.instrument { background: #143e80; border-radius: 24px; overflow: hidden; min-height: 440px; padding: 35px 10px; }
+.instrument figcaption, .controls { color: #e0eaff; font-family: var(--sans); letter-spacing: .02em; }
+.controls button { background: #214d8e; color: white; border-color: #6985ac; width: 44px; height: 44px; border-radius: 50%; }
+.thumb { background: #143e80; color: #b9d6ff; }
+@media(max-width: 540px) { .instrument { border-radius: 16px; min-height: 280px; } }

@@ -442,3 +442,93 @@ select:focus-visible {
   border-left: 2px solid var(--accent);
   padding-left: 1rem;
 }
+
+/* Signalform — cobalt / porcelain visual system */
+:root {
+  --bg: #f3f5f7;
+  --surface: #e8edf3;
+  --text: #132a42;
+  --muted: #506478;
+  --accent: #174cbd;
+  --line: #c9d3df;
+  --sans: "Segoe UI Variable", "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+::selection { background: #174cbd; color: white; }
+html { scroll-behavior: smooth; scrollbar-color: #8b9db2 var(--bg); }
+.shell { max-width: 1600px; padding-inline: clamp(22px, 6vw, 96px); }
+header { min-height: 104px; }
+.brand { letter-spacing: -.04em; font-weight: 750; }
+nav a { padding-block: 12px; }
+nav a:last-child { background: var(--text); color: white; border: 0; border-radius: 24px; padding: 13px 22px; }
+h1, h2, h3 { letter-spacing: -.04em; font-weight: 600; text-wrap: balance; }
+.hero { min-height: min(790px, calc(100svh - 104px)); grid-template-columns: 1.2fr 1fr; gap: 4%; padding-block: 76px; }
+h1 { font-size: clamp(48px, 5.8vw, 88px); line-height: 1.04; }
+.hero h1 span + span { margin-top: .12em; }
+.hero .eyebrow { text-transform: none; letter-spacing: 0; font: 500 15px var(--sans); margin-bottom: 26px; }
+.intro { max-width: 53ch; font-size: 17px; margin-top: 28px; }
+.actions { gap: 24px; margin-top: 34px; flex-wrap: wrap; }
+.primary { color: white; background: var(--accent); border-radius: 28px; padding: 15px 24px; min-height: 48px; }
+.primary:hover { color: white; background: #123c97; }
+a, button { transition: color .2s, background .2s, transform .2s; }
+button:active, .primary:active { transform: translateY(1px); }
+.primary:hover { transform: translateY(-2px); }
+.section { padding-block: 70px; }
+.sectionHead { margin-bottom: 36px; }
+h2 { font-size: clamp(32px, 3.4vw, 48px); }
+h3 { font-size: clamp(22px, 2.2vw, 32px); }
+.project { padding-block: 30px; transition: background .2s, transform .2s; }
+.project:hover { background: #e9eef5; transform: translateY(-2px); }
+.thumbnail { aspect-ratio: 1.6; border-radius: 12px; border: 0; width: 25%; }
+.thumbnail img { transition: transform .3s; }
+.project:hover .thumbnail img { transform: scale(1.03); }
+.project p { max-width: 65ch; line-height: 1.7; }
+.arrow { border: 1px solid var(--line); border-radius: 50%; width: 48px; height: 48px; display: grid; place-items: center; flex: none; }
+.skills { gap: 0; margin: 0; }
+.skills li { background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 23px 24px 23px 0; flex: 1 1 33%; min-width: min(270px, 100%); }
+.skills li p { font-size: 14px; }
+.profile { max-width: 850px; }
+.profile p { margin-top: 16px; font-size: 17px; }
+.linkList a { padding-block: 10px; }
+.section ol { padding-left: 24px; max-width: 900px; }
+.section ol li { padding: 14px 0 14px 12px; color: var(--muted); }
+.filters { gap: 20px; padding: 24px; background: var(--surface); border-radius: 12px; margin-bottom: 30px; }
+input, textarea, select { border-radius: 8px; background: #fff; min-height: 46px; padding: 13px 15px; }
+input, textarea { width: 100%; min-width: 0; }
+textarea { min-height: 150px; resize: vertical; }
+#contact { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 8%; }
+#contact .sectionHead { grid-column: 1; margin: 0; }
+#contact > p { grid-column: 1; max-width: 34ch; font-size: 20px; }
+#contact form { grid-column: 2; grid-row: 1 / span 3; margin: 0; width: 100%; }
+footer { min-height: 110px; font-weight: 600; }
+.hero > div { animation: hero-arrive .7s cubic-bezier(.16,1,.3,1); }
+@keyframes hero-arrive { from { opacity: .4; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media(max-width: 900px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; padding-block: 56px; }
+  .hero figure { min-height: 340px; margin-top: 22px; }
+  .hero h1 { max-width: 14ch; }
+  #contact { display: block; }
+  #contact > p { margin-block: 20px; }
+  #contact form { max-width: 100%; }
+}
+@media(max-width: 540px) {
+  header { min-height: 110px; }
+  nav { gap: 8px 16px; }
+  nav a { min-height: 44px; display: inline-flex; align-items: center; }
+  nav a:last-child { padding: 10px 16px; }
+  .hero { padding-block: 40px; }
+  h1 { font-size: clamp(42px, 10.8vw, 58px); }
+  .hero figure { min-height: 280px; }
+  .section { padding-block: 44px; }
+  .thumbnail { width: 100%; aspect-ratio: 2; }
+  .project { gap: 18px; }
+  .sectionHead { align-items: flex-start; }
+  .filters { padding: 18px; }
+  .filters label { width: 100%; }
+  .filters input, .filters select { width: 100%; }
+  .skills li { flex-basis: 100%; }
+}
+@media(prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
