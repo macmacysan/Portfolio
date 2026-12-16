@@ -4,55 +4,42 @@
     "about_me": true,
     "featured_projects": true,
     "project_library": true,
-    "core_capabilities": true,
+    "core_capabilities": false,
     "technical_stack": true,
-    "automation_lab": false,
+    "automation_lab": true,
     "services": true,
-    "methodology": true,
-    "experience": true,
-    "education": true,
+    "methodology": false,
+    "experience": false,
+    "education": false,
     "certifications": false,
     "resources": false,
     "testimonials": false,
     "articles": false,
-    "contact": true
+    "contact": true,
+    "time": false,
+    "faq": false
   },
   "navigation": [
     {
-      "label": "Home",
-      "target": "hero",
-      "enabled": true
-    },
-    {
-      "label": "Projects",
       "target": "featured_projects",
+      "label": "Work",
       "enabled": true
     },
     {
-      "label": "Lab",
-      "target": "automation_lab",
+      "label": "Services",
+      "target": "services",
       "enabled": true
     },
     {
-      "label": "Expertise",
-      "target": "core_capabilities",
-      "enabled": true
-    },
-    {
-      "label": "About",
       "target": "about_me",
+      "label": "About",
       "enabled": true
     },
     {
-      "label": "Resources",
-      "target": "resources",
-      "enabled": true
-    },
-    {
-      "label": "Contact",
       "target": "contact",
+      "label": "Contact",
       "enabled": true
     }
   ],
-  "publishingMode": "preview"
+  "publishingMode": "auto"
 }

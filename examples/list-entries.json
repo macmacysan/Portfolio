@@ -2,6 +2,7 @@
   "services": [
     {
       "publication": "sample",
+      "heading": "Need help with reports?",
       "text": "[Approved service]"
     }
   ],

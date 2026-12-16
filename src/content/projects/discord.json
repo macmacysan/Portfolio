@@ -1,0 +1,19 @@
+{
+  "title": "Tracking gaming sessions in Discord",
+  "summary": "Uses a Discord bot to log game sessions and organize player records.",
+  "category": "Community",
+  "publication": "sample",
+  "status": "Unverified draft",
+  "order": 20,
+  "featured": false,
+  "technologies": [
+    "Discord",
+    "AI agents",
+    "JS"
+  ],
+  "integrations": [],
+  "cover": {
+    "src": "/previews/flow.svg",
+    "alt": "Illustrated workflow connecting three steps"
+  }
+}

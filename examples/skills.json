@@ -6,6 +6,9 @@
     "description": "[Describe use]",
     "proficiency": "[Verified classification]",
     "icon": "/media/technology.svg",
-    "relatedProjects": ["signal-router"]
+    "relatedProjects": [
+      "signal-router"
+    ],
+    "highlight": true
   }
 ]

@@ -1,0 +1,19 @@
+{
+  "title": "Sending financial reports for review",
+  "summary": "Uses Make to send Xero reports to Asana for review.",
+  "category": "Accounting",
+  "publication": "sample",
+  "status": "Unverified draft",
+  "order": 6,
+  "featured": false,
+  "technologies": [
+    "Make",
+    "Xero",
+    "Asana"
+  ],
+  "integrations": [],
+  "cover": {
+    "src": "/previews/report.svg",
+    "alt": "Illustrated sales dashboard with sample figures"
+  }
+}

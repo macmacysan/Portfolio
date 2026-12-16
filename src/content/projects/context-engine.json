@@ -1,13 +1,19 @@
 {
-  "title": "Multi-Branch POS & Reporting Dashboard",
+  "title": "Five stores, one sales report",
   "category": "Business systems",
-  "summary": "I built a point-of-sale system that brought sales reporting from five retail branches into one dashboard.",
+  "summary": "I brought sales from five retail branches together so managers could check them in one place.",
   "order": 1,
   "featured": true,
   "figure": "wave",
   "publication": "published",
   "status": "Delivered",
   "classification": "Employment",
-  "technologies": ["Google Apps Script"],
-  "integrations": []
+  "technologies": [
+    "Google Apps Script"
+  ],
+  "integrations": [],
+  "cover": {
+    "src": "/previews/report.svg",
+    "alt": "Illustrated sales dashboard with sample figures"
+  }
 }

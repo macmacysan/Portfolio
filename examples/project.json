@@ -9,11 +9,15 @@
   "status": "Prototype",
   "classification": "Example design",
   "complexity": "Example classification",
-  "technologies": ["Example technology"],
-  "integrations": ["Example integration"],
+  "technologies": [
+    "Example technology"
+  ],
+  "integrations": [
+    "Example integration"
+  ],
   "cover": {
-    "src": "/media/cover.webp",
-    "alt": "Example cover"
+    "src": "/previews/report.svg",
+    "alt": "Illustrated sales dashboard with sample figures"
   },
   "screenshots": [
     {
@@ -41,5 +45,6 @@
       "label": "Example workflow",
       "url": "/downloads/example.json"
     }
-  ]
+  ],
+  "previewVideo": "/previews/example.mp4"
 }

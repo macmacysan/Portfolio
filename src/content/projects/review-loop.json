@@ -1,13 +1,20 @@
 {
-  "title": "Android Point-of-Sale System",
+  "title": "Recording daily sales on Android",
   "category": "Mobile applications",
-  "summary": "An Android point-of-sale app developed for daily sales transactions.",
-  "order": 2,
-  "featured": true,
+  "summary": "I built an app for staff to enter sales on an Android device.",
+  "order": 7,
+  "featured": false,
   "figure": "orbit",
   "publication": "published",
   "status": "Delivered",
   "classification": "Employment",
-  "technologies": ["Android", "Flutter"],
-  "integrations": []
+  "technologies": [
+    "Android",
+    "Flutter"
+  ],
+  "integrations": [],
+  "cover": {
+    "src": "/previews/mobile.svg",
+    "alt": "Illustrated checkout on a phone"
+  }
 }

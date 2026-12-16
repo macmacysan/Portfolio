@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<defs>
+<radialGradient id="glow" cx="32%" cy="33%" r="85%">
+<stop stop-color="#21554e"/>
+<stop offset="1" stop-color="#0d1722"/>
+</radialGradient>
+</defs>
+<rect width="640" height="360" fill="url(#glow)"/>
+<path d="M18 44V18H44M596 18h26v26M18 316v26h26M596 342h26v-26" stroke="#80dac1" stroke-width="2" fill="none"/>
+<path d="M213 0v360M427 0v360M0 120h640M0 240h640" stroke="#a0f6df" opacity=".10"/>
+<rect x="213" y="16" width="214" height="328" rx="26" fill="#edf6ff"/>
+<rect x="221" y="24" width="198" height="312" rx="22" fill="#101923" stroke="#385560"/>
+<text x="245" y="83" fill="#edf6ff" font-family="Arial,sans-serif" font-size="25" font-weight="bold">Checkout</text>
+<text x="245" y="132" fill="#edf6ff" font-family="Arial,sans-serif" font-size="18" font-weight="bold">3 items</text>
+<text x="245" y="183" fill="#edf6ff" font-family="Arial,sans-serif" font-size="30" font-weight="bold">₱ 1,250</text>
+<rect x="238" y="250" width="164" height="58" rx="9" fill="#6fe4c2"/>
+<text x="257" y="287" fill="#101923"  font-family="Arial,sans-serif" font-size="21" font-weight="bold">Record sale</text>
+</svg>

@@ -157,7 +157,7 @@ export function AgentDemo({ demo }: { demo: Demo }) {
           ? demo.enabled && demo.endpoint
             ? "LIVE INTEGRATION"
             : "OFFLINE INTEGRATION"
-          : "LOCAL SIMULATION"}
+          : "Browser simulation · Sample data only"}
       </small>
       <h3>{demo.name}</h3>
       {body}

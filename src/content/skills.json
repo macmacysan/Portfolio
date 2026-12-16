@@ -2,326 +2,433 @@
   {
     "publication": "published",
     "name": "n8n",
-    "category": "Automation"
+    "category": "Automation",
+    "relatedProjects": [
+      "bookings",
+      "facebook",
+      "follow-up",
+      "jobs",
+      "signal-router",
+      "video"
+    ],
+    "highlight": true
   },
   {
     "publication": "published",
     "name": "Make",
-    "category": "Automation"
+    "category": "Automation",
+    "relatedProjects": [
+      "email",
+      "financial-reports"
+    ],
+    "highlight": true
   },
   {
     "publication": "published",
     "name": "Zapier",
-    "category": "Automation"
+    "category": "Automation",
+    "relatedProjects": [
+      "asana",
+      "content-drafts",
+      "inquiries"
+    ],
+    "highlight": true
   },
   {
     "publication": "published",
     "name": "GoHighLevel",
-    "category": "Automation"
+    "category": "Automation",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Power Automate",
-    "category": "Automation"
+    "category": "Automation",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Python",
-    "category": "Development"
+    "category": "Development",
+    "relatedProjects": [],
+    "highlight": true
   },
   {
     "publication": "published",
     "name": "JavaScript",
-    "category": "Development"
+    "category": "Development",
+    "relatedProjects": [],
+    "highlight": true
   },
   {
     "publication": "published",
     "name": "TypeScript",
-    "category": "Development"
+    "category": "Development",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Google Apps Script",
-    "category": "Development"
+    "category": "Development",
+    "relatedProjects": [
+      "context-engine",
+      "signal-router"
+    ],
+    "highlight": true
   },
   {
     "publication": "published",
     "name": "HTML / CSS",
-    "category": "Development"
+    "category": "Development",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "SQL",
-    "category": "Development"
+    "category": "Development",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Git / GitHub",
-    "category": "Development"
+    "category": "Development",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Docker",
-    "category": "Development"
+    "category": "Development",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "OpenAI API",
-    "category": "AI & agents"
+    "category": "AI & agents",
+    "relatedProjects": [],
+    "highlight": true
   },
   {
     "publication": "published",
     "name": "ChatGPT",
-    "category": "AI & agents"
+    "category": "AI & agents",
+    "relatedProjects": [],
+    "highlight": true
   },
   {
     "publication": "published",
     "name": "Claude AI",
-    "category": "AI & agents"
+    "category": "AI & agents",
+    "relatedProjects": [],
+    "highlight": true
   },
   {
     "publication": "published",
     "name": "Anthropic API",
-    "category": "AI & agents"
+    "category": "AI & agents",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Gemini",
-    "category": "AI & agents"
+    "category": "AI & agents",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "AI Agents",
-    "category": "AI & agents"
+    "category": "AI & agents",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Dots",
-    "category": "AI & agents"
+    "category": "AI & agents",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Ollama",
-    "category": "AI & agents"
+    "category": "AI & agents",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Slack",
-    "category": "Collaboration"
+    "category": "Collaboration",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Microsoft Teams",
-    "category": "Collaboration"
+    "category": "Collaboration",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Telegram",
-    "category": "Collaboration"
+    "category": "Collaboration",
+    "relatedProjects": [
+      "cashier"
+    ]
   },
   {
     "publication": "published",
     "name": "Discord",
-    "category": "Collaboration"
+    "category": "Collaboration",
+    "relatedProjects": [
+      "discord"
+    ]
   },
   {
     "publication": "published",
     "name": "WhatsApp Business",
-    "category": "Collaboration"
+    "category": "Collaboration",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Gmail",
-    "category": "Collaboration"
+    "category": "Collaboration",
+    "relatedProjects": [
+      "email",
+      "follow-up"
+    ],
+    "highlight": true
   },
   {
     "publication": "published",
     "name": "Google Workspace",
-    "category": "Collaboration"
+    "category": "Collaboration",
+    "relatedProjects": [
+      "cashier"
+    ],
+    "highlight": true
   },
   {
     "publication": "published",
     "name": "Notion",
-    "category": "Collaboration"
+    "category": "Collaboration",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "ClickUp",
-    "category": "Collaboration"
+    "category": "Collaboration",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Asana",
-    "category": "Collaboration"
+    "category": "Collaboration",
+    "relatedProjects": [
+      "financial-reports"
+    ],
+    "highlight": true
   },
   {
     "publication": "published",
     "name": "Monday.com",
-    "category": "Collaboration"
+    "category": "Collaboration",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Trello",
-    "category": "Collaboration"
+    "category": "Collaboration",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "TickTick",
-    "category": "Collaboration"
+    "category": "Collaboration",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "HubSpot",
-    "category": "CRM & operations"
+    "category": "CRM & operations",
+    "relatedProjects": [],
+    "highlight": true
   },
   {
     "publication": "published",
     "name": "Airtable",
-    "category": "CRM & operations"
+    "category": "CRM & operations",
+    "relatedProjects": [],
+    "highlight": true
   },
   {
     "publication": "published",
     "name": "Shopify",
-    "category": "CRM & operations"
+    "category": "CRM & operations",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Stripe",
-    "category": "CRM & operations"
+    "category": "CRM & operations",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "QuickBooks",
-    "category": "CRM & operations"
+    "category": "CRM & operations",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Zendesk",
-    "category": "CRM & operations"
+    "category": "CRM & operations",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Google Sheets",
-    "category": "Data & infrastructure"
+    "category": "Data & infrastructure",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Excel",
-    "category": "Data & infrastructure"
+    "category": "Data & infrastructure",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Supabase",
-    "category": "Data & infrastructure"
+    "category": "Data & infrastructure",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "PostgreSQL",
-    "category": "Data & infrastructure"
+    "category": "Data & infrastructure",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Firebase",
-    "category": "Data & infrastructure"
+    "category": "Data & infrastructure",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "MySQL",
-    "category": "Data & infrastructure"
+    "category": "Data & infrastructure",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Google Cloud",
-    "category": "Data & infrastructure"
+    "category": "Data & infrastructure",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Cloudflare",
-    "category": "Data & infrastructure"
+    "category": "Data & infrastructure",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "REST APIs",
-    "category": "Integration"
+    "category": "Integration",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Webhooks",
-    "category": "Integration"
+    "category": "Integration",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "JSON",
-    "category": "Integration"
+    "category": "Integration",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "OAuth",
-    "category": "Integration"
+    "category": "Integration",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "RAG",
-    "category": "Integration"
+    "category": "Integration",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Prompt Engineering",
-    "category": "Integration"
+    "category": "Integration",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Workflow Testing",
-    "category": "Integration"
+    "category": "Integration",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Error Handling",
-    "category": "Integration"
+    "category": "Integration",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Process Mapping",
-    "category": "Integration"
+    "category": "Integration",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Technical Documentation",
-    "category": "Integration"
+    "category": "Integration",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Android development",
-    "category": "Additional experience"
+    "category": "Additional experience",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Windows development",
-    "category": "Additional experience"
+    "category": "Additional experience",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Web development",
-    "category": "Additional experience"
+    "category": "Additional experience",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "POS systems",
-    "category": "Additional experience"
+    "category": "Additional experience",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Sales reporting",
-    "category": "Additional experience"
+    "category": "Additional experience",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "VS Code",
-    "category": "Additional experience"
+    "category": "Additional experience",
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "OpenAI Codex",
-    "category": "Additional experience"
+    "category": "Additional experience",
+    "relatedProjects": []
   }
 ]

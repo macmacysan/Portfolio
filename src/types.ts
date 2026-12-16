@@ -19,7 +19,7 @@ export interface PortfolioContent {
     lists: {
       [K in keyof Lists]: K extends "resources"
         ? { label: string; file: string }[]
-        : { text: string }[];
+        : { heading?: string; text: string }[];
     };
   };
   profile: Profile | null;

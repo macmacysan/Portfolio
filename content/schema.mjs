@@ -47,6 +47,7 @@ export const projectSchema = z.strictObject({
   technologies: strings,
   integrations: strings,
   cover: media.optional(),
+  previewVideo: url,
   screenshots: images,
   diagrams: images,
   videos: links,
@@ -63,6 +64,7 @@ export const skillSchema = z.strictObject({
   name: required,
   category: str.optional(),
   icon: url,
+  highlight: z.boolean().optional(),
   description: str.optional(),
   proficiency: str.optional(),
   relatedProjects: strings,
@@ -70,7 +72,7 @@ export const skillSchema = z.strictObject({
 const base = { publication, name: required },
   steps = z.array(z.tuple([required, required])).min(1);
 export const demoSchema = z.discriminatedUnion("kind", [
-  z.strictObject({ ...base, kind: z.literal("simulation"), steps }),
+  z.strictObject({ ...base, kind: z.literal("simulation"), steps, card: z.strictObject({ title: required, summary: required, cover: media, previewVideo: url }).optional() }),
   z.strictObject({ ...base, kind: z.literal("workflow"), steps }),
   z.strictObject({
     ...base,
@@ -99,7 +101,7 @@ export const demoSchema = z.discriminatedUnion("kind", [
     prompt: required,
   }),
 ]);
-const row = z.strictObject({ publication, text: required });
+const row = z.strictObject({ publication, heading: required.optional(), text: required });
 const resource = z.strictObject({
   publication,
   label: required,

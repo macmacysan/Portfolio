@@ -1,0 +1,19 @@
+{
+  "title": "Tracking cashier reports and payments",
+  "summary": "Developed a desktop app for cashier reports, expenses, income, and installment tracking.",
+  "category": "Accounting",
+  "publication": "sample",
+  "status": "Unverified draft",
+  "order": 31,
+  "featured": false,
+  "technologies": [
+    "Electron",
+    "Telegram",
+    "Google Workspace"
+  ],
+  "integrations": [],
+  "cover": {
+    "src": "/previews/report.svg",
+    "alt": "Illustrated sales dashboard with sample figures"
+  }
+}

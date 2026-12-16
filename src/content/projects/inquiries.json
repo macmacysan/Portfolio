@@ -1,0 +1,17 @@
+{
+  "title": "Sorting sales inquiries for follow-up",
+  "summary": "Checks lead details against rules and routes suitable leads for follow-up.",
+  "category": "Sales",
+  "publication": "sample",
+  "status": "Unverified draft",
+  "order": 2,
+  "featured": false,
+  "technologies": [
+    "Zapier"
+  ],
+  "integrations": [],
+  "cover": {
+    "src": "/previews/flow.svg",
+    "alt": "Illustrated workflow connecting three steps"
+  }
+}

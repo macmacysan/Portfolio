@@ -6,5 +6,29 @@
       "maxChars": 8000
     }
   },
-  "buildPath": "comp"
+  "buildPath": "comp",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/style.css"
+        ],
+        "createdAt": "2026-12-16T01:17:33.590Z",
+        "reason": "Library navigation tabs explicitly reset border-radius to 0. Verified both tabs render with 0px corners. The 3px underline indicates the active page."
+      },
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "files": [
+          "src/flow.css"
+        ],
+        "createdAt": "2026-12-16T06:12:00.230Z",
+        "reason": "Deliberate display face paired with Manrope body text for the MV photography-inspired portfolio."
+      }
+    ]
+  }
 }

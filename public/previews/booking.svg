@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<defs>
+<radialGradient id="glow" cx="32%" cy="33%" r="85%">
+<stop stop-color="#21554e"/>
+<stop offset="1" stop-color="#0d1722"/>
+</radialGradient>
+</defs>
+<rect width="640" height="360" fill="url(#glow)"/>
+<path d="M18 44V18H44M596 18h26v26M18 316v26h26M596 342h26v-26" stroke="#80dac1" stroke-width="2" fill="none"/>
+<path d="M213 0v360M427 0v360M0 120h640M0 240h640" stroke="#a0f6df" opacity=".10"/>
+<rect x="70" y="42" width="500" height="276" rx="16" fill="#101923" stroke="#385560"/>
+<text x="100" y="91" fill="#edf6ff" font-family="Arial,sans-serif" font-size="25" font-weight="bold">Friday appointments</text>
+<rect x="97" y="113" width="444" height="50" rx="9" fill="#1d2b3b"/>
+<text x="118" y="145" fill="#edf6ff" font-family="Arial,sans-serif" font-size="19" font-weight="bold">1:00 pm</text>
+<text x="373" y="145" fill="#edf6ff" font-family="Arial,sans-serif" font-size="18" font-weight="bold">Booked</text>
+<rect x="97" y="171" width="444" height="50" rx="9" fill="#1d2b3b"/>
+<text x="118" y="203" fill="#edf6ff" font-family="Arial,sans-serif" font-size="19" font-weight="bold">2:00 pm</text>
+<text x="373" y="203" fill="#edf6ff" font-family="Arial,sans-serif" font-size="18" font-weight="bold">Booked</text>
+<rect x="97" y="229" width="444" height="50" rx="9" fill="#6fe4c2"/>
+<text x="118" y="261" fill="#101923"  font-family="Arial,sans-serif" font-size="19" font-weight="bold">3:00 pm</text>
+<text x="373" y="261" fill="#101923"  font-family="Arial,sans-serif" font-size="18" font-weight="bold">Confirmed</text>
+</svg>

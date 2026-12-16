@@ -1,0 +1,106 @@
+/* The hero diagram uses the same theme tokens as the project and tools pages. */
+:root { --signal:light-dark(#096859,#95dec9); --manual:light-dark(#465879,#a5b7d2); }
+h1,h2,h3,.brand { font-family:"Space Grotesk Variable",var(--sans); }
+h2,h3 { font-weight:630; letter-spacing:-.04em; }
+.hero .proof { font-size:15px; }
+.proof strong { color:var(--text); font-weight:750; }
+
+.hero h1 { font-weight:700; letter-spacing:-.045em; word-spacing:.035em; }
+small, .study dt {
+  font-family:var(--mono);
+  letter-spacing:.045em;
+}
+.eyebrow { color:var(--muted); line-height:1.5; font-size:13px; letter-spacing:.055em; font-weight:650; }
+.hero .eyebrow::before { content:""; display:inline-block; width:22px; height:2px; background:currentColor; flex:none; }
+.primary, .actions a.primary { font-weight:750; border-radius:6px; }
+#services .benefits>div { border-color:var(--line); }
+.benefits h3::before { color:var(--accent); content:"/ "; font:inherit; }
+.workLink .previewMedia { border:1px solid var(--line); }
+.workLink img { transition:transform .35s ease; }
+#about_me .profile { align-items:center; gap:clamp(20px,4vw,56px); }
+#about_me .profile img { width:clamp(155px,17vw,230px); aspect-ratio:1; object-fit:cover; object-position:center 33%; border-radius:12px; }
+#about_me .profile strong { color:var(--signal); font:14px/1.6 var(--mono); }
+#about_me .sectionHead { margin-bottom:16px; }
+#contact .contactCopy p { margin-top:0; }
+#contact .sectionHead { margin-bottom:16px; }
+.flowPlayback {
+  position:absolute;
+  inset:0;
+  width:100%;
+  border:0;
+  padding:0;
+  background:transparent;
+}
+.flowPlayback:focus-visible::after {
+  content:attr(aria-label);
+  background:var(--panel);
+  color:var(--text);
+  padding:6px 10px;
+}
+.workflowHero {
+  margin:0;
+  position:relative;
+  width:100%;
+  max-width:310px;
+  justify-self:center;
+}
+.workflowHero svg { display:block; width:100%; overflow:visible; }
+.workflowHero path, .workflowHero circle {
+  fill:none; stroke:var(--muted); stroke-width:2; stroke-linecap:round; stroke-linejoin:round;
+}
+.workflowHero .frame, .workflowHero .wire { stroke:var(--line); stroke-width:1.5; }
+.workflowHero .node { fill:var(--panel); stroke:var(--line); stroke-width:1.5; }
+.workflowHero .bar, .workflowHero .lens, .workflowHero .sequence circle { fill:var(--accent); stroke:none; }
+.workflowHero .lens { filter:drop-shadow(0 0 12px color-mix(in srgb,var(--accent) 18%,transparent)); }
+.workflowHero .monogram { stroke:var(--action-text); stroke-width:3; }
+.workflowHero .focusRing { stroke:var(--accent); stroke-width:1; stroke-dasharray:1 4; opacity:.6; }
+.workflowHero .check, .workflowHero .travel { stroke:var(--accent); stroke-width:3; }
+.workflowHero .travel { stroke-dasharray:9 100; }
+.workflowHero text { font:600 14px var(--sans); fill:var(--muted); text-anchor:middle; }
+@media(prefers-reduced-motion:reduce) {
+  .flowPlayback, .workflowHero .travel { display:none; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .workflowHero .sequence { animation:scene 5s linear infinite; }
+  .workflowHero .travel { animation:send 2.4s ease-in-out both; }
+  .workflowHero .check { stroke-dasharray:1; animation:draw .45s ease-out 2.2s both; }
+  .workflowHero .bar { transform-box:fill-box; transform-origin:center bottom; animation:grow .5s ease-out both; }
+  .workflowHero .focusRing { transform-origin:center; transform-box:fill-box; animation:focusLens 5s ease-in-out infinite; }
+  .workflowHero[data-paused=true] * { animation-play-state:paused; }
+  @keyframes scene { 0%,100% {opacity:0} 9%,91% {opacity:1} }
+  @keyframes send { from {stroke-dashoffset:12} to {stroke-dashoffset:-105} }
+  @keyframes draw { from {stroke-dashoffset:1} to {stroke-dashoffset:0} }
+  @keyframes grow { from {transform:scaleY(.06)} }
+  @keyframes focusLens { 0%,48%,100% {transform:scale(1)} 27% {transform:scale(1.12) rotate(22deg)} }
+  .workLink:hover img { transform:scale(1.03); }
+  @supports (animation-timeline:view()) {
+    .workItem, .benefits>div, .profile { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 32%; }
+    @keyframes rise { from { transform:translateY(18px); opacity:.45; } to { transform:none; opacity:1; } }
+  }
+}
+@media(max-width:1060px) {
+  .hero { column-gap:3%; }
+}
+@media(min-width:950px) {
+  .hero h1 { font-size:min(5.18vw,76px); line-height:1.12; }
+  .hero h1 span { display:inline; }
+  .hero h1 span:nth-child(odd)::after { content:" "; }
+  .hero h1 span:nth-child(2)::after { content:"\A"; white-space:pre; }
+  .hero .intro { max-width:58ch; font-size:clamp(16px,1.35vw,19px); }
+}
+@media(min-width:360px) and (max-width:639px) {
+  .brand { gap:6px; }
+  .brand svg { display:block; flex:none; width:24px; }
+}
+@media(max-width:760px) {
+  .hero { min-height:0; padding-block:28px 22px; row-gap:16px; }
+  .workflowHero { max-width:244px; }
+  .hero h1 { font-size:clamp(40px,10.8vw,60px); line-height:1.03; }
+  .menuToggle { border:none; background:none; padding:0 6px; font-weight:650; }
+  .hero .intro { font-size:16px; line-height:1.55; }
+  .hero .actions { margin-top:14px; }
+  .hero .proof { margin-top:10px; font-size:clamp(12px,3.45vw,15px); letter-spacing:0; }
+  .hero .eyebrow { margin-bottom:14px; letter-spacing:.02em; font-size:clamp(11px,3vw,13px); }
+  .hero .intro { margin-top:14px; }
+  #about_me .profile img { width:132px; }
+}

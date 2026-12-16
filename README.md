@@ -1,5 +1,7 @@
 # Signalform
 
+Before changing the homepage, read the [portfolio direction and evidence](PORTFOLIO-STRATEGY.md).
+
 A static React, TypeScript and Vite portfolio. The existing SVG signal field, responsive layout and section switches are shared across preview and published builds.
 
 ## Run and verify
@@ -36,3 +38,21 @@ The webhook demo remains offline until both `enabled: true` and a same-origin `/
 ## Dependencies
 
 Marked compiles Markdown and Zod validates authored JSON in the Vite content loader. Both are development dependencies. The browser receives the filtered content and rendered case studies.
+
+Homepage lists in src/content/site.json use required publication and text, with an optional heading for service descriptions and FAQ questions. The time list supplies the calculator introduction. Empty or disabled lists hide their section. Auto mode shows samples locally and excludes them from production builds.
+
+## Card images, hover clips and tools
+
+Every project uses a 16:9 cover. Set `cover.src` and `cover.alt` in its JSON under [projects](src/content/projects/). For the booking and email simulations, use the matching `card` object in [demos.json](src/content/demos.json). A simulation with a card appears in featured work when both sections are enabled. Shared template images live in [public/previews](public/previews/). Use a new name to change just one card.
+
+For a public, silent preview, put a short 16:9 MP4 in public/previews and add `"previewVideo": "/previews/booking.mp4"` beside the cover object. This optional field is separate from the full case study video links. The poster remains until playback starts. Mouse hover and keyboard focus start the clip, Escape stops it, and Play works on touch and with reduced motion. Keep essential information in the text and alt description. Never put private recordings or unredacted client data in public, even for drafts.
+
+Set `highlight` to true on skills to include them in the moving row. With no highlights it uses all visible skills. Reduced motion disables automatic scrolling.
+
+## Projects and tools
+
+Open `#project_library` for project filters or `#/tools` for the full list of tools and related work. The homepage only shows featured cards and the scrolling strip. Both routes use the same publication filters as the homepage.
+
+## Optional direct contact
+
+Static builds default to email drafts. For Cloudflare Pages with Functions, deploy functions/api/contact.js alongside the site. Set CONTACT_ENABLED=true, CONTACT_FROM (verified sender), CONTACT_TO and the server secret RESEND_API_KEY in the function environment. Apply request rate limits to /api/contact before enabling it. Only set VITE_CONTACT_ENABLED=true at build time when the same-origin endpoint is configured. Never prefix secrets with VITE_. This option sends form details through Resend. A plain Vite preview does not run Pages Functions. Other hosts can provide their own POST /api/contact accepting JSON fields Name, email, message and optional Estimate and returning {"ok":true} after acceptance. Failed requests keep the message and show the email alternative.

@@ -1,7 +1,9 @@
+import "@fontsource-variable/space-grotesk";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   site,
+  profile,
   config,
   projects,
   demos,
@@ -12,8 +14,9 @@ import {
 import { Hero, Skills, Timeline, Downloads, ContactForm } from "./components";
 import { ProjectShowcase, ProjectCaseStudy } from "./Projects";
 import { AgentDemo } from "./Lab";
-import { ProfessionalProfile, TechnicalSkills } from "./Profile";
+import { ProfessionalProfile, TechnicalSkills, ToolStrip } from "./Profile";
 import "./style.css";
+import "./flow.css";
 function Header() {
   const [menu, setMenu] = useState(false);
   const [theme, setTheme] = useState(document.documentElement.dataset.theme || "system");
@@ -26,19 +29,19 @@ function Header() {
     <header>
       <a className="brand" href="#">
         <svg viewBox="0 0 30 30" aria-hidden="true">
-          {[0, 1, 2, 3].map((i) => (
-            <path
-              key={i}
-              d={`M${1 + i * 6} 23l5-16h3l-5 16z`}
-              fill="currentColor"
-            />
-          ))}
+          <path d="M2 24V6l8 12 8-12v18M18 6l6 17 5-17" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round"/>
         </svg>
         {site.brand}
       </a>
-      <select aria-label="Theme" value={theme} onChange={e => changeTheme(e.target.value)}>
+      <label className="themeControl" title={"Theme · " + theme}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65">
+          <circle cx="12" cy="12" r="8" />
+          <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" />
+        </svg>
+        <select aria-label="Theme" value={theme} onChange={e => changeTheme(e.target.value)}>
         <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
-      </select>
+        </select>
+      </label>
       <button className="menuToggle" aria-expanded={menu} aria-controls="navigation" onClick={() => setMenu(!menu)}>Menu</button>
       <nav id="navigation" data-open={menu} aria-label="Main navigation" onClick={() => setMenu(false)}>
         {config.navigation
@@ -53,25 +56,105 @@ function Header() {
     </header>
   );
 }
-function Body({ id }: { id: Exclude<Section, "hero"> }) {
+function DemoPicker() {
+  const [choice, choose] = useState(0);
+  useEffect(() => {
+    const selectDemo = () => {
+      const index = demos.findIndex(d => location.hash === "#demo/" + encodeURIComponent(d.name));
+      if (index >= 0) choose(index);
+    };
+    selectDemo();
+    window.addEventListener("hashchange", selectDemo);
+    return () => window.removeEventListener("hashchange", selectDemo);
+  }, []);
+  const current = demos[choice] ?? demos[0];
+  return <>
+    <div className="workflow">{demos.map((demo,i) =>
+      <button key={demo.name} aria-pressed={choice === i} onClick={() => { location.hash = "demo/" + encodeURIComponent(demo.name); choose(i); }}>{demo.name}</button>)}</div>
+    <AgentDemo key={current.name} demo={current} />
+    {visible("contact") && <a className="caseInquiry" href="#contact">Discuss a similar task ↗</a>}
+  </>;
+}
+
+function TimeCalculator({share}: {share: (summary:string) => void}) {
+  const [currency, setCurrency] = useState("USD");
+  const [rate, setRate] = useState("10");
+  const [portion, setPortion] = useState(50);
+  const [values, setValues] = useState(["30", "4", "22"]);
+  const [minutes, times, days] = values.map(Number);
+  const valid = values.every(v => Number.isInteger(+v) && +v > 0) &&
+    days <= 31 && minutes * times <= 1440 && +rate >= 0 && Number.isFinite(+rate * 8928);
+  const money = (n:number) => n.toLocaleString("en", {style:"currency", currency, currencyDisplay:"code"});
+  const hours = minutes * times * days / 60;
+  const format = (n: number) => n.toLocaleString("en", {maximumFractionDigits: 2});
+  const saved = hours * portion / 100;
+  const summary = [
+    `Current workload: ${minutes} min × ${times} per day × ${days} days = ${format(hours)} hours/month.`,
+    rate && `Labor cost at ${money(+rate)}/hour: ${money(hours * +rate)}/month or ${money(hours * +rate * 12)}/year.`,
+    `If ${portion}% can be automated: ${format(saved)} hours/month potentially freed.`,
+    rate && `Value of that time before expenses: ${money(saved * +rate)}/month or ${money(saved * +rate * 12)}/year.`,
+  ].filter(Boolean).join("\n");
+  return <div className="calculator">
+    <div>
+      {site.lists.time.map(({text}) => <p key={text}>{text}</p>)}
+      {["Minutes per task", "Times per day", "Workdays per month"].map((label,i) =>
+        <label key={label}>{label}
+          <input type="number" min={1} max={i === 2 ? 31 : 1440} value={values[i]}
+            onChange={e => setValues(values.map((v,j) => i === j ? e.target.value : v))}/>
+        </label>)}
+      <label>Currency
+        <select value={currency} onChange={e=>setCurrency(e.target.value)}>
+          {["USD","PHP","AUD","GBP"].map(c=><option key={c}>{c}</option>)}
+        </select>
+      </label>
+      <label>Hourly cost (optional)<input type="number" min="0" step="any" value={rate} onChange={e=>setRate(e.target.value)}/></label>
+      <label>Share you could automate · {portion}%<input type="range" value={portion} onChange={e=>setPortion(+e.target.value)}/></label>
+    </div>
+    <div>
+      <output aria-live="polite">{valid ? <>
+        <strong>{format(hours)} {hours === 1 ? "hour" : "hours"}</strong> per month
+        <p>{format(hours * 12)} hours a year</p>
+        {rate && <p>Current cost · {money(hours * +rate)} monthly / {money(hours * +rate * 12)} yearly</p>}
+        <h3>{format(saved)} hours back per month at {portion}%</h3>
+        {rate && <p>Value of that time · {money(saved * +rate)} monthly / {money(saved * +rate * 12)} yearly</p>}
+        <p>These estimates exclude setup, subscriptions and ongoing checks. Time freed may not reduce payroll.</p>
+      </> : "Use positive whole numbers up to 31 days a month and 24 hours a day. Hourly cost must be zero or more."}</output>
+      {valid && visible("contact") && <a className="caseInquiry" href="#contact" onClick={()=>share(summary)}>Include this estimate in my inquiry ↗</a>}
+    </div>
+  </div>;
+}
+
+function Body({ id, estimate, share }: { estimate:string; share:(value:string)=>void; id: Exclude<Section, "hero"> }) {
   switch (id) {
+    case "services":
+    case "core_capabilities":
+      return <div className="benefits">{site.lists[id].map(({heading,text},i) =>
+        <div key={i}>{heading && <h3>{heading}</h3>}<p>{text}</p></div>)}</div>;
+    case "faq":
+      return site.lists.faq.map(({heading,text},i) => heading
+        ? <details key={i}><summary>{heading}</summary><p>{text}</p></details>
+        : <p key={i}>{text}</p>);
+    case "time":
+      return <TimeCalculator share={share} />;
     case "featured_projects":
       return <ProjectShowcase featured />;
     case "project_library":
-      return <ProjectShowcase />;
+      return null; // Rendered by Library.
     case "about_me":
       return <ProfessionalProfile />;
     case "technical_stack":
-      return <TechnicalSkills />;
+      return <ToolStrip />;
     case "contact":
       return (
         <>
-          <p>{site.contact}</p>
-          <ContactForm />
+          <div className="contactCopy">
+            <p>{site.contact}</p>
+          </div>
+          <ContactForm estimate={estimate} />
         </>
       );
     case "automation_lab":
-      return demos.map((d) => <AgentDemo key={d.name} demo={d} />);
+      return <DemoPicker />;
     case "resources":
       return <Downloads items={site.lists.resources} />;
     case "experience":
@@ -84,24 +167,46 @@ function Body({ id }: { id: Exclude<Section, "hero"> }) {
   }
 }
 const order = Object.keys(site.sections) as (keyof typeof site.sections)[];
+function Library({ tools }: { tools: boolean }) {
+  return <section className="libraryPage">
+    <a href={visible("featured_projects") ? "#featured_projects" : "#"}>← Back to portfolio</a>
+    <h1>Projects &amp; tools</h1>
+    <nav aria-label="Browse portfolio">
+      {visible("project_library") && <a href="#project_library" aria-current={!tools ? "page" : undefined}>Projects</a>}
+      {visible("technical_stack") && <a href="#/tools" aria-current={tools ? "page" : undefined}>Tools and skills</a>}
+    </nav>
+    {tools ? <TechnicalSkills /> : <ProjectShowcase />}
+  </section>;
+}
 function App() {
+  const [estimate, share] = useState("");
   const [hash, setHash] = useState(location.hash);
   useEffect(() => {
     const update = () => setHash(location.hash);
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
   }, []);
+  const tools = hash === "#/tools" && visible("technical_stack");
+  const library = tools || (hash === "#project_library" && visible("project_library"));
   const detail = hash.startsWith("#/project/");
   const project = projects.find(
     (p) => p.slug === hash.slice(10) && accessibleProject(p),
   );
   useEffect(() => {
-    if (detail || !hash) window.scrollTo(0, 0);
-    else document.getElementById(hash.slice(1))?.scrollIntoView();
+    if (detail || library || !hash) {
+      if (hash) document.getElementById("main")?.focus({preventScroll:true});
+      window.scrollTo(0, 0);
+    }
+    else {
+      const target = document.getElementById(hash.startsWith("#demo/") ? "automation_lab" : hash.slice(1));
+      if (target instanceof HTMLDetailsElement) target.open = true;
+      target?.scrollIntoView();
+      if (hash.startsWith("#demo/")) target?.querySelector("summary")?.focus();
+    }
     document.title =
-      (detail ? (project?.title ?? "Project unavailable") + " | " : "") +
+      (library ? (tools ? "Tools and skills | " : "Projects | ") : detail ? (project?.title ?? "Project unavailable") + " | " : "") +
       site.brand;
-  }, [hash, detail, project]);
+  }, [hash, detail, project, library, tools]);
   return (
     <div className="shell">
       <a
@@ -116,7 +221,7 @@ function App() {
       </a>
       <Header />
       <main id="main" tabIndex={-1}>
-        {detail ? (
+        {library ? <Library tools={tools} /> : detail ? (
           project ? (
             <ProjectCaseStudy project={project} />
           ) : (
@@ -128,7 +233,11 @@ function App() {
         ) : (
           <>
             {visible("hero") && <Hero />}
-            {order.filter(visible).map((id) => (
+            {order.filter(id => id !== "project_library" && visible(id)).map((id) => (
+              ["experience","education","core_capabilities","automation_lab"].includes(id) ?
+              <details className="extra" id={id} key={id}>
+                <summary>{site.sections[id]}</summary><Body id={id} estimate={estimate} share={share} />
+              </details> :
               <section className="section" id={id} key={id}>
                 <div className="sectionHead">
                   <div>
@@ -137,13 +246,10 @@ function App() {
                     )}
                     <h2>{site.sections[id]}</h2>
                   </div>
-                  {id === "featured_projects" && visible("project_library") && (
-                    <a href="#project_library">Project library ↗</a>
-                  )}
+                  {id === "featured_projects" && visible("project_library") && <a href="#project_library">All projects ↗</a>}
+                  {id === "technical_stack" && <a href="#/tools">All tools ↗</a>}
                 </div>
-                {id === "project_library" && visible("featured_projects") ? (
-                  <details className="libraryDisclosure"><summary>Browse all projects</summary><Body id={id} /></details>
-                ) : <Body id={id} />}
+                <Body id={id} estimate={estimate} share={share} />
               </section>
             ))}
           </>
@@ -151,6 +257,7 @@ function App() {
       </main>
       <footer>
         {site.brand}
+        {visible("project_library") && <a href="#project_library">Project library ↗</a>}
         {site.contentLabel && <small>{site.contentLabel}</small>}
       </footer>
     </div>

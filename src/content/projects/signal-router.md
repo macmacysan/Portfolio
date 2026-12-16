@@ -1,11 +1,7 @@
-## Context
+## The problem
 
-Business transactions and related reporting included manual work.
+Staff handled parts of each transaction and report by hand.
 
-## Work
+## What I built
 
-Automated business transactions with Google Apps Script and deployed a local n8n server for workflow automation.
-
-## Outcome
-
-The work automated business transaction steps and established a local n8n server for workflows.
+I used Google Apps Script to automate transaction steps. I also set up n8n on a local server to run repeat tasks.

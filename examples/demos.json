@@ -1,15 +1,35 @@
 [
   {
     "kind": "simulation",
-    "steps": [["Read", "Inspect example input."]],
+    "steps": [
+      [
+        "Read",
+        "Inspect example input."
+      ]
+    ],
     "name": "Example simulation",
-    "publication": "sample"
+    "publication": "sample",
+    "card": {
+      "title": "Example",
+      "summary": "Run a sample.",
+      "cover": {
+        "src": "/previews/flow.svg",
+        "alt": "Illustrated workflow connecting three steps"
+      },
+      "previewVideo": "/previews/example.mp4"
+    }
   },
   {
     "kind": "workflow",
     "steps": [
-      ["Input", "Inspect the input schema."],
-      ["Output", "Inspect the output schema."]
+      [
+        "Input",
+        "Inspect the input schema."
+      ],
+      [
+        "Output",
+        "Inspect the output schema."
+      ]
     ],
     "name": "Example workflow",
     "publication": "sample"

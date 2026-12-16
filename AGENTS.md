@@ -1,5 +1,8 @@
 # Working on Signalform
 
+- Before changing positioning or selecting featured work, consult [portfolio strategy](PORTFOLIO-STRATEGY.md) and [client requirements](CLIENT-REQUIREMENTS.md).
+- When reviewing new job posts or portfolio references, save useful findings using the templates in those files. Update existing entries by source URL. Separate confirmed requests, inferred needs and verified experience. Omit private client details.
+
 - Preserve the established layout, custom CSS, section switches and SVG controls. Keep professional content in JSON and project prose in paired Markdown.
 - Use `content/schema.mjs` as the schema source. Extend the derived types, build loader, examples and documentation together. Missing publication metadata must fail validation.
 - Treat samples as unverified. Check publishing at the data boundary, including deep links, related projects and empty sections. Keep private files outside public assets.

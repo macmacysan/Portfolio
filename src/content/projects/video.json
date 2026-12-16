@@ -1,0 +1,19 @@
+{
+  "title": "Preparing short videos for two channels",
+  "summary": "Uses n8n to organize video preparation and publishing for both platforms.",
+  "category": "Marketing",
+  "publication": "sample",
+  "status": "Unverified draft",
+  "order": 28,
+  "featured": false,
+  "technologies": [
+    "n8n",
+    "YouTube",
+    "Facebook"
+  ],
+  "integrations": [],
+  "cover": {
+    "src": "/previews/flow.svg",
+    "alt": "Illustrated workflow connecting three steps"
+  }
+}

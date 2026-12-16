@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { projects, visible, reportingSlug } from "./content";
+import { demos, projects, visible, reportingSlug } from "./content";
 import type { Project } from "./types";
 import { ReportingExample } from "./components";
 import { ProjectFigure } from "./Figures";
@@ -10,6 +10,45 @@ function Artwork({ p }: { p: Project }) {
     <ProjectFigure kind={p.figure} />
   ) : null;
 }
+type PreviewProps = {
+  href: string; title: string; label?: string; summary?: string;
+  cover?: Project["cover"]; previewVideo?: string; action: string; compact?: boolean;
+};
+function PreviewCard({href,title,label,summary,cover,previewVideo,action,compact}: PreviewProps) {
+  const [hover, setHover] = useState(false);
+  const [manual, setManual] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const show = manual || hover;
+  function start() {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setHover(true);
+  }
+  function stop() { setHover(false); setPlaying(false); setManual(false); }
+  return <div className={compact ? "libraryItem" : "workItem"}
+    onPointerEnter={e=>{ if(e.pointerType === "mouse") start(); }}
+    onPointerLeave={e=>{ if(e.pointerType === "mouse") stop(); }}
+    onKeyDown={e=>{if(e.key==="Escape")stop();}}>
+    <a href={href} className={compact ? "project" : "workLink"}
+      onFocus={e=>{if(e.currentTarget.matches(":focus-visible")) start();}} onBlur={stop}
+      onClick={()=>{
+        if (href.startsWith("#demo/") && location.hash === href) {
+          const lab = document.querySelector<HTMLDetailsElement>("#automation_lab");
+          if (lab) { lab.open = true; lab.scrollIntoView(); lab.querySelector("summary")?.focus(); }
+        }
+      }}>
+      {cover && <div className="previewMedia">
+        <img loading="lazy" src={cover.src} alt={cover.alt}/>
+        {previewVideo && show && <video src={previewVideo} muted autoPlay playsInline loop aria-hidden="true"
+          onPlaying={()=>setPlaying(true)} onError={stop} style={{opacity:playing?1:0}}/>}
+      </div>}
+      <div>{label && <small>{label}</small>}<h3>{title}</h3>
+        {summary && <p>{summary}</p>}<span className="projectAction">{action} ↗</span>
+      </div>
+    </a>
+    {cover && previewVideo && <button className="clipToggle" aria-label={(show?"Stop":"Play")+" preview of "+title}
+      onClick={()=>show ? stop() : setManual(true)}>{show?"Stop":"Play"}</button>}
+  </div>;
+}
+
 export function ProjectShowcase({ featured = false }: { featured?: boolean }) {
   const [q, search] = useState(""),
     [category, setCategory] = useState(""),
@@ -44,7 +83,7 @@ export function ProjectShowcase({ featured = false }: { featured?: boolean }) {
   }
   return (
     <div>
-      {!featured && projects.length > 6 && (
+      {!featured && projects.length > 1 && (
         <div className="filters">
           <label>
             Search projects
@@ -84,26 +123,18 @@ export function ProjectShowcase({ featured = false }: { featured?: boolean }) {
       {!featured && (
         <p role="status">
           {matches.length
-            ? matches.length + " projects"
+            ? matches.length + (matches.length === 1 ? " project" : " projects")
             : "No matching projects."}
         </p>
       )}
-      {matches.map((p, i) => (
-        <a className="project" href={"#/project/" + p.slug} key={p.slug}>
-          
-          {featured && (p.cover || p.figure) && (
-            <div className="thumbnail">
-              <Artwork p={p} />
-            </div>
-          )}
-          <div>
-            {p.category && <small>{p.category}</small>}
-            <h3>{p.title}</h3>
-            {p.summary && <p>{p.summary}</p>}<span className="projectAction">Read the case study ↗</span>
-          </div>
-          <span className="arrow">↗</span>
-        </a>
-      ))}
+      <div className={featured ? "workGrid" : "projectList"}>
+        {featured && visible("automation_lab") && demos.map(d =>
+          d.kind === "simulation" && d.card && <PreviewCard key={d.name}
+            {...d.card} href={"#demo/"+encodeURIComponent(d.name)} label="Simulation" action="Try example" />)}
+        {matches.map(p => <PreviewCard key={p.slug} {...p} compact={!featured}
+          href={"#/project/"+p.slug} label={p.publication !== "published" ? "Preview · Unverified draft" : p.category}
+          action="View project" />)}
+      </div>
     </div>
   );
 }
@@ -131,6 +162,7 @@ export function ProjectCaseStudy({ project: p }: { project: Project }) {
         ← Projects
       </a>
       {p.category && <p className="eyebrow">{p.category}</p>}
+      {p.publication !== "published" && <p className="accent">Preview · Unverified draft</p>}
       <h1>{p.title}</h1>
       {p.summary && <p className="intro">{p.summary}</p>}
       {p.slug === reportingSlug ? <ReportingExample /> : <Artwork p={p} />}
@@ -170,7 +202,7 @@ export function ProjectCaseStudy({ project: p }: { project: Project }) {
           ))}
         </div>
       )}
-      {visible("contact") && <a className="caseInquiry" href="#contact">Discuss a project like this &#8599;</a>}
+      {visible("contact") && <a className="caseInquiry" href="#contact">I need something similar &#8599;</a>}
     </article>
   );
 }

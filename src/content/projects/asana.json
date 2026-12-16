@@ -1,0 +1,18 @@
+{
+  "title": "Keeping customer follow-ups in Asana",
+  "summary": "Connects CRM records to Asana to create and update tasks.",
+  "category": "Sales",
+  "publication": "sample",
+  "status": "Unverified draft",
+  "order": 22,
+  "featured": false,
+  "technologies": [
+    "Zapier",
+    "Asana (CRM platform to confirm)"
+  ],
+  "integrations": [],
+  "cover": {
+    "src": "/previews/flow.svg",
+    "alt": "Illustrated workflow connecting three steps"
+  }
+}

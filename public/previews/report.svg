@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<defs>
+<radialGradient id="glow" cx="32%" cy="33%" r="85%">
+<stop stop-color="#21554e"/>
+<stop offset="1" stop-color="#0d1722"/>
+</radialGradient>
+</defs>
+<rect width="640" height="360" fill="url(#glow)"/>
+<path d="M18 44V18H44M596 18h26v26M18 316v26h26M596 342h26v-26" stroke="#80dac1" stroke-width="2" fill="none"/>
+<path d="M213 0v360M427 0v360M0 120h640M0 240h640" stroke="#a0f6df" opacity=".10"/>
+<rect x="70" y="42" width="500" height="276" rx="16" fill="#101923" stroke="#385560"/>
+<text x="100" y="91" fill="#edf6ff" font-family="Arial,sans-serif" font-size="26" font-weight="bold">Sales by store</text>
+<text x="425" y="88" fill="#6fe4c2" font-family="Arial,sans-serif" font-size="16" font-weight="bold">SAMPLE</text>
+<rect x="111" y="148" width="56" height="112" rx="5" fill="#6fe4c2"/>
+<text x="127" y="288" fill="#edf6ff" font-family="Arial,sans-serif" font-size="17" font-weight="bold">01</text>
+<rect x="200" y="178" width="56" height="82" rx="5" fill="#6fe4c2"/>
+<text x="216" y="288" fill="#edf6ff" font-family="Arial,sans-serif" font-size="17" font-weight="bold">02</text>
+<rect x="289" y="127" width="56" height="133" rx="5" fill="#6fe4c2"/>
+<text x="305" y="288" fill="#edf6ff" font-family="Arial,sans-serif" font-size="17" font-weight="bold">03</text>
+<rect x="378" y="162" width="56" height="98" rx="5" fill="#6fe4c2"/>
+<text x="394" y="288" fill="#edf6ff" font-family="Arial,sans-serif" font-size="17" font-weight="bold">04</text>
+<rect x="467" y="105" width="56" height="155" rx="5" fill="#8fbaff"/>
+<text x="483" y="288" fill="#edf6ff" font-family="Arial,sans-serif" font-size="17" font-weight="bold">05</text>
+</svg>

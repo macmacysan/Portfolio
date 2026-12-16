@@ -1,12 +1,132 @@
 [
   {
-    "name": "Signal routing",
-    "steps": [
-      ["Capture", "Receive a sample event."],
-      ["Interpret", "Classify the event as a review request."],
-      ["Route", "Place the sample in the review queue."]
-    ],
+    "publication": "published",
     "kind": "simulation",
-    "publication": "sample"
+    "name": "Customer inquiries",
+    "steps": [
+      [
+        "Receive",
+        "A visitor asks for a quote for 20 chairs."
+      ],
+      [
+        "Check",
+        "The message includes a quantity but no delivery address."
+      ],
+      [
+        "Follow up",
+        "A draft asks for the delivery city. A salesperson reviews it before sending."
+      ]
+    ]
+  },
+  {
+    "publication": "published",
+    "kind": "simulation",
+    "name": "Appointments",
+    "steps": [
+      [
+        "Request",
+        "A customer asks for Friday at 2 pm."
+      ],
+      [
+        "Check",
+        "Friday at 2 pm is taken. The calendar shows 3 pm is free."
+      ],
+      [
+        "Confirm",
+        "The customer accepts 3 pm. The booking goes on the calendar."
+      ]
+    ],
+    "card": {
+      "title": "Find a time that works",
+      "summary": "See how a booking request gets a new time when the first choice is taken.",
+      "cover": {
+        "src": "/previews/booking.svg",
+        "alt": "Illustrated calendar with a new time for a booking"
+      }
+    }
+  },
+  {
+    "publication": "published",
+    "kind": "simulation",
+    "name": "Email",
+    "steps": [
+      [
+        "Read",
+        "A customer asks about a late order."
+      ],
+      [
+        "Sort",
+        "The message moves to the orders folder."
+      ],
+      [
+        "Assign",
+        "A support task links back to the original email."
+      ]
+    ],
+    "card": {
+      "title": "Sort customer emails",
+      "summary": "Follow a late order from the inbox to the person who can help.",
+      "cover": {
+        "src": "/previews/email.svg",
+        "alt": "Illustrated inbox sorting messages by task"
+      }
+    }
+  },
+  {
+    "publication": "published",
+    "kind": "simulation",
+    "name": "Sales reports",
+    "steps": [
+      [
+        "Collect",
+        "Two stores report 12 and 18 sales today."
+      ],
+      [
+        "Combine",
+        "The daily report shows 30 sales across both stores."
+      ],
+      [
+        "Review",
+        "The manager can check each store’s total."
+      ]
+    ]
+  },
+  {
+    "publication": "published",
+    "kind": "simulation",
+    "name": "Content",
+    "steps": [
+      [
+        "Start",
+        "A new article explains how to care for wooden furniture."
+      ],
+      [
+        "Draft",
+        "The article becomes a newsletter draft and a short post."
+      ],
+      [
+        "Approve",
+        "Both drafts wait for an editor before publication."
+      ]
+    ]
+  },
+  {
+    "publication": "published",
+    "kind": "simulation",
+    "name": "Accounting",
+    "steps": [
+      [
+        "Receive",
+        "Invoice 104 arrives for review."
+      ],
+      [
+        "Check",
+        "Invoice 104 from this supplier is already on file."
+      ],
+      [
+        "Flag",
+        "A reviewer sees the duplicate. No second entry is made."
+      ]
+    ]
   }
 ]

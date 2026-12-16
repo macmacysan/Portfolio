@@ -1,116 +1,94 @@
 {
   "brand": "Mark Joseph Verdadero",
-  "role": "AI Automation & Systems Developer",
+  "role": "Software & AI automation developer",
   "title": [
-    "AI automation for",
-    "the work on repeat."
+    "You run the",
+    "business.",
+    "I’ll automate",
+    "the rest."
   ],
-  "intro": "I build custom software and connect the tools your team already uses. From following up on leads to preparing reports, I help you spend less time moving information and more time acting on it.",
-  "contact": "Tell me what you want to automate or build, and I’ll review your message.",
+  "intro": "I connect your tools so bookings, follow-ups and reports take less of your day. When your apps fall short, I build custom software.",
+  "contact": "Tell me about one task you’d like to make easier. It’s fine if you’re unsure what can be automated.",
   "sections": {
-    "featured_projects": "Selected projects",
-    "services": "Services",
-    "automation_lab": "Automation lab",
-    "project_library": "Project library",
-    "about_me": "About",
-    "core_capabilities": "Core capabilities",
-    "technical_stack": "Technical stack",
-    "methodology": "How I work",
-    "experience": "Experience",
+    "services": "How I can help",
+    "featured_projects": "Work & examples",
+    "project_library": "Projects",
+    "automation_lab": "Try an example with sample data",
+    "time": "What does this task cost your team?",
+    "about_me": "About me",
+    "core_capabilities": "How I can help",
+    "experience": "Work history",
     "education": "Education",
+    "technical_stack": "Tools I work with",
+    "methodology": "What to expect",
+    "faq": "Common questions",
     "certifications": "Certifications",
     "resources": "Resources",
     "testimonials": "Testimonials",
     "articles": "Articles",
-    "contact": "Contact"
+    "contact": "What’s slowing your team down?"
   },
   "lists": {
     "core_capabilities": [
       {
         "publication": "published",
-        "text": "AI agent development"
+        "heading": "Sales and payments",
+        "text": "Record sales and track installment payments."
       },
       {
         "publication": "published",
-        "text": "Workflow automation"
+        "heading": "Customer inquiries",
+        "text": "Organize new inquiries and help customers book appointments."
       },
       {
         "publication": "published",
-        "text": "API and system integration"
-      },
-      {
-        "publication": "published",
-        "text": "Custom Android, Windows, and web applications"
-      },
-      {
-        "publication": "published",
-        "text": "POS systems and sales reporting"
-      },
-      {
-        "publication": "published",
-        "text": "CRM and lead automation"
+        "heading": "Custom apps",
+        "text": "Build tools your team can use on Android, Windows or the web."
       }
     ],
     "services": [
       {
         "publication": "published",
-        "text": "AI agent development"
+        "heading": "Connect",
+        "text": "Keep customer details in sync across your apps."
       },
       {
         "publication": "published",
-        "text": "Workflow automation"
+        "heading": "Automate",
+        "text": "Let reminders and reports run on schedule."
       },
       {
         "publication": "published",
-        "text": "API and system integration"
-      },
-      {
-        "publication": "published",
-        "text": "CRM and lead automation"
-      },
-      {
-        "publication": "published",
-        "text": "Reporting and dashboards"
-      },
-      {
-        "publication": "published",
-        "text": "Custom software development"
+        "heading": "Build",
+        "text": "I build and test custom software, then leave your team clear instructions."
       }
     ],
     "methodology": [
       {
         "publication": "published",
-        "text": "Identify the business need"
+        "text": "Show me one task that takes too long."
       },
       {
         "publication": "published",
-        "text": "Map the workflow"
+        "text": "We decide what to automate, what to keep in your hands and which tools to use."
       },
       {
         "publication": "published",
-        "text": "Choose the right tools"
+        "text": "I build and test the solution, including what happens when something goes wrong."
       },
       {
         "publication": "published",
-        "text": "Build and connect systems"
-      },
-      {
-        "publication": "published",
-        "text": "Test and fix issues"
-      },
-      {
-        "publication": "published",
-        "text": "Deploy, document, and monitor"
+        "text": "I test the setup and write clear instructions so your team can run it."
       }
     ],
     "experience": [
       {
         "publication": "published",
-        "text": "System Developer · Nueva Camsur Home Furnishing · 2025–2026. Built a custom POS and reporting dashboard, an Android POS app, and sales and transaction automations. Centralized sales reporting across five branches."
+        "text": "Nueva Camsur Home Furnishing · 2025–2026. I built tools for recording sales and bringing reports from five stores together."
       },
       {
         "publication": "published",
-        "text": "Freelance Systems Developer & AI Automation Specialist · 2019–Present. Develop Android, Windows, and web applications; build AI agents and automated workflows; connect systems for business operations, content, and online communities."
+        "text": "Freelance developer · 2019–present. I build apps for Android, Windows and the web, and connect tools so they can share information."
       }
     ],
     "education": [
@@ -122,7 +100,50 @@
     "certifications": [],
     "resources": [],
     "testimonials": [],
-    "articles": []
+    "articles": [],
+    "time": [
+      {
+        "publication": "published",
+        "text": "Enter your current workload, then try a percentage you think could be automated. The example uses one person’s time."
+      }
+    ],
+    "faq": [
+      {
+        "publication": "published",
+        "heading": "How much will it cost and how long will it take?",
+        "text": "The number of steps, the tools involved and the amount of testing all affect the estimate. Start with one task and mention any deadline or budget."
+      },
+      {
+        "publication": "published",
+        "heading": "Can I keep my current tools?",
+        "text": "Often, yes. I check how your tools share information and where a custom app might help."
+      },
+      {
+        "publication": "published",
+        "heading": "Do I need AI?",
+        "text": "A simple rule can handle a task like sending a report every Friday. AI can help when the task involves reading different kinds of messages."
+      },
+      {
+        "publication": "published",
+        "heading": "How do I know if it’s worth it?",
+        "text": "Compare the value of the time you could save with the cost of building and running the solution. Include any monthly fees and time spent checking the results."
+      },
+      {
+        "publication": "published",
+        "heading": "What happens after the work is done?",
+        "text": "I document how the software works. We can agree on training, ownership, access to data and ongoing support before work starts."
+      },
+      {
+        "publication": "published",
+        "heading": "What if you haven’t used my software?",
+        "text": "I’ll check what your plan allows, how the apps can share information and whether a custom connection is practical."
+      },
+      {
+        "publication": "published",
+        "heading": "Who controls my data?",
+        "text": "Before work starts, we’ll agree on who needs access, what information the tools can share and how to remove access later."
+      }
+    ]
   },
   "contentLabel": "",
   "introPublication": "published"

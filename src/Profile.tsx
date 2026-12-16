@@ -1,4 +1,5 @@
-import { profile, skills, projects, accessibleProject } from "./content";
+import { useState } from "react";
+import { visible, profile, skills, projects, accessibleProject } from "./content";
 export function ProfessionalProfile() {
   if (!profile) return null;
   const p = profile,
@@ -21,9 +22,9 @@ export function ProfessionalProfile() {
       <div>
       {p.fullName && <h3>{p.fullName}</h3>}
       {p.professionalTitle && <strong>{p.professionalTitle}</strong>}
-      {p.tagline && <p>{p.tagline}</p>}
+      {!visible("hero") && p.tagline && <p>{p.tagline}</p>}
       {p.biography && <p>{p.biography}</p>}
-      {p.location && <p>Location · {p.location}</p>}
+
       {p.availability && <p>Availability · {p.availability}</p>}
       {!!links.length && (
         <div className="linkList">
@@ -38,9 +39,28 @@ export function ProfessionalProfile() {
     </div>
   );
 }
+export function ToolStrip() {
+  const [paused,setPaused] = useState(false);
+  const highlighted = skills.filter(s=>s.highlight);
+  const tools = highlighted.length ? highlighted : skills;
+  return <>
+    <div className="toolRow">
+      <div className="toolWindow">
+        <div className="toolTrack" data-paused={paused}>
+          {[0,1].map(n=><ul key={n} aria-hidden={n===1}>
+            {tools.map(tool=><li key={tool.name}>{tool.name}</li>)}
+          </ul>)}
+        </div>
+      </div>
+      <button type="button" onClick={()=>setPaused(!paused)}>{paused?"Resume":"Pause"}</button>
+    </div>
+    <p className="toolNote">Don’t see your software? {visible("contact") ? <a href="#contact">Tell me what you use.</a> : "Other connections may be possible."}</p>
+  </>;
+}
 export function TechnicalSkills() {
   return (
     <div className="skillGroups">
+      <p>These are tools and skills I’m familiar with. Follow the project links for examples of where I’ve used them.</p>
       {[...new Set(skills.map(s => s.category || "Other"))].map(category => <details key={category}>
       <summary>{category}<span>{skills.filter(s => (s.category || "Other") === category).length} tools</span></summary>
       <ul className="skills">

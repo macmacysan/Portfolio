@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<defs>
+<radialGradient id="glow" cx="32%" cy="33%" r="85%">
+<stop stop-color="#21554e"/>
+<stop offset="1" stop-color="#0d1722"/>
+</radialGradient>
+</defs>
+<rect width="640" height="360" fill="url(#glow)"/>
+<path d="M18 44V18H44M596 18h26v26M18 316v26h26M596 342h26v-26" stroke="#80dac1" stroke-width="2" fill="none"/>
+<path d="M213 0v360M427 0v360M0 120h640M0 240h640" stroke="#a0f6df" opacity=".10"/>
+<rect x="70" y="42" width="500" height="276" rx="16" fill="#101923" stroke="#385560"/>
+<text x="100" y="91" fill="#edf6ff" font-family="Arial,sans-serif" font-size="26" font-weight="bold">Inbox</text>
+<rect x="99" y="116" width="442" height="50" rx="9" fill="#1d2b3b"/>
+<rect x="114" y="131" width="19" height="19" rx="9" fill="#8fbaff"/>
+<text x="147" y="147" fill="#edf6ff" font-family="Arial,sans-serif" font-size="18" font-weight="bold">Order running late</text>
+<text x="399" y="147" fill="#6fe4c2" font-family="Arial,sans-serif" font-size="17" font-weight="bold">Support</text>
+<rect x="99" y="174" width="442" height="50" rx="9" fill="#1d2b3b"/>
+<rect x="114" y="189" width="19" height="19" rx="9" fill="#8dc4b3"/>
+<text x="147" y="205" fill="#edf6ff" font-family="Arial,sans-serif" font-size="18" font-weight="bold">New booking</text>
+<text x="399" y="205" fill="#6fe4c2" font-family="Arial,sans-serif" font-size="17" font-weight="bold">Calendar</text>
+<rect x="99" y="232" width="442" height="50" rx="9" fill="#1d2b3b"/>
+<rect x="114" y="247" width="19" height="19" rx="9" fill="#b1bace"/>
+<text x="147" y="263" fill="#edf6ff" font-family="Arial,sans-serif" font-size="18" font-weight="bold">Weekly update</text>
+<text x="399" y="263" fill="#6fe4c2" font-family="Arial,sans-serif" font-size="17" font-weight="bold">Read later</text>
+</svg>

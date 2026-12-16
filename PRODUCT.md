@@ -16,6 +16,8 @@ Mark Joseph Verdadero's portfolio presents his AI automation and software develo
 
 ## Positioning
 
+See [Portfolio strategy](PORTFOLIO-STRATEGY.md) for client priorities, evidence, and proposed copy.
+
 The portfolio presents practical automation alongside custom software development, grounded in seven years of software development and five years of automation experience. Work includes AI agents, automated workflows, custom applications, and POS and reporting systems used across five retail branches.
 
 ## Operating Context

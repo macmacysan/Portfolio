@@ -1,11 +1,7 @@
-## Context
+## The problem
 
-The business needed an Android app for daily sales transactions.
+The store needed a way to record daily sales on Android.
 
-## Work
+## What I built
 
-Developed an Android point-of-sale app for daily sales using Android and Flutter.
-
-## Outcome
-
-The app supports daily sales entry on Android devices.
+I used Flutter to build an app that lets staff enter each sale on an Android device.

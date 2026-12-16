@@ -1,0 +1,18 @@
+{
+  "title": "Finding important emails faster",
+  "summary": "Sorts Gmail messages and sends relevant emails to other workflows.",
+  "category": "Email",
+  "publication": "sample",
+  "status": "Unverified draft",
+  "order": 4,
+  "featured": false,
+  "technologies": [
+    "Make",
+    "Gmail"
+  ],
+  "integrations": [],
+  "cover": {
+    "src": "/previews/email.svg",
+    "alt": "Illustrated inbox sorting messages by task"
+  }
+}

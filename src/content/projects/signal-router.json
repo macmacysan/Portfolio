@@ -1,13 +1,20 @@
 {
-  "title": "Business Transaction Automation",
+  "title": "Preparing sales reports automatically",
   "category": "Workflow automation",
-  "summary": "Automated business transactions with Google Apps Script and deployed a local n8n server for workflow automation.",
-  "order": 3,
-  "featured": true,
+  "summary": "I automated steps in daily transactions and sales reporting.",
+  "order": 8,
+  "featured": false,
   "figure": "grid",
   "publication": "published",
   "status": "Delivered",
   "classification": "Employment",
-  "technologies": ["Google Apps Script", "n8n"],
-  "integrations": []
+  "technologies": [
+    "Google Apps Script",
+    "n8n"
+  ],
+  "integrations": [],
+  "cover": {
+    "src": "/previews/flow.svg",
+    "alt": "Illustrated workflow connecting three steps"
+  }
 }

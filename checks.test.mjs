@@ -100,3 +100,23 @@ test("publishing filters records before serialization and renders technical Mark
   ]);
   assert.throws(() => readContent(true, dir), /Unknown related project/);
 });
+
+test("contact delivery is opt-in, checks origin and uses the configured recipient", async () => {
+  const { onRequestPost } = await import("./functions/api/contact.js");
+  const env = { CONTACT_FROM:"from@example.org", CONTACT_TO:"owner@example.org", RESEND_API_KEY:"test" };
+  function request(origin = "https://portfolio.example") {
+    const body = JSON.stringify({Name:"Test",email:"visitor@example.org",message:"Hello",to:"ignored@example.org"});
+    return new Request("https://portfolio.example/api/contact", {
+      method:"POST", body, headers:{origin,"Content-Type":"application/json","Content-Length":String(body.length)}
+    });
+  }
+  const mock = async (_, options) => {
+    assert.deepEqual(JSON.parse(options.body).to,[env.CONTACT_TO]);
+    return Response.json({id:"mock"});
+  };
+  assert.equal((await onRequestPost({env,request:request()},mock)).status,503);
+  env.CONTACT_ENABLED = "true";
+  assert.equal((await onRequestPost({env,request:request("https://other.example")},mock)).status,403);
+  assert.equal((await onRequestPost({env,request:request()},mock)).status,200);
+  assert.equal((await onRequestPost({env,request:request()},async()=>Response.error())).status,502);
+});

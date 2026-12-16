@@ -1,0 +1,18 @@
+{
+  "title": "Turning one article into several drafts",
+  "summary": "Uses Zapier and AI to turn existing content into drafts for multiple channels.",
+  "category": "Marketing",
+  "publication": "sample",
+  "status": "Unverified draft",
+  "order": 5,
+  "featured": false,
+  "technologies": [
+    "Zapier",
+    "AI"
+  ],
+  "integrations": [],
+  "cover": {
+    "src": "/previews/flow.svg",
+    "alt": "Illustrated workflow connecting three steps"
+  }
+}

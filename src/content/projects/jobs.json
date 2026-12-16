@@ -1,0 +1,18 @@
+{
+  "title": "Finding jobs that match a résumé",
+  "summary": "Collects permitted job listings and uses AI to suggest resume edits based on job requirements.",
+  "category": "Recruitment",
+  "publication": "sample",
+  "status": "Unverified draft",
+  "order": 27,
+  "featured": false,
+  "technologies": [
+    "n8n",
+    "AI"
+  ],
+  "integrations": [],
+  "cover": {
+    "src": "/previews/flow.svg",
+    "alt": "Illustrated workflow connecting three steps"
+  }
+}

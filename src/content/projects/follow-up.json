@@ -1,0 +1,19 @@
+{
+  "title": "Turning emails into follow-up tasks",
+  "summary": "Uses AI to sort emails, identify tasks, and organize follow-ups.",
+  "category": "Email",
+  "publication": "sample",
+  "status": "Unverified draft",
+  "order": 30,
+  "featured": false,
+  "technologies": [
+    "n8n",
+    "Gmail",
+    "AI"
+  ],
+  "integrations": [],
+  "cover": {
+    "src": "/previews/email.svg",
+    "alt": "Illustrated inbox sorting messages by task"
+  }
+}

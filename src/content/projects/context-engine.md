@@ -1,11 +1,11 @@
-## Context
+## The problem
 
-Sales information across five retail branches needed a central reporting view.
+The business needed a way to see sales across all five stores.
 
-## Work
+## What I built
 
-Built a custom point-of-sale system and reporting dashboard with Google Apps Script.
+I built software for recording sales and a shared reporting screen using Google Apps Script.
 
-## Outcome
+## What changed
 
-Centralized sales reporting across five branches.
+Managers could see sales from all five branches in one place.
