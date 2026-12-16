@@ -1,7 +1,7 @@
 {
-  "title": "Recording daily sales on Android",
+  "title": "Android point of sale",
   "category": "Mobile applications",
-  "summary": "I built an app for staff to enter sales on an Android device.",
+  "summary": "I built a Flutter app so store staff could record each sale on an Android device.",
   "order": 7,
   "featured": false,
   "figure": "orbit",

@@ -1,10 +1,9 @@
 import "@fontsource-variable/space-grotesk";
-import { Fragment, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   site,
   profile,
-  hasExamples,
   config,
   projects,
   demos,
@@ -110,21 +109,11 @@ function Header({ hash }: { hash: string }) {
     </header>
   );
 }
-function DemoPicker() {
-  const [choice, choose] = useState(0);
-  useEffect(() => {
-    const selectDemo = () => {
-      const index = demos.findIndex(d => location.hash === "#demo/" + encodeURIComponent(d.name));
-      if (index >= 0) choose(index);
-    };
-    selectDemo();
-    window.addEventListener("hashchange", selectDemo);
-    return () => window.removeEventListener("hashchange", selectDemo);
-  }, []);
-  const current = demos[choice] ?? demos[0];
+function DemoPicker({ hash }: { hash: string }) {
+  const current = demos.find(d => hash === "#demo/" + encodeURIComponent(d.name)) ?? demos[0];
   return <>
-    <div className="workflow">{demos.map((demo,i) =>
-      <button key={demo.name} aria-pressed={choice === i} onClick={() => { location.hash = "demo/" + encodeURIComponent(demo.name); choose(i); }}>{demo.name}</button>)}</div>
+    <div className="workflow">{demos.map(demo =>
+      <button key={demo.name} aria-pressed={current === demo} onClick={() => { location.hash = "demo/" + encodeURIComponent(demo.name); }}>{demo.name}</button>)}</div>
     <AgentDemo key={current.name} demo={current} />
     {visible("contact") && <a className="caseInquiry" href="#contact">Discuss a similar task ↗</a>}
   </>;
@@ -192,7 +181,7 @@ function Body({ id, estimate, share }: { estimate:string; share:(value:string)=>
     case "time":
       return <TimeCalculator share={share} />;
     case "featured_projects":
-      return <ProjectShowcase featured />;
+      return <ProjectShowcase overview />;
     case "project_library":
       return null; // Rendered by Library.
     case "about_me":
@@ -219,16 +208,26 @@ function Body({ id, estimate, share }: { estimate:string; share:(value:string)=>
       return <Skills items={site.lists[id].map((r) => r.text)} />;
   }
 }
-const order = Object.keys(site.sections) as (keyof typeof site.sections)[];
-function Library({ tools }: { tools: boolean }) {
+const order = (Object.keys(site.sections) as (keyof typeof site.sections)[])
+  .filter(id => id !== "project_library" && id !== "automation_lab");
+function Library({ hash }: { hash: string }) {
+  const tools = hash === "#/tools";
+  const examples = !tools && hash !== "#project_library";
   return <section className="libraryPage">
     <a href={visible("featured_projects") ? "#featured_projects" : "#"}>← Back to portfolio</a>
-    <h1>Projects &amp; tools</h1>
+    <h1>Project library</h1>
     <nav aria-label="Browse portfolio">
-      {visible("project_library") && <a href="#project_library" aria-current={!tools ? "page" : undefined}>Projects</a>}
-      {visible("technical_stack") && <a href="#/tools" aria-current={tools ? "page" : undefined}>Tools and skills</a>}
+      {visible("project_library") && <a href="#project_library" aria-current={hash === "#project_library" ? "page" : undefined}>Projects</a>}
+      {visible("automation_lab") && <a href="#/demos" aria-current={examples ? "page" : undefined}>Interactive demos</a>}
+      {visible("technical_stack") && <a href="#/tools" aria-current={tools ? "page" : undefined}>Tools &amp; skills</a>}
     </nav>
-    {tools ? <TechnicalSkills /> : <ProjectShowcase />}
+    {tools ? <TechnicalSkills /> : examples ? <>
+      <AutomationExamples />
+      <details className="extra" id="automation_lab">
+        <summary>{site.sections.automation_lab}</summary>
+        <DemoPicker hash={hash} />
+      </details>
+    </> : <ProjectShowcase />}
   </section>;
 }
 function useScrollReveals(route: string) {
@@ -240,13 +239,14 @@ function useScrollReveals(route: string) {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         observer.unobserve(entry.target);
-        entry.target.classList.add("enterFrame");
+        if (!entry.target.matches(":focus-within")) entry.target.classList.add("enterFrame");
       }
     });
     // Leave the initial viewport and deep-link destination immediately readable.
     const targets = document.querySelectorAll(
       ".sectionHead, .benefits > div, .workItem, .profile, .toolRow, " +
-      ".contactCopy, .scheduler, .libraryItem, .skillGroups details, .markdown > h2",
+      ".examplePair > figure, #faq details, .contactCopy, .scheduler, .libraryItem, " +
+      ".skillGroups details, .study > dl, .study > figure, .markdown > *, .study > .linkList",
     );
     for (const target of targets) {
       if (target.getBoundingClientRect().top >= window.innerHeight) observer.observe(target);
@@ -267,13 +267,15 @@ function App() {
     return () => window.removeEventListener("hashchange", update);
   }, []);
   const tools = hash === "#/tools" && visible("technical_stack");
-  const library = tools || (hash === "#project_library" && visible("project_library"));
+  const examples = visible("automation_lab") && (hash === "#/demos" || hash === "#automation_lab" ||
+    demos.some(d => hash === "#demo/" + encodeURIComponent(d.name)));
+  const library = tools || examples || (hash === "#project_library" && visible("project_library"));
   const detail = hash.startsWith("#/project/");
   const project = projects.find(
     (p) => p.slug === hash.slice(10) && accessibleProject(p),
   );
   useEffect(() => {
-    if (detail || library || !hash) {
+    if (detail || (library && !examples) || hash === "#/demos" || !hash) {
       if (hash) document.getElementById("main")?.focus({preventScroll:true});
       window.scrollTo(0, 0);
     }
@@ -284,9 +286,9 @@ function App() {
       if (hash.startsWith("#demo/")) target?.querySelector("summary")?.focus();
     }
     document.title =
-      (library ? (tools ? "Tools and skills | " : "Projects | ") : detail ? (project?.title ?? "Project unavailable") + " | " : "") +
+      (examples ? "Interactive demos | " : library ? (tools ? "Tools and skills | " : "Projects | ") : detail ? (project?.title ?? "Project unavailable") + " | " : "") +
       site.brand;
-  }, [hash, detail, project, library, tools]);
+  }, [hash, detail, project, library, tools, examples]);
   useScrollReveals(hash);
   return (
     <div className="shell">
@@ -302,7 +304,7 @@ function App() {
       </a>
       <Header hash={hash} />
       <main id="main" tabIndex={-1}>
-        {library ? <Library tools={tools} /> : detail ? (
+        {library ? <Library hash={hash} /> : detail ? (
           project ? (
             <ProjectCaseStudy project={project} />
           ) : (
@@ -314,14 +316,7 @@ function App() {
         ) : (
           <>
             {visible("hero") && <Hero />}
-            {order.filter(id => id !== "project_library" && visible(id)).map((id) => (
-              id === "automation_lab" ? <Fragment key={id}>
-                {hasExamples && <AutomationExamples />}
-                {(hash === "#automation_lab" || demos.some(d => hash === "#demo/" + encodeURIComponent(d.name))) &&
-                  <details className="extra" id={id}>
-                    <summary>{site.sections[id]}</summary><DemoPicker />
-                  </details>}
-              </Fragment> :
+            {order.filter(visible).map((id) => (
               ["experience","education","core_capabilities"].includes(id) ?
               <details className="extra" id={id} key={id}>
                 <summary>{site.sections[id]}</summary><Body id={id} estimate={estimate} share={share} />
@@ -334,7 +329,7 @@ function App() {
                     )}
                     <h2>{site.sections[id]}</h2>
                   </div>
-                  {id === "featured_projects" && visible("project_library") && <a href="#project_library">All projects ↗</a>}
+                  {id === "featured_projects" && visible("project_library") && <a href="#project_library">Project library ↗</a>}
                   {id === "technical_stack" && <a href="#/tools">All tools ↗</a>}
                 </div>
                 <Body id={id} estimate={estimate} share={share} />
@@ -343,7 +338,7 @@ function App() {
           </>
         )}
       </main>
-      {visible("contact") && site.lists.assistant.length > 0 && <PortfolioChat />}
+      {visible("contact") && site.lists.assistant.length > 0 && <PortfolioChat hasHero={!library && !detail && visible("hero")} />}
       <footer>
         {site.brand}
         {visible("project_library") && <a href="#project_library">Project library ↗</a>}

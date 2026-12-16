@@ -1,6 +1,6 @@
 import { WorkflowExamples } from "./WorkflowHero";
 import { useState } from "react";
-import { demos, projects, visible, reportingSlug } from "./content";
+import { overviewProjects, demos, projects, visible, reportingSlug } from "./content";
 import type { Project } from "./types";
 import { ReportingExample } from "./components";
 import { ProjectFigure } from "./Figures";
@@ -64,14 +64,13 @@ export function AutomationExamples() {
   </section>;
 }
 
-export function ProjectShowcase({ featured = false }: { featured?: boolean }) {
+export function ProjectShowcase({ overview = false }: { overview?: boolean }) {
   const [q, search] = useState(""),
     [category, setCategory] = useState(""),
     [status, setStatus] = useState(""),
     [sort, setSort] = useState("editorial");
-  const matches = projects.filter(
+  const matches = overview ? overviewProjects : projects.filter(
     (p) =>
-      (!featured || p.featured) &&
       (!category || p.category === category) &&
       (!status || p.status === status) &&
       [
@@ -98,7 +97,7 @@ export function ProjectShowcase({ featured = false }: { featured?: boolean }) {
   }
   return (
     <div>
-      {!featured && projects.length > 1 && (
+      {!overview && projects.length > 1 && (
         <div className="filters">
           <label>
             Search projects
@@ -135,15 +134,15 @@ export function ProjectShowcase({ featured = false }: { featured?: boolean }) {
           </label>
         </div>
       )}
-      {!featured && (
+      {!overview && (
         <p role="status">
           {matches.length
             ? matches.length + (matches.length === 1 ? " project" : " projects")
             : "No matching projects."}
         </p>
       )}
-      <div className={featured ? "workGrid" : "projectList"}>
-      {matches.map(p => <PreviewCard key={p.slug} {...p} compact={!featured}
+      <div className={overview ? "workGrid" : "projectList"}>
+      {matches.map(p => <PreviewCard key={p.slug} {...p} compact={!overview}
           href={"#/project/"+p.slug} label={p.publication !== "published" ? "Preview · Unverified draft" : [p.status, p.category].filter(Boolean).join(" · ")}
           action="View project" />)}
       </div>

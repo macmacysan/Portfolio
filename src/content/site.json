@@ -1,19 +1,19 @@
 {
   "brand": "Mark Joseph Verdadero",
-  "role": "Software & AI automation developer",
+  "role": "AI Automation Specialist & Software Developer",
   "title": [
     "I connect",
     "your tools.",
     "I build what’s",
     "missing."
   ],
-  "intro": "I build custom software, connect business systems and use AI to automate repetitive work. I start with how your team works and where things slow down.",
+  "intro": "I help businesses automate repetitive work, connect their systems and build custom software around how their teams operate.",
   "contact": "Tell me which task takes too long and what tools you use. I’ll reply with a suggested next step. If you’d like to talk it through, ask for a free 30-minute call on Zoom or Google Meet.",
   "sections": {
-    "featured_projects": "Featured work",
     "services": "How I can help",
+    "featured_projects": "Projects",
     "project_library": "Projects",
-    "automation_lab": "Interactive demo",
+    "automation_lab": "Explore step-by-step workflows",
     "time": "What does this task cost your team?",
     "methodology": "How I work",
     "about_me": "About me",
@@ -49,18 +49,18 @@
     "services": [
       {
         "publication": "published",
-        "heading": "AI and workflow automation",
-        "text": "I build workflows that read incoming requests, extract key details and draft responses for your team to review."
+        "heading": "Automate repetitive work",
+        "text": "I automate tasks like processing documents and routing requests. AI extracts the details and flags exceptions for your team to review."
       },
       {
         "publication": "published",
-        "heading": "System integrations",
-        "text": "I connect the apps your team uses so a change in one system updates the others without anyone retyping the same information."
+        "heading": "Keep your systems in sync",
+        "text": "I connect your CRM, forms and business apps so teams can enter information once and use it across departments."
       },
       {
         "publication": "published",
-        "heading": "Custom software",
-        "text": "I build web, mobile and Windows apps around your processes, from internal tools and dashboards to point-of-sale systems."
+        "heading": "Build tools for your team",
+        "text": "I build custom web, mobile and desktop software for work your current tools can’t handle, from recording sales to comparing branch performance."
       }
     ],
     "methodology": [

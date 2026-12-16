@@ -1,7 +1,7 @@
 {
   "title": "Five stores, one sales report",
   "category": "Business systems",
-  "summary": "I built an Android app for recording daily sales and a shared dashboard where managers could review all five stores together.",
+  "summary": "Managers could review sales across five branches in one shared dashboard.",
   "order": 1,
   "featured": true,
   "figure": "wave",

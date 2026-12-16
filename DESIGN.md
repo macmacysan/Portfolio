@@ -1,6 +1,15 @@
 # Mark Joseph Verdadero — graphic identity
 
-Current direction — [portfolio strategy](PORTFOLIO-STRATEGY.md). The animated reporting illustration belongs in the hero. The portrait belongs in About.
+Current direction — [portfolio strategy](PORTFOLIO-STRATEGY.md). The interactive architecture diagram belongs in the hero. The portrait belongs in About.
+
+## Accent strategy
+
+Use 85% neutral surfaces and whitespace, 10% typography and structure, and 5% accent as a visual guide. Judge the balance by eye in both themes.
+
+- Reserve solid burnt-orange button fills for the primary conversion action in each section. Use the existing `--accent` and `--action-text` tokens.
+- Keep “Book a free discovery call ↗” as the single hero action linking to `#discovery`. Give it 24px horizontal padding and a subtle hover lift that respects reduced motion.
+- Keep the second headline line orange. Use orange text, underlines, outlines or a light tint for active tabs, diagram nodes, calendar selections and secondary controls. Keep navigation Contact neutral.
+- Keep chat out of the hero. Use a neutral surface for the launcher and simulation controls. Preserve visible keyboard focus.
 
 ## Archived design notes
 

@@ -1,7 +1,6 @@
-import { live } from "./Scheduler";
 import { Architecture } from "./Architecture";
 import { useState } from "react";
-import { heroProject, profile, site, visible } from "./content";
+import { profile, site, visible } from "./content";
 
 export function ReportingExample() {
   const [branch, select] = useState(1);
@@ -37,12 +36,14 @@ export function Hero() {
     {site.intro && <p className="intro">{site.intro}</p>}
     {profile?.availability && <p className="heroAvailability">{profile.availability}</p>}
     <div className="actions">
-      {visible("contact") && <a className="primary" href={!live && profile?.email ? "mailto:" + profile.email : "#discovery"}>{!live && profile?.email ? "Email me" : "Free discovery call"} <span aria-hidden="true">&nbsp;&#8599;</span></a>}
-      {heroProject?.publication === "published" ?
-        <a href={"#/project/" + heroProject.slug}>{heroProject.title} ↗</a> :
-        visible("featured_projects") && <a href="#featured_projects">See my work</a>}
+      {visible("contact") && <a className="primary" href="#discovery">Book a free discovery call <span aria-hidden="true">&nbsp;&#8599;</span></a>}
     </div>
-    {profile?.tagline && <p className="proof">{profile.tagline.split(/(\d+ years?| · )/).map((part,i)=>part === " · " ? <span key={i}>{part}</span> : i%2 ? <strong key={i}>{part}</strong> : part)}</p>}
+    {profile?.tagline && <p className="proof">
+      {profile.tagline.split(/(\d+ years?| [·/] )/).map((part, i) => {
+        if (part === " / " || part === " · ") return <span key={i}>{part}</span>;
+        return i % 2 ? <strong key={i}>{part}</strong> : part;
+      })}
+    </p>}
     </div>
     <Architecture />
   </section>;
@@ -77,7 +78,7 @@ export function ExecutionVisualizer({ demo }: { demo: Demo }) {
         {demo.steps[step]?.[1] ?? "Choose a step or run the example."}
       </p>
       <button
-        className="primary"
+        className="secondary"
         onClick={() => setStep((step + 1) % demo.steps.length)}
       >
         {step < 0

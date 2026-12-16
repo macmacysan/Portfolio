@@ -45,7 +45,19 @@ function ChatReply({answer}:{answer:string}) {
     <span className="chatTyping" aria-hidden="true"><i/><i/><i/></span>;
 }
 
-export function PortfolioChat() {
+export function PortfolioChat({ hasHero }: { hasHero: boolean }) {
+  const [heroVisible, setHeroVisible] = useState(hasHero);
+  useEffect(() => {
+    const hero = document.getElementById("hero");
+    if (!hero || !("IntersectionObserver" in window)) {
+      setHeroVisible(false);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setHeroVisible(entry.isIntersecting));
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [hasHero]);
+
   const nextId = useRef(0);
   const panel = useRef<HTMLDialogElement>(null);
   const log = useRef<HTMLDivElement>(null);
@@ -66,7 +78,7 @@ export function PortfolioChat() {
     });
   }
   return <>
-    <button className="chatLaunch" aria-haspopup="dialog" aria-label="Open portfolio chat"
+    <button hidden={heroVisible} className="chatLaunch" aria-haspopup="dialog" aria-label="Open portfolio chat"
       onClick={()=>panel.current?.showModal()}>
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
         <path strokeLinejoin="round" d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-6 4v-4a3 3 0 0 1-2-3V7a3 3 0 0 1 3-3Z"/>
@@ -91,7 +103,7 @@ export function PortfolioChat() {
         input.focus();
       }}>
         <input name="question" aria-label="Question" maxLength={450} required placeholder="Ask about a task…" />
-        <button className="primary">Ask</button>
+        <button className="secondary">Ask</button>
       </form>
       <div className="chatLinks">
 

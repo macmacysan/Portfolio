@@ -20,7 +20,7 @@
 .monthDays button { min-height:35px; padding:0; font-weight:650; }
 .scheduler button:disabled { cursor:default; opacity:.45; background:transparent; }
 .scheduler button:not(.primary):enabled:hover { border-color:var(--accent); }
-.scheduler .monthDays button[aria-pressed=true] { background:var(--accent); color:var(--action-text); }
+.scheduler .monthDays button[aria-pressed=true] { background:color-mix(in srgb,var(--accent) 10%,var(--panel)); color:var(--accent); border-color:var(--accent); }
 .slotList { display:flex; flex-wrap:wrap; gap:8px; border-top:1px solid var(--line); padding-top:12px; margin-top:14px; }
 .slotList strong { width:100%; }
 .slotList button { flex:1 1 110px; padding:6px; }

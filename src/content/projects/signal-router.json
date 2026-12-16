@@ -1,7 +1,7 @@
 {
-  "title": "Preparing sales reports automatically",
+  "title": "Automated sales reporting",
   "category": "Workflow automation",
-  "summary": "I automated steps in daily transactions and sales reporting.",
+  "summary": "I automated transaction steps with Google Apps Script and set up n8n on a local server for recurring tasks.",
   "order": 8,
   "featured": false,
   "figure": "grid",

@@ -43,7 +43,7 @@ Homepage lists in src/content/site.json use required publication and text, with 
 
 ## Card images, hover clips and tools
 
-Every project uses a 16:9 cover. Set `cover.src` and `cover.alt` in its JSON under [projects](src/content/projects/). For the booking and email simulations, use the matching `card` object in [demos.json](src/content/demos.json). A simulation with a card appears in featured work when both sections are enabled. Shared template images live in [public/previews](public/previews/). Use a new name to change just one card.
+Every project uses a 16:9 cover. Set `cover.src` and `cover.alt` in its JSON under [projects](src/content/projects/). For the booking and email simulations, use the matching `card` object in [demos.json](src/content/demos.json). A simulation with a card appears in the library’s Interactive demos tab when automation_lab is enabled. Shared template images live in [public/previews](public/previews/). Use a new name to change just one card.
 
 For a public, silent preview, put a short 16:9 MP4 in public/previews and add `"previewVideo": "/previews/booking.mp4"` beside the cover object. This optional field is separate from the full case study video links. The poster remains until playback starts. Mouse hover and keyboard focus start the clip, Escape stops it, and Play works on touch and with reduced motion. Keep essential information in the text and alt description. Never put private recordings or unredacted client data in public, even for drafts.
 
@@ -51,7 +51,7 @@ Set `highlight` to true on skills to include them in the moving row. With no hig
 
 ## Projects and tools
 
-Open `#project_library` for project filters or `#/tools` for the full list of tools and related work. The homepage only shows featured cards and the scrolling strip. Both routes use the same publication filters as the homepage.
+Open `#project_library` for project filters, `#/demos` for interactive examples or `#/tools` for the full list of tools and related work. The homepage Projects grid shows all accessible published projects in editorial order. The featured_projects switch controls the grid. With project_library disabled, only projects marked featured remain accessible. All three routes use the same publication filters as the homepage.
 
 ## Discovery calls and local chat
 

@@ -2,7 +2,6 @@ import data from "virtual:portfolio";
 import config from "./content/config.json";
 export { config };
 export const { site, profile, projects, skills, demos } = data;
-export const hasExamples = config.enabled.featured_projects && config.enabled.automation_lab && demos.some(d => d.kind === "simulation" && d.card);
 export type Section = keyof typeof config.enabled;
 export function visible(key: Section): boolean {
   if (!config.enabled[key]) return false;
@@ -10,7 +9,7 @@ export function visible(key: Section): boolean {
     case "hero":
       return site.title.some(Boolean);
     case "featured_projects":
-      return projects.some(p => p.featured);
+      return overviewProjects.length > 0;
     case "project_library":
       return projects.length > 0;
     case "about_me":
@@ -37,6 +36,7 @@ export function accessibleProject(p: (typeof projects)[number]) {
   );
 }
 
+export const overviewProjects = projects.filter(p => p.publication === "published" && accessibleProject(p));
 export const reportingSlug = "context-engine";
 export const heroProject = projects.find(p => p.slug === reportingSlug && accessibleProject(p))
   ?? projects.find(accessibleProject);

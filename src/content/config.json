@@ -21,13 +21,13 @@
   },
   "navigation": [
     {
-      "target": "featured_projects",
-      "label": "Work",
+      "label": "Services",
+      "target": "services",
       "enabled": true
     },
     {
-      "label": "Services",
-      "target": "services",
+      "target": "featured_projects",
+      "label": "Projects",
       "enabled": true
     },
     {

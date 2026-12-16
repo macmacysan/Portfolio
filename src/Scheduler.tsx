@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./scheduler.css";
 
-export const live = import.meta.env.VITE_BOOKING_ENABLED === "true";
+const live = import.meta.env.VITE_BOOKING_ENABLED === "true";
 const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 const dayKey = (d: Date) => [d.getFullYear(),d.getMonth()+1,d.getDate()].join("-");
 const dayLabel = (d: Date) => d.toLocaleDateString("en", {weekday:"short",month:"long",day:"numeric"});

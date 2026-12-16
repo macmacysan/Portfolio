@@ -11,10 +11,25 @@ small, .study dt {
   letter-spacing:.045em;
 }
 .eyebrow { color:var(--muted); line-height:1.5; font-size:13px; letter-spacing:.055em; font-weight:650; }
-.hero .eyebrow::before { content:""; display:inline-block; width:22px; height:2px; background:var(--signal); flex:none; }
 .primary, .actions a.primary { font-weight:750; border-radius:6px; }
-#services .benefits>div { border-color:var(--line); }
-.benefits h3::before { color:var(--accent); content:"/ "; font:inherit; }
+#services .benefits { grid-template-columns:1fr; gap:0; counter-reset:service; }
+#services .benefits > div {
+  display:grid; grid-template-columns:2.5rem 1fr; counter-increment:service;
+  padding-block:22px;
+}
+#services .benefits > div:first-child { padding-top:0; }
+#services .benefits > div:last-child { padding-bottom:0; }
+#services .benefits > div + div { border-top:1px solid var(--line); }
+#services .benefits > div::before {
+  content:counter(service,decimal-leading-zero);
+  font:13px/2 var(--mono); color:var(--accent);
+}
+#services h3 { text-wrap:balance; margin:0 0 6px; font-size:clamp(22px,1.9vw,28px); }
+#services p { grid-column:2; max-width:64ch; text-wrap:pretty; }
+@media(min-width:900px) {
+  #services { display:grid; grid-template-columns:36% 1fr; gap:5%; align-items:start; padding-block:56px; }
+}
+.section:not(#services) .benefits h3::before { color:var(--accent); content:"/ "; font:inherit; }
 .workLink .previewMedia { border:1px solid var(--line); }
 .workLink img { transition:transform .35s ease; }
 #about_me .profile { align-items:center; gap:clamp(20px,4vw,56px); }
@@ -24,7 +39,7 @@ small, .study dt {
 #contact .contactCopy p { margin-top:0; }
 #contact .sectionHead { margin-bottom:16px; }
 /* Viewfinder and playback controls */
-.workflowHero, .workLink .previewMedia::after {
+.workflowHero:not(.architecture), .workLink .previewMedia::after {
   --corner:linear-gradient(var(--frame-color,var(--muted)) 0 0);
   background:
     var(--corner) left top, var(--corner) right top,
@@ -80,7 +95,7 @@ small, .study dt {
   }
   .reportNode path:nth-child(3) { animation-delay:.58s; }
   .reportNode path:nth-child(4) { animation-delay:.66s; }
-  .workLink:is(:hover,:focus-visible) .previewMedia::after {
+  .examplePair .workLink:is(:hover,:focus-visible) .previewMedia::after {
     content:"";
     --frame-color:var(--accent);
     position:absolute;
@@ -112,16 +127,31 @@ small, .study dt {
     }
     @keyframes reading { from { transform:scaleX(0); } to { transform:scaleX(1); } }
   }
-  .enterFrame:not(:focus-within) {
+  .enterFrame {
     animation:rise .55s cubic-bezier(.2,.75,.25,1) backwards;
   }
+  .enterFrame:is(.sectionHead,.markdown > h2) {
+    animation-name:revealHeading;
+    animation-duration:.65s;
+  }
+  @keyframes revealHeading {
+    from { opacity:.15; clip-path:inset(0 0 100%); translate:0 12px; }
+    to { opacity:1; clip-path:inset(0); translate:0 0; }
+  }
   @media(min-width:761px) {
-    :is(.workGrid,.benefits) > .enterFrame:nth-child(2) { animation-delay:75ms; }
-    :is(.workGrid,.benefits) > .enterFrame:nth-child(3) { animation-delay:150ms; }
+    :is(.workGrid,#methodology .benefits) > .enterFrame:nth-child(2) { --stagger:80ms; }
+    .workGrid > .enterFrame:nth-child(3) { --stagger:160ms; }
+    .enterFrame { animation-delay:var(--stagger,0ms); }
+  }
+  .benefits .enterFrame p, .workItem.enterFrame .workLink p {
+    animation:rise .5s ease-out calc(var(--stagger,0ms) + 95ms) backwards;
   }
   .profile.enterFrame img, .workItem.enterFrame .previewMedia {
-    animation:frameIn .72s cubic-bezier(.2,.75,.25,1) backwards;
-    animation-delay:inherit;
+    animation:frameIn .72s cubic-bezier(.2,.75,.25,1) var(--stagger,0ms) backwards;
+  }
+  .enterFrame:focus-within, .enterFrame:focus-within :is(p,img,.previewMedia) {
+    animation-duration:0s;
+    animation-delay:0s;
   }
   @keyframes rise {
     from { opacity:.12; translate:0 22px; }
@@ -157,7 +187,7 @@ small, .study dt {
   .hero .intro { font-size:16px; line-height:1.55; }
   .hero .actions { margin-top:14px; }
   .hero .proof { margin-top:10px; font-size:clamp(12px,3.45vw,15px); letter-spacing:0; }
-  .hero .eyebrow { margin-bottom:14px; letter-spacing:.02em; font-size:clamp(11px,3vw,13px); }
+  .hero .eyebrow { text-wrap:balance; margin-bottom:14px; letter-spacing:.02em; font-size:clamp(11px,3vw,13px); }
   .hero .intro { margin-top:14px; }
   #about_me .profile img { width:132px; }
 }
@@ -166,30 +196,30 @@ small, .study dt {
 
 .actions a:not(.primary) { font-weight:650; text-decoration:underline; text-underline-offset:5px; }
 .contactCopy a { color:var(--accent); font-weight:700; text-underline-offset:4px; }
-#featured_projects .workItem:only-child { grid-column:1/-1; }
+#featured_projects .workGrid { grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr)); }
+#featured_projects .workLink { display:flex; flex-direction:column; height:100%; }
+#featured_projects .workLink > div:last-child { display:flex; flex-direction:column; flex:1; }
+#featured_projects .previewMedia { aspect-ratio:16/9; }
+#featured_projects small { font-size:12px; }
+#featured_projects h3 { font-size:clamp(22px,1.8vw,28px); margin:8px 0; }
+#featured_projects .projectAction { margin-top:auto; padding-top:16px; font-size:14px; }
+#featured_projects .workLink:hover { color:var(--text); }
+#featured_projects .workLink:is(:hover,:focus-visible) .projectAction { text-decoration:underline; text-underline-offset:4px; }
 @media(min-width:761px) {
-  #featured_projects .workItem:only-child .workLink:has(.previewMedia) {
-    display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:4%;
-  }
-  #featured_projects .previewMedia { margin-bottom:0; }
-  #featured_projects .workLink h3 { font-size:clamp(28px,3vw,44px); }
   #methodology .benefits { grid-template-columns:repeat(2,1fr); }
 }
-@media(max-width:360px) {
+@media(max-width:520px), (min-width:761px) and (max-width:1000px) {
   .hero .proof span { display:block; font-size:0; }
 }
 
-/* Route signals into the demo from the open space above and below it. */
-.hero { position:relative; isolation:isolate; --route-height:clamp(68px, 50svh - 268px, 178px); }
-@media(min-width:761px) {
-  .hero { padding-block:var(--route-height); }
-}
+.hero { position:relative; isolation:isolate; }
 /* Measure the full page without the scrollbar or the shell width cap. */
 body { container-type:inline-size; }
 body::before {
   content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
-  background:url("/images/grain.svg");
-  opacity:.075;
+  background:light-dark(#593919,#e3ded2);
+  mask:url("/images/paper.svg") repeat;
+  opacity:.05;
 }
 #contact { position:relative; isolation:isolate; }
 .hero::before, #contact::before, .architecture::before {
@@ -201,9 +231,9 @@ body::before {
   mask:url("/images/contours.svg") center / 100% 100% no-repeat,
     linear-gradient(transparent, black 12%, transparent 40%, transparent 60%, black 88%, transparent);
   mask-composite:intersect;
-  opacity:.065;
+  opacity:.055;
 }
-#contact::before { transform:scaleY(-1); opacity:.05; }
+#contact::before { transform:scaleY(-1); opacity:.04; }
 @media(prefers-reduced-motion:no-preference) {
   .hero::before { animation:contourDrift 5s ease-out; }
   @keyframes contourDrift { from { mask-position:center -16px,center; } }
@@ -214,51 +244,43 @@ body::before {
   background:radial-gradient(ellipse, var(--accent), transparent 68%);
   opacity:.04;
 }
-.signals {
-  position:absolute; bottom:100%; right:0; width:260%; max-width:calc(var(--route-height) * 6.5); height:auto;
-  pointer-events:none; fill:none; stroke:var(--accent); opacity:.38; z-index:-1;
-}
-.signals.lower { bottom:auto; top:100%; transform:scaleY(-1); width:225%; }
-.signals path { stroke-opacity:.28; }
-.signals circle { fill:var(--bg); stroke-opacity:.65; }
 @media(prefers-reduced-motion:no-preference) {
-  .architecture::before { animation:ambient 7s ease-in-out infinite alternate; }
-  @keyframes ambient { to { transform:translate(-8%,-6%); opacity:.065; } }
-  .workflowHero[data-playing=false] :is(.packet,li[aria-current] circle),
-  .architecture[data-playing=false]::before { animation-play-state:paused; }
+  .workflowHero[data-playing=false] li[aria-current] circle { animation-play-state:paused; }
   .workflowHero li[aria-current] circle:first-child {
     stroke-dasharray:44 19; transform-origin:center; animation:spinStep 1.25s linear infinite;
   }
   @keyframes spinStep { to { transform:rotate(360deg); } }
-  .signals { transition:opacity .35s; }
-  .architecture:is(:hover,:focus-within) .signals { opacity:.52; }
 }
 @media(max-width:760px) {
-  .hero { row-gap:60px; padding-bottom:60px; }
-  .signals,.signals.lower { width:100%; }
   .architecture::before { inset:-8% -4%; }
-  .hero::before, #contact::before { mask-size:155% 100%,100% 100%; opacity:.045; }
+  .hero::before, #contact::before { mask-size:155% 100%,100% 100%; opacity:.038; }
 }
 
-.architecture figcaption span { color:var(--accent); }
+.nodeInfo small { display:block; margin-top:8px; color:var(--muted); font:11px var(--mono); text-transform:uppercase; }
 .diagram { margin:20px 0 14px; }
 .diagram > div { display:flex; justify-content:center; }
 .diagram button {
   flex:1; max-width:61%; margin:0 3px; padding:8px 2px;
-  border:1px solid var(--line); background:var(--panel); border-radius:7px;
+  border:1px solid transparent; border-radius:6px;
   display:grid; justify-items:center; align-content:center; gap:5px;
   font-size:13px; line-height:1.25;
 }
 .diagram button svg { width:21px; height:21px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round; }
-.diagram .hub button { display:flex; align-items:center; justify-content:center; gap:9px; padding:10px 4px; }
-.diagram button:is(:hover,[aria-pressed=true]) { border-color:var(--accent); }
-.diagram button[aria-pressed=true] { background:color-mix(in srgb,var(--accent) 9%,var(--panel)); }
-.connections { display:block; width:100%; height:36px; fill:none; stroke:var(--line); stroke-width:1.5; }
+.diagram .outputs button, .diagram .hub button {
+  display:flex; align-items:center; justify-content:center; gap:7px; padding:8px 4px;
+}
+.diagram .hub button {
+  max-width:85%; padding:12px 8px; font-size:14px;
+  border-color:color-mix(in srgb,var(--accent) 50%,transparent); color:var(--accent);
+}
+.diagram .hub svg { width:24px; height:24px; }
+.diagram button svg { flex:none; }
+.diagram button:is(:hover,[aria-pressed=true]) { background:color-mix(in srgb,var(--accent) 6%,transparent); }
+.diagram .hub button[aria-pressed=true] { background:color-mix(in srgb,var(--accent) 10%,transparent); }
+.connections { display:block; width:100%; height:36px; fill:none; stroke:color-mix(in srgb,var(--muted) 42%,var(--line)); stroke-width:1.5; }
 .connections .packet { display:none; }
 .nodeInfo { font-size:14px; line-height:1.5; min-height:6em; margin:0 0 10px; }
-.nodeInfo strong { display:block; color:var(--text); }
-.architecture .runControls { font-size:13px; color:var(--muted); }
-.architecture .runControls a { color:var(--accent); font-weight:700; }
+.architecture > a { font-size:13px; color:var(--accent); font-weight:700; }
 .examplePair { display:grid; align-items:center; grid-template-columns:1fr 1fr; gap:4%; }
 .examplePair .workGrid { grid-template-columns:1fr; }
 .examplePair .workLink { display:grid; align-items:center; grid-template-columns:34% 1fr; gap:5%; }
@@ -267,10 +289,8 @@ body::before {
 @media(max-width:950px) {
   .examplePair { grid-template-columns:1fr; gap:32px; }
   .architecture .samples button { font-size:12px; }
-  .architecture figcaption { font-size:10px; }
 }
 @media(max-width:480px) {
-  .architecture :is(.nodeInfo,.runControls) { padding-right:32px; }
   .examplePair .workLink { display:block; }
   .examplePair .previewMedia { margin-bottom:12px; }
 }
@@ -278,7 +298,7 @@ body::before {
   .diagram { animation:frameIn .35s ease-out; }
   .connections .packet {
     display:block; stroke:var(--accent); stroke-width:2.6; stroke-linecap:round;
-    stroke-dasharray:.12 1; animation:routeSignal 3.2s linear infinite backwards;
+    stroke-dasharray:.12 1; animation:routeSignal 3.2s linear both;
   }
   .hub + .connections .packet { animation-delay:1.6s; }
   @keyframes routeSignal {
@@ -286,7 +306,4 @@ body::before {
     6%,42% { opacity:1; }
     50%,100% { stroke-dashoffset:-1; opacity:0; }
   }
-}
-@media(prefers-reduced-motion:reduce) {
-  .architecture .runControls button { display:none; }
 }
