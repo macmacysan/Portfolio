@@ -34,7 +34,9 @@ export function Hero() {
     {profile?.availability && <p className="heroAvailability">{profile.availability}</p>}
     <div className="actions">
       {visible("contact") && <a className="primary" href="#discovery">Free discovery call <span aria-hidden="true">&nbsp;&#8599;</span></a>}
-      {(visible("featured_projects") || heroProject) && <a href={visible("featured_projects") ? "#featured_projects" : "#/project/" + heroProject?.slug}>See my work</a>}
+      {heroProject?.publication === "published" ?
+        <a href={"#/project/" + heroProject.slug}>{heroProject.title} ↗</a> :
+        visible("featured_projects") && <a href="#featured_projects">See my work</a>}
     </div>
     {profile?.tagline && <p className="proof">{profile.tagline.split(/(\d+ years?)/).map((part,i)=>i%2 ? <strong key={i}>{part}</strong> : part)}</p>}
     </div>

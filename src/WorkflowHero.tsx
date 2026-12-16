@@ -1,78 +1,106 @@
 import { useEffect, useState } from "react";
 
-const icons = {
-  mail:"M-17-12H17V12H-17ZM-17-11L0 2L17-11",
-  calendar:"M-15-12H15V15H-15ZM-15-4H15M-8-16V-9M8-16V-9M-6 5L-2 9L6 1",
-  send:"M-17-3L17-15L6 16L-1 3ZM-1 3L17-15",
-  list:"M-16-9L-13-6L-8-12M-16 1L-13 4L-8-2M-16 11L-13 14L-8 8M-2-9H16M-2 1H16M-2 11H16",
-  chat:"M-16-13H16V9H-5L-13 16V9H-16ZM-9-5H9M-9 2H3",
-  table:"M-16-14H16V14H-16ZM-16-5H16M-16 4H16M-5-5V14",
-  chart:"M-16-14V14H17M-8 6V0M1 6V-12M10 6V-6",
-};
-const scenes = [
-  { name:"booking", input:"Call request", icon:"mail", action:"AI reads dates",
-    outputs:[["Call booked","calendar"],["Invite sent","send"]] },
-  { name:"email", input:"New email", icon:"mail", action:"AI sorts mail",
-    outputs:[["Task created","list"],["Reply drafted","chat"]] },
-  { name:"sales", input:"Store sales", icon:"table", action:"AI finds trends",
-    outputs:[["Sales report","chart"],["Team notified","send"]] },
-] as const;
+const examples = [
+  {
+    name: "Booking", message: "Could we talk on Thursday at 2 pm Manila time? I have 30 minutes.",
+    steps: [
+      ["AI extracts the time", "Thu, 2:00–2:30 pm · Manila"],
+      ["Calendar checks availability", "30 minutes free"],
+      ["Call booked", "Invite sent for Thursday at 2 pm"],
+    ],
+  },
+  {
+    name: "Email", message: "Our shipment arrived damaged. Can you replace order #1042?",
+    steps: [
+      ["AI reads the email", "Replacement request · #1042"],
+      ["Ticket assigned", "Returns team · Damaged item"],
+      ["Reply ready for review", "Could you send a photo of the damage?"],
+    ],
+  },
+  {
+    name: "Sales", message: "How did our five stores do today compared with yesterday?",
+    steps: [
+      ["Sales combined", "5 of 5 stores reported"],
+      ["Totals compared", "Today $5,500 · Yesterday $5,000"],
+      ["AI drafts a summary", "Sales rose 10% across all stores."],
+    ],
+  },
+];
 
-const routes = ["M90 140H155","M235 140H251Q268 140 268 123V89Q268 70 287 70H326",
-  "M235 140H251Q268 140 268 157V191Q268 210 287 210H326"];
-
-function NodeIcon({icon,label,x,y,delay}:{icon:keyof typeof icons,label:string,x:number,y:number,delay?:number}) {
-  return <g transform={`translate(${x} ${y})`}>
-    <rect className="node" x="-32" y="-30" width="64" height="60" rx="13"/>
-    <path className="glyph" d={icons[icon]}/>
-    {delay && <g transform="translate(27 -25)">
-      <g className="receipt" style={{animationDelay:delay+"s"}}>
-        <circle r="11"/><path d="M-5 0l3 3 7-7"/>
-      </g>
-    </g>}
-    <text y="54">{label}</text>
-  </g>;
-}
-
+const motionQuery = "(prefers-reduced-motion: reduce)";
 export function WorkflowHero() {
-  const [paused, setPaused] = useState(false);
   const [index, setIndex] = useState(0);
-  const scene = scenes[index];
+  const [reduced, setReduced] = useState(() => matchMedia(motionQuery).matches);
+  const [playing, setPlaying] = useState(!reduced);
+  const [auto, setAuto] = useState(!reduced);
+  const example = examples[index];
+  const count = example.steps.length;
+  const [step, setStep] = useState(reduced ? count : 0);
+
   useEffect(() => {
-    const media = matchMedia("(prefers-reduced-motion: reduce)");
-    const reset = () => { setPaused(false); setIndex(0); };
-    media.addEventListener("change",reset);
-    return () => media.removeEventListener("change",reset);
-  },[]);
-  return <figure className="workflowHero" data-paused={paused}>
-    <svg viewBox="0 0 420 300" role="img" aria-label="Automation examples. AI reads requested dates to book a call and send an invite, sorts email into tasks and draft replies, or finds sales trends for a report and team notification.">
-      <defs>
-        <pattern id="workflowDots" width="16" height="16" patternUnits="userSpaceOnUse">
-          <circle cx="8" cy="8" r="1" className="dot"/>
-        </pattern>
-      </defs>
-      <rect x="6" y="6" width="408" height="288" fill="url(#workflowDots)"/>
-      <path className="frame" d="M6 24V6h18M396 6h18v18M6 276v18h18M396 294h18v-18"/>
-      {routes.map(d=><path key={d} className="wire" d={d}/>)}
-      <g key={scene.name} className="sequence" data-scene={scene.name}
-        onAnimationIteration={event => {
-          if(event.currentTarget === event.target) setIndex(i => (i+1)%scenes.length);
-        }}>
-        {routes.map((d,i)=><path key={d} className="travel" pathLength="100" d={d}
-          style={{animationDelay:[.2,1.65,2.05][i]+"s"}}/>)}
-        <NodeIcon x={58} y={140} label={scene.input} icon={scene.icon}/>
-        {scene.outputs.map(([label,icon],i)=>
-          <NodeIcon key={icon} x={358} y={70+i*140} icon={icon} label={label} delay={2.65+i*.4}/>)}
-        <text x="195" y="216" className="decision">{scene.action}</text>
-      </g>
-      <g transform="translate(195 140)">
-        <circle className="focusRing" r="54"/>
-        <circle className="processor" r="46"/>
-        <circle className="lens" r="37"/>
-        <path className="monogram" d="M-19 12v-24l10 16L2-12v24M2-12l8 24 9-24"/>
-      </g>
-    </svg>
-    <button className="flowPlayback" aria-label={paused ? "Resume workflow animation" : "Pause workflow animation"}
-      onClick={()=>setPaused(!paused)}/>
+    const media = matchMedia(motionQuery);
+    function change() {
+      setReduced(media.matches);
+      setPlaying(false);
+      setAuto(false);
+      setStep(count);
+    }
+    media.addEventListener("change", change);
+    return () => media.removeEventListener("change", change);
+  }, [count]);
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(() => {
+      if (step < count) {
+        setStep(step + 1);
+        if (!auto && step + 1 === count) setPlaying(false);
+      } else {
+        setIndex((index + 1) % examples.length);
+        setStep(0);
+      }
+    }, step === count ? 3600 : 1250);
+    return () => clearTimeout(timer);
+  }, [playing, step, count, auto, index]);
+
+  function run(i: number) {
+    setAuto(false);
+    setIndex(i);
+    setStep(reduced ? count : 0);
+    setPlaying(!reduced);
+  }
+
+  return <figure className="workflowHero" aria-label="Try a sample automation">
+    <figcaption>Simulation · No data sent
+      <svg viewBox="0 0 104 18" width="104" height="18" aria-hidden="true">
+        {Array.from({length:25},(_,i) =>
+          <path key={i} stroke={i <= step * 8 ? "var(--accent)" : "var(--line)"}
+            strokeWidth="2" d={`M${4+i*4} 16v${i%8 ? -6 : -14}`}/>)}
+      </svg>
+    </figcaption>
+    <div className="samples">
+      {examples.map(({name}, i) =>
+        <button key={name} aria-pressed={i === index} onClick={() => run(i)}>{name}</button>)}
+    </div>
+    <div aria-live={auto ? "off" : "polite"}>
+      <blockquote>{example.message}</blockquote>
+      <ol>
+        {example.steps.map(([task,result], i) =>
+          <li key={task} data-complete={i < step} aria-current={i === step ? "step" : undefined}>
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              {i < step ? <path d="M7 12l3 3 7-7"/> : <circle cx="12" cy="12" r="2" fill="currentColor"/>}
+            </svg>
+            <div><strong>{task}</strong>
+              <span>{i < step ? result : i === step ? (playing ? "Processing…" : "Paused") : "Waiting"}</span>
+            </div>
+          </li>)}
+      </ol>
+    </div>
+    <div className="runControls">
+      <button onClick={() => run(reduced ? (index + 1) % examples.length : index)}>{reduced ? "Show next example" : "Run this example"} <span aria-hidden="true">↗</span></button>
+      {!reduced && <button disabled={!playing && step === count && !auto}
+        onClick={() => setPlaying(!playing)}>{playing ? "Pause" : step < count || auto ? "Resume" : "Done"}</button>}
+    </div>
   </figure>;
 }
