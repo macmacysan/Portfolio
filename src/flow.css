@@ -41,7 +41,7 @@ small, .study dt {
   margin:0;
   position:relative;
   width:100%;
-  max-width:310px;
+  max-width:460px;
   background:radial-gradient(ellipse closest-side, light-dark(#a143dc12, #c45aff10), transparent);
   justify-self:center;
 }
@@ -51,28 +51,34 @@ small, .study dt {
 }
 .workflowHero .frame, .workflowHero .wire { stroke:var(--line); stroke-width:1.5; }
 .workflowHero .node { fill:var(--panel); stroke:var(--line); stroke-width:1.5; }
-.workflowHero .bar, .workflowHero .lens, .workflowHero .sequence circle { fill:var(--accent); stroke:none; }
+.workflowHero .lens { fill:var(--accent); stroke:none; }
 .workflowHero .lens { filter:drop-shadow(0 0 12px color-mix(in srgb,var(--accent) 18%,transparent)); }
 .workflowHero .monogram { stroke:var(--action-text); stroke-width:3; }
 .workflowHero .focusRing { stroke:var(--accent); stroke-width:1; stroke-dasharray:1 4; opacity:.6; }
-.workflowHero .check, .workflowHero .travel { stroke:var(--signal); stroke-width:3; }
-.workflowHero .travel { stroke-dasharray:9 100; }
-.workflowHero text { font:600 14px var(--sans); fill:var(--muted); text-anchor:middle; }
+.workflowHero .dot { fill:var(--muted); opacity:.17; stroke:none; }
+.workflowHero .processor { stroke:var(--accent); stroke-dasharray:53 19.26; stroke-width:3; }
+.workflowHero .decision,.workflowHero .receipt circle { fill:var(--signal); stroke:none; }
+.workflowHero .receipt path { stroke:var(--action-text); stroke-width:2.5; }
+.workflowHero .glyph { stroke:var(--accent); stroke-width:2.3; }
+.workflowHero .travel { stroke:var(--signal); stroke-width:3; }
+.workflowHero .travel { stroke-dasharray:14 110; }
+.workflowHero text { font:600 16px var(--sans); fill:var(--text); text-anchor:middle; }
 @media(prefers-reduced-motion:reduce) {
   .flowPlayback, .workflowHero .travel { display:none; }
 }
 @media(prefers-reduced-motion:no-preference) {
   .workflowHero .sequence { animation:scene 5s linear infinite; }
-  .workflowHero .travel { animation:send 2.4s ease-in-out both; }
-  .workflowHero .check { stroke-dasharray:1; animation:draw .45s ease-out 2.2s both; }
-  .workflowHero .bar { transform-box:fill-box; transform-origin:center bottom; animation:grow .5s ease-out both; }
-  .workflowHero .focusRing { transform-origin:center; transform-box:fill-box; animation:focusLens 5s ease-in-out infinite; }
+  .workflowHero .travel { animation:send 1.1s ease-in-out both; }
+  .workflowHero .receipt { animation:received .38s cubic-bezier(.2,1.6,.4,1) both; }
+  .workflowHero :is(.focusRing,.processor) { transform-origin:center; transform-box:fill-box; }
+  .workflowHero .processor { animation:processRequest 5s ease-in-out infinite; }
+  .workflowHero .focusRing { animation:focusLens 5s ease-in-out infinite; }
   .workflowHero[data-paused=true] * { animation-play-state:paused; }
-  @keyframes scene { 0%,100% {opacity:0} 9%,91% {opacity:1} }
-  @keyframes send { from {stroke-dashoffset:12} to {stroke-dashoffset:-105} }
-  @keyframes draw { from {stroke-dashoffset:1} to {stroke-dashoffset:0} }
-  @keyframes grow { from {transform:scaleY(.06)} }
-  @keyframes focusLens { 0%,48%,100% {transform:scale(1)} 27% {transform:scale(1.12) rotate(22deg)} }
+  @keyframes scene { 0%,100% {opacity:.4} 6%,94% {opacity:1} }
+  @keyframes send { from {stroke-dashoffset:16} to {stroke-dashoffset:-106} }
+  @keyframes received { from {transform:scale(0)} }
+  @keyframes processRequest { 0%,17% {transform:rotate(0)} 41%,100% {transform:rotate(180deg)} }
+  @keyframes focusLens { 0%,17%,46%,100% {transform:scale(1)} 30% {transform:scale(1.18);opacity:1} }
   .workLink:hover img { transform:scale(1.03); }
   @supports (animation-timeline:scroll()) {
     .shell::before {
@@ -109,6 +115,9 @@ small, .study dt {
     to { clip-path:inset(0); }
   }
 }
+@media(min-width:761px) {
+  .hero { grid-template-columns:minmax(0,1fr) 35%; column-gap:4%; }
+}
 @media(max-width:1060px) {
   .hero { column-gap:3%; }
 }
@@ -125,7 +134,7 @@ small, .study dt {
 }
 @media(max-width:760px) {
   .hero { min-height:0; padding-block:28px 22px; row-gap:16px; }
-  .workflowHero { max-width:244px; }
+  .workflowHero { max-width:370px; }
   .hero h1 { font-size:clamp(40px,10.8vw,60px); line-height:1.03; }
   .menuToggle { border:none; background:none; padding:0 6px; font-weight:650; }
   .hero .intro { font-size:16px; line-height:1.55; }
