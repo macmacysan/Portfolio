@@ -38,27 +38,27 @@
     "publication": "published",
     "name": "GoHighLevel",
     "category": "Automation",
-    "relatedProjects": []
+    "relatedProjects": [],
+    "highlight": true
   },
   {
     "publication": "published",
     "name": "Power Automate",
     "category": "Automation",
-    "relatedProjects": []
+    "relatedProjects": [],
+    "highlight": true
   },
   {
     "publication": "published",
     "name": "Python",
     "category": "Development",
-    "relatedProjects": [],
-    "highlight": true
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "JavaScript",
     "category": "Development",
-    "relatedProjects": [],
-    "highlight": true
+    "relatedProjects": []
   },
   {
     "publication": "published",
@@ -73,8 +73,7 @@
     "relatedProjects": [
       "context-engine",
       "signal-router"
-    ],
-    "highlight": true
+    ]
   },
   {
     "publication": "published",
@@ -104,22 +103,19 @@
     "publication": "published",
     "name": "OpenAI API",
     "category": "AI & agents",
-    "relatedProjects": [],
-    "highlight": true
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "ChatGPT",
     "category": "AI & agents",
-    "relatedProjects": [],
-    "highlight": true
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Claude AI",
     "category": "AI & agents",
-    "relatedProjects": [],
-    "highlight": true
+    "relatedProjects": []
   },
   {
     "publication": "published",
@@ -155,7 +151,8 @@
     "publication": "published",
     "name": "Slack",
     "category": "Collaboration",
-    "relatedProjects": []
+    "relatedProjects": [],
+    "highlight": true
   },
   {
     "publication": "published",
@@ -192,8 +189,7 @@
     "relatedProjects": [
       "email",
       "follow-up"
-    ],
-    "highlight": true
+    ]
   },
   {
     "publication": "published",
@@ -261,7 +257,8 @@
     "publication": "published",
     "name": "Shopify",
     "category": "CRM & operations",
-    "relatedProjects": []
+    "relatedProjects": [],
+    "highlight": true
   },
   {
     "publication": "published",
@@ -273,7 +270,8 @@
     "publication": "published",
     "name": "QuickBooks",
     "category": "CRM & operations",
-    "relatedProjects": []
+    "relatedProjects": [],
+    "highlight": true
   },
   {
     "publication": "published",
@@ -285,7 +283,8 @@
     "publication": "published",
     "name": "Google Sheets",
     "category": "Data & infrastructure",
-    "relatedProjects": []
+    "relatedProjects": [],
+    "highlight": true
   },
   {
     "publication": "published",

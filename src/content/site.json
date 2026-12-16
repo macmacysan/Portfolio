@@ -8,7 +8,7 @@
     "the rest."
   ],
   "intro": "I connect your tools so bookings, follow-ups and reports take less of your day. When your apps fall short, I build custom software.",
-  "contact": "Tell me about one task you’d like to make easier. It’s fine if you’re unsure what can be automated.",
+  "contact": "Pick a time for a free discovery call. We’ll walk through one task, look at your tools and decide what to automate first.",
   "sections": {
     "services": "How I can help",
     "featured_projects": "Work & examples",
@@ -49,18 +49,18 @@
     "services": [
       {
         "publication": "published",
-        "heading": "Connect",
-        "text": "Keep customer details in sync across your apps."
+        "heading": "Losing track of leads?",
+        "text": "I can use Zapier to turn a new inquiry into an Asana task so your team knows who to follow up with."
       },
       {
         "publication": "published",
-        "heading": "Automate",
-        "text": "Let reminders and reports run on schedule."
+        "heading": "Too much back-and-forth?",
+        "text": "I can use n8n to check your calendar, suggest open times and send booking reminders."
       },
       {
         "publication": "published",
-        "heading": "Build",
-        "text": "I build and test custom software, then leave your team clear instructions."
+        "heading": "Building reports by hand?",
+        "text": "I build custom apps and dashboards that bring sales from different stores into one report."
       }
     ],
     "methodology": [
@@ -142,6 +142,33 @@
         "publication": "published",
         "heading": "Who controls my data?",
         "text": "Before work starts, we’ll agree on who needs access, what information the tools can share and how to remove access later."
+      }
+    ],
+    "assistant": [
+      {
+        "publication": "published",
+        "heading": "What can I automate?",
+        "text": "Start with a task you repeat every day, like copying inquiries, confirming bookings or adding up sales. What do you do by hand?"
+      },
+      {
+        "publication": "published",
+        "heading": "How much does it cost?",
+        "text": "The discovery call is free. For a project estimate, share the apps involved, what should happen and any deadline."
+      },
+      {
+        "publication": "published",
+        "heading": "Can I keep my tools?",
+        "text": "That depends on what each app and plan allows. Mark can check whether the tools can connect or whether you need custom software."
+      },
+      {
+        "publication": "published",
+        "heading": "How do I request a call?",
+        "text": "Open the calendar below and choose a time in your time zone. If the calendar says demo, email Mark to arrange a real call."
+      },
+      {
+        "publication": "published",
+        "heading": "What happens after delivery?",
+        "text": "Mark tests the software and prepares instructions. Discuss any training or ongoing support before the project starts."
       }
     ]
   },

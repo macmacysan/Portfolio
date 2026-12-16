@@ -59,9 +59,17 @@ These seven Upwork links are research leads. Only the booking brief was recovere
 
 | Reference | Lesson to adapt |
 | --- | --- |
-| [RJ Villamer](https://aiautomation.ph/) and [original reference image](files/image.png) | Explain what the client can hand over and what happens next. Keep Mark’s own voice and visual identity. |
-| [Nick Saraev’s LeftClick](https://www.leftclick.ai/) | Put business evidence beside the promise. Use Mark’s five-branch reporting example. |
-| [Francis Joseph Danao](https://www.francisjoseph.tech/) | Make it easy to find relevant tools and different kinds of work. |
+| [RJ Villamer](https://aiautomation.ph/) and [original reference image](files/image.png) | Owners can delegate automation and book a discovery call. The site cites community reach and project counts. Proposed for Mark — explain what an inquiry starts in one line. |
+| [Nick Saraev’s LeftClick](https://leftclick.ai/) | Targets B2B growth, pairs reported outcomes with named cases and a call link. Proposed — move the five-branch case ahead of simulations and identify it as delivered work. |
+| [Francis Joseph Danao](https://www.francisjoseph.tech/) | Connects platform names to specific jobs such as missed-call follow-up. Proposed — use links to relevant cases when clients ask about a particular tool. |
+| [Liam Ottley](https://liamottley.com/) | Personal landing page directs visitors to filmed business transformations. Proposed — use short recordings inside existing cards when ready. Keep the current stills until then. |
+| [Andrew Davison’s Zapier listing](https://zapier.com/partnerdirectory/partner/andrewjdavison) | Buyers can check service scope, reviews and budget before contacting him. Proposed — link to a verified professional profile when available. No invented pricing or reviews. |
+
+### Comparison notes · 16 December 2026
+
+Reviewed the sites’ homepage text and the Zapier listing against Mark’s local production build. Competitor metrics are self-reported or platform-displayed. These are presentation lessons, not a ranking or an independent check of results.
+
+The working collection has 15 projects, including 12 pending review. The production build exposes three cases and six browser simulations. Judge the selection and visitor path separately from the upcoming project uploads. For the photography brief, test starting the first step directly from the booking card and showing how the owner can change availability. Keep Pixieset compatibility and training terms open until confirmed.
 
 The [older design brief](DESIGN.md) describes a previous visual direction. Photography informs the composition. Use a fixed MV lens, fine viewfinder corners and leading lines for three five-second examples (booking, email and sales). Keep the left-aligned message dominant. Use Space Grotesk headings, Manrope body text, deep plum and orchid with sparse amber details in dark mode, lavender white, deep orchid and burnt amber in light mode, and keep the portrait in About. Preserve keyboard access, theme controls and responsive behavior. Check the first screen at 1362 × 633 so both actions and the demo remain visible. On phones, prioritize readable text and natural scrolling.
 
@@ -81,3 +89,7 @@ Keep a reference when it changes a decision about copy, proof, navigation or des
 2. Review the 12 unverified preview drafts before publishing any additional cases. Start with email, booking and sales follow-up, then content and finance. Show the problem, Mark’s work, what changed and any verified result.
 3. Six browser simulations are available. Add a handover example. Show what happens when a request needs a person.
 4. Collect measured results and permission to share them. Update this note when decisions change, keeping proposals separate from published facts.
+
+## Inquiry experience
+
+Offer a free discovery call to discuss one repeated task and the client’s existing tools. The calendar previews a 30-minute call. Confirm live appointments only when the n8n workflow returns a successful reservation. Keep the plain email link available. Describe services through the business problem first, then give an example of how software can help. Keep the floating helper explicit about its preset answers.

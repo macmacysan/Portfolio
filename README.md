@@ -53,6 +53,8 @@ Set `highlight` to true on skills to include them in the moving row. With no hig
 
 Open `#project_library` for project filters or `#/tools` for the full list of tools and related work. The homepage only shows featured cards and the scrolling strip. Both routes use the same publication filters as the homepage.
 
-## Optional direct contact
+## Discovery calls and local chat
 
-Static builds default to email drafts. For Cloudflare Pages with Functions, deploy functions/api/contact.js alongside the site. Set CONTACT_ENABLED=true, CONTACT_FROM (verified sender), CONTACT_TO and the server secret RESEND_API_KEY in the function environment. Apply request rate limits to /api/contact before enabling it. Only set VITE_CONTACT_ENABLED=true at build time when the same-origin endpoint is configured. Never prefix secrets with VITE_. This option sends form details through Resend. A plain Vite preview does not run Pages Functions. Other hosts can provide their own POST /api/contact accepting JSON fields Name, email, message and optional Estimate and returning {"ok":true} after acceptance. Failed requests keep the message and show the email alternative.
+Both #contact and #discovery open the same scheduler. See [n8n booking setup](BOOKING.md) for the optional server connection. The old /api/contact email function is independent and no longer called by this UI.
+
+The floating assistant in src/PortfolioChat.tsx uses local keyword matching and the publication-filtered services and assistant lists in src/content/site.json. Keep each assistant entry’s publication, heading and text together. Empty the assistant list to hide it. Chat is held in memory only, with no model, credentials or network requests. A future local model should be connected through an opt-in same-origin server route.

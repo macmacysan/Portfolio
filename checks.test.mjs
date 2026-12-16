@@ -120,3 +120,35 @@ test("contact delivery is opt-in, checks origin and uses the configured recipien
   assert.equal((await onRequestPost({env,request:request()},mock)).status,200);
   assert.equal((await onRequestPost({env,request:request()},async()=>Response.error())).status,502);
 });
+
+test("booking requires opt-in, filters slots, rejects conflicts and checks confirmation", async () => {
+  const {onRequestPost}=await import("./functions/api/booking.js");
+  const env={N8N_BOOKING_PATH:"/webhook/portfolio",N8N_BOOKING_SECRET:"test"};
+  const origin="https://portfolio.example";
+  const run=(obj,send)=>{
+    const body=JSON.stringify({timeZone:"Asia/Manila",...obj});
+    const request=new Request(origin+"/api/booking",{method:"POST",body,headers:{
+      origin,"Content-Length":String(body.length),"Content-Type":"application/json"
+    }});
+    return onRequestPost({request,env},send);
+  };
+  const start=new Date(Date.now()+86400000).toISOString();
+  const list={action:"availability"};
+  const mock=async(url,options)=>{
+    assert.equal(url,origin+env.N8N_BOOKING_PATH);
+    assert.equal(options.headers["X-Booking-Key"],"test");
+    return Response.json({slots:[start,start,"2020-01-01T10:00:00Z"],private:"hidden"});
+  };
+  assert.equal((await run(list,mock)).status,503);
+  env.BOOKING_ENABLED="true";
+  assert.deepEqual(await (await run(list,mock)).json(),{slots:[start]});
+  const booking={action:"book",interest:"Connect existing apps",industry:"",website:"",tools:"",tasks:["Bookings"],budget:"",timeline:"",source:"",name:"Test",email:"test@example.org",topic:"",estimate:"",start,requestId:crypto.randomUUID()};
+  assert.equal((await run({...booking,website:"javascript:alert(1)"},mock)).status,400);
+  assert.equal((await run({...booking,interest:""},mock)).status,400);
+  assert.equal((await run({...booking,email:"invalid"},mock)).status,400);
+  assert.equal((await run(booking,mock)).status,502);
+  assert.equal((await run(booking,async()=>new Response(null,{status:409}))).status,409);
+  assert.deepEqual(await (await run(booking,async()=>Response.json({confirmed:true}))).json(),{confirmed:true});
+  env.N8N_BOOKING_PATH="//external.example";
+  assert.equal((await run(list,mock)).status,503);
+});

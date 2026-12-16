@@ -1,0 +1,108 @@
+.scheduler {
+  min-width:0;
+  width:100%;
+  max-width:460px;
+  justify-self:center;
+  padding:clamp(12px,1.4vw,20px);
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:8px;
+  font-size:14px;
+}
+.sessionTitle,.calendarTop { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.sessionTitle h3 { font-size:clamp(20px,2vw,26px); }
+.sessionTitle span { color:var(--accent); white-space:nowrap; }
+.calendarTop { border-top:1px solid var(--line); margin-block:8px 4px; padding-top:0; font-size:17px; }
+.scheduler button:not(.primary) { color:var(--text); background:var(--surface); border:1px solid transparent; border-radius:8px; }
+.scheduler .calendarTop button { width:44px; font-size:24px; background:transparent; }
+.monthDays { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:2px; }
+.monthDays span { text-align:center; color:var(--muted); padding-bottom:6px; }
+.monthDays button { min-height:35px; padding:0; font-weight:650; }
+.scheduler button:disabled { cursor:default; opacity:.45; background:transparent; }
+.scheduler button:not(.primary):enabled:hover { border-color:var(--accent); }
+.scheduler .monthDays button[aria-pressed=true] { background:var(--accent); color:var(--action-text); }
+.slotList { display:flex; flex-wrap:wrap; gap:8px; border-top:1px solid var(--line); padding-top:12px; margin-top:14px; }
+.slotList strong { width:100%; }
+.slotList button { flex:1 1 110px; padding:6px; }
+.scheduler .chosen,.scheduler [role=status]:not(:empty) { color:var(--accent); margin-block:14px; }
+.contactCopy a { overflow-wrap:anywhere; text-decoration:underline; }
+#contact .contactCopy p+p { margin-top:16px; }
+#contact .scheduler form { margin-top:16px; }
+@media(max-width:849px) { .scheduler { margin-top:20px; } }
+@media(max-width:480px) { .monthDays { gap:2px; } .monthDays button { min-height:38px; } }
+
+.scheduler { position:relative; }
+.scheduler::before,.scheduler::after {
+  content:""; position:absolute; width:17px; height:17px; pointer-events:none;
+  border:1px solid var(--signal);
+}
+.scheduler::before { inset:-1px auto auto -1px; border-width:1px 0 0 1px; border-top-left-radius:8px; }
+.scheduler::after { inset:auto -1px -1px auto; border-width:0 1px 1px 0; border-bottom-right-radius:8px; }
+.scheduler .demoNote { font-size:12px; }
+.scheduler .sessionTitle span { color:var(--signal); font-family:var(--mono); }
+.zonePicker { display:flex; gap:8px; align-items:center; margin-top:8px; white-space:nowrap; }
+.scheduler select { border-radius:5px; width:100%; min-width:0; min-height:38px; padding:6px; text-overflow:ellipsis; }
+.scheduler .calendarTop button { color:var(--accent); }
+.scheduler .monthDays button:enabled:not([aria-pressed=true]) { color:var(--accent); background:color-mix(in srgb,var(--accent) 9%,var(--panel)); }
+.scheduler .wide { grid-column:1/-1; }
+.scheduler fieldset { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; border:none; padding:0; margin:0; min-width:0; }
+.scheduler legend { margin-bottom:6px; }
+.scheduler fieldset label { display:flex; align-items:center; min-height:32px; font-size:13px; cursor:pointer; }
+.scheduler input[type=checkbox] { width:16px; height:16px; flex:none; margin:0; accent-color:var(--accent); }
+#contact .scheduler form { gap:12px; }
+.scheduler form button { width:100%; padding-inline:8px; }
+.scheduler:has(form) { max-width:530px; }
+.scheduler .chosen { font-size:13px; overflow-wrap:anywhere; }
+@media(max-width:849px) { .scheduler { margin-inline:auto; } }
+@media(max-width:639px) {
+  #contact .scheduler form { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .scheduler form > label { grid-column:1/-1; }
+  .scheduler input,.scheduler select,.scheduler textarea { font-size:16px; }
+}
+
+
+.scheduler { scroll-margin-top: 6px; }
+.bookingProgress { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.bookingProgress span { font:12px var(--mono); color:var(--accent); white-space:nowrap; }
+.scheduler:has(form) .chosen { margin-block:8px; }
+#contact .scheduler form { margin-top:10px; }
+#contact .scheduler form > label:has(select:required) { grid-column:1/-1; }
+@media (max-width:639px) {
+  #contact .scheduler form { gap:8px; }
+  #contact .scheduler form > label { gap:3px; }
+  #contact .scheduler form.projectExtras > label { grid-column:auto; }
+}
+.zoneSearch { flex:1; min-width:0; position:relative; }
+.zoneSearch input { width:100%; min-width:0; min-height:40px; padding:8px 10px; text-overflow:ellipsis; }
+.zoneMenu {
+  position:absolute; inset:calc(100% + 4px) 0 auto; z-index:5;
+  border:1px solid var(--line); border-radius:6px; background:var(--panel);
+  white-space:normal; overflow-wrap:anywhere; overflow:hidden;
+}
+.zoneMenu [role=listbox] { max-height:min(36dvh,240px); overflow:auto; overscroll-behavior:contain; }
+.zoneMenu [role=option], .zoneMenu [role=status] { padding:10px; }
+.zoneMenu [role=option] { cursor:pointer; }
+.zoneMenu [role=option]:hover, .zoneMenu [aria-selected=true] {
+  color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,var(--panel));
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .scheduler .monthDays { --slide:10px; animation:monthEnter .22s ease-out backwards; }
+  .scheduler .monthDays[data-direction=previous] { --slide:-10px; }
+  .scheduler button:enabled {
+    transition:scale .16s ease-out, border-color .16s, background-color .18s, color .18s;
+  }
+  .scheduler button:enabled:active { scale:.96; }
+  .scheduler .monthDays button[aria-pressed=true] { animation:dateSelect .24s ease-out; }
+  .scheduler .slotList button, .scheduler form, .scheduler .zoneMenu,
+  .scheduler .chosen, .scheduler [data-state=done] {
+    animation:bookingEnter .22s ease-out backwards;
+  }
+  .scheduler [data-state=loading], .scheduler form .primary:disabled {
+    animation:bookingWait 1s ease-in-out infinite alternate;
+  }
+}
+@keyframes monthEnter { from { opacity:0; transform:translateX(var(--slide)); } }
+@keyframes dateSelect { 50% { transform:scale(.92); } }
+@keyframes bookingEnter { from { opacity:0; transform:translateY(6px); } }
+@keyframes bookingWait { to { opacity:.7; } }

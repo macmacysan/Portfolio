@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { visible, profile, skills, projects, accessibleProject } from "./content";
 export function ProfessionalProfile() {
   if (!profile) return null;
@@ -40,21 +39,18 @@ export function ProfessionalProfile() {
   );
 }
 export function ToolStrip() {
-  const [paused,setPaused] = useState(false);
   const highlighted = skills.filter(s=>s.highlight);
   const tools = highlighted.length ? highlighted : skills;
   return <>
     <div className="toolRow">
-      <div className="toolWindow">
-        <div className="toolTrack" data-paused={paused}>
+      <div className="toolWindow" tabIndex={0} role="group" aria-label="Business and automation tools">
+        <div className="toolTrack">
           {[0,1].map(n=><ul key={n} aria-hidden={n===1}>
             {tools.map(tool=><li key={tool.name}>{tool.name}</li>)}
           </ul>)}
         </div>
       </div>
-      <button type="button" onClick={()=>setPaused(!paused)}>{paused?"Resume":"Pause"}</button>
     </div>
-    <p className="toolNote">Don’t see your software? {visible("contact") ? <a href="#contact">Tell me what you use.</a> : "Other connections may be possible."}</p>
   </>;
 }
 export function TechnicalSkills() {

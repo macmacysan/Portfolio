@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   site,
-  profile,
   config,
   projects,
   demos,
@@ -11,12 +10,14 @@ import {
   visible,
   type Section,
 } from "./content";
-import { Hero, Skills, Timeline, Downloads, ContactForm } from "./components";
+import { Hero, Skills, Timeline, Downloads } from "./components";
 import { ProjectShowcase, ProjectCaseStudy } from "./Projects";
 import { AgentDemo } from "./Lab";
 import { ProfessionalProfile, TechnicalSkills, ToolStrip } from "./Profile";
+import { PortfolioChat } from "./PortfolioChat";
 import "./style.css";
 import "./flow.css";
+import { Scheduler } from "./Scheduler";
 function Header({ hash }: { hash: string }) {
   const [menu, setMenu] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -170,7 +171,7 @@ function TimeCalculator({share}: {share: (summary:string) => void}) {
         {rate && <p>Value of that time · {money(saved * +rate)} monthly / {money(saved * +rate * 12)} yearly</p>}
         <p>These estimates exclude setup, subscriptions and ongoing checks. Time freed may not reduce payroll.</p>
       </> : "Use positive whole numbers up to 31 days a month and 24 hours a day. Hourly cost must be zero or more."}</output>
-      {valid && visible("contact") && <a className="caseInquiry" href="#contact" onClick={()=>share(summary)}>Include this estimate in my inquiry ↗</a>}
+      {valid && visible("contact") && <a className="caseInquiry" href="#contact" onClick={()=>share(summary)}>Discuss this estimate ↗</a>}
     </div>
   </div>;
 }
@@ -201,7 +202,7 @@ function Body({ id, estimate, share }: { estimate:string; share:(value:string)=>
           <div className="contactCopy">
             <p>{site.contact}</p>
           </div>
-          <ContactForm estimate={estimate} />
+          <Scheduler estimate={estimate} />
         </>
       );
     case "automation_lab":
@@ -244,7 +245,7 @@ function useScrollReveals(route: string) {
     // Leave the initial viewport and deep-link destination immediately readable.
     const targets = document.querySelectorAll(
       ".sectionHead, .benefits > div, .workItem, .profile, .toolRow, " +
-      ".contactCopy, #contact form, .libraryItem, .skillGroups details, .markdown > h2",
+      ".contactCopy, .scheduler, .libraryItem, .skillGroups details, .markdown > h2",
     );
     for (const target of targets) {
       if (target.getBoundingClientRect().top >= window.innerHeight) observer.observe(target);
@@ -276,7 +277,7 @@ function App() {
       window.scrollTo(0, 0);
     }
     else {
-      const target = document.getElementById(hash.startsWith("#demo/") ? "automation_lab" : hash.slice(1));
+      const target = document.getElementById(hash.startsWith("#demo/") ? "automation_lab" : hash === "#discovery" ? "contact" : hash.slice(1));
       if (target instanceof HTMLDetailsElement) target.open = true;
       target?.scrollIntoView();
       if (hash.startsWith("#demo/")) target?.querySelector("summary")?.focus();
@@ -337,6 +338,7 @@ function App() {
           </>
         )}
       </main>
+      {visible("contact") && site.lists.assistant.length > 0 && <PortfolioChat />}
       <footer>
         {site.brand}
         {visible("project_library") && <a href="#project_library">Project library ↗</a>}

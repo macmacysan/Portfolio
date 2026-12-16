@@ -33,7 +33,7 @@ export function Hero() {
     {site.intro && <p className="intro">{site.intro}</p>}
     {profile?.availability && <p className="heroAvailability">{profile.availability}</p>}
     <div className="actions">
-      {visible("contact") && <a className="primary" href="#contact">Work with me <span aria-hidden="true">&nbsp;&#8599;</span></a>}
+      {visible("contact") && <a className="primary" href="#discovery">Free discovery call <span aria-hidden="true">&nbsp;&#8599;</span></a>}
       {(visible("featured_projects") || heroProject) && <a href={visible("featured_projects") ? "#featured_projects" : "#/project/" + heroProject?.slug}>See my work</a>}
     </div>
     {profile?.tagline && <p className="proof">{profile.tagline.split(/(\d+ years?)/).map((part,i)=>i%2 ? <strong key={i}>{part}</strong> : part)}</p>}
@@ -117,83 +117,5 @@ export function Downloads({
         </li>
       ))}
     </ul>
-  );
-}
-export function ContactForm({estimate}: {estimate:string}) {
-  const direct = import.meta.env.VITE_CONTACT_ENABLED === "true";
-  const [status, setStatus] = useState<"ready" | "sending" | "sent" | "failed" | "saved">("ready");
-  const busy = status === "sending";
-  return (
-    <form
-      onChange={() => setStatus("ready")}
-      onSubmit={async (e) => {
-        e.preventDefault();
-        if (busy) return;
-        const form = e.currentTarget;
-        const fields = new FormData(form);
-        if (direct) {
-          setStatus("sending");
-          try {
-            const response = await fetch("/api/contact", {
-              method: "POST",
-              mode: "same-origin",
-              redirect: "error",
-              headers: {"Content-Type": "application/json"},
-              body: JSON.stringify(Object.fromEntries(fields)),
-              signal: AbortSignal.timeout(15000),
-            });
-            if (!response.ok || (await response.json()).ok !== true) throw Error();
-            form.reset();
-            setStatus("sent");
-          } catch {
-            setStatus("failed");
-          }
-          return;
-        }
-        const body = Array.from(fields.entries()).filter(([,v])=>v)
-          .map(([key,value])=>key + ": " + value).join("\n\n");
-        if (profile?.email) {
-          location.href =
-            "mailto:" +
-            encodeURIComponent(profile?.email) +
-            "?subject=" +
-            encodeURIComponent(
-              "Portfolio inquiry from " + fields.get("email"),
-            ) +
-            "&body=" +
-            encodeURIComponent(body);
-          return;
-        }
-        const url = URL.createObjectURL(
-          new Blob([body], {
-            type: "text/plain",
-          }),
-        );
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "portfolio-message.txt";
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        setStatus("saved");
-      }}
-    >
-      <label>Your name<input name="Name" disabled={busy} maxLength={100} autoComplete="name" required /></label>
-      <label>
-        Your email
-        <input type="email" name="email" disabled={busy} maxLength={254} required />
-      </label>
-      <label>
-        Your message
-        <textarea name="message" disabled={busy} maxLength={3000} required rows={3} />
-      </label>
-      {estimate && <label>Estimate (edit or clear to remove)<textarea key={estimate} name="Estimate" rows={6} defaultValue={estimate}/></label>}
-      {profile?.email && (!direct || status === "failed") && <p>{direct ? "Email me directly at " : "Send the draft from your email app or write to "} <a href={"mailto:" + profile.email}>{profile.email}</a>.</p>}
-      <button className="primary" disabled={busy}>
-        {busy ? "Sending…" : direct ? "Send inquiry" : profile?.email ? "Open email draft" : "Download message draft"}
-      </button>
-      <span role="status">{status === "saved" ? "Draft prepared for download." :
-        status === "sent" ? "Thanks, your inquiry was sent." :
-        status === "failed" ? "Delivery couldn’t be confirmed. Your message is still here." : ""}</span>
-    </form>
   );
 }
