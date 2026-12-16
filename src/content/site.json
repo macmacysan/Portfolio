@@ -2,13 +2,13 @@
   "brand": "Mark Joseph Verdadero",
   "role": "Software & AI automation developer",
   "title": [
-    "You run the",
-    "business.",
-    "I’ll automate",
-    "the rest."
+    "I connect",
+    "your tools.",
+    "I build what’s",
+    "missing."
   ],
-  "intro": "I connect your tools so bookings, follow-ups and reports take less of your day. When your apps fall short, I build custom software.",
-  "contact": "Pick a time for a free discovery call. We’ll walk through one task, look at your tools and decide what to automate first.",
+  "intro": "I automate bookings, follow-ups and sales reports with the apps you already use. For the steps they can’t handle, I build custom software.",
+  "contact": "Bring one task you’d like to stop doing by hand. In a free 30-minute call on Zoom or Google Meet, we’ll look at your tools and decide what to automate first.",
   "sections": {
     "services": "How I can help",
     "featured_projects": "Work & examples",
@@ -49,18 +49,18 @@
     "services": [
       {
         "publication": "published",
-        "heading": "Losing track of leads?",
-        "text": "I can use Zapier to turn a new inquiry into an Asana task so your team knows who to follow up with."
+        "heading": "Follow up with new leads",
+        "text": "Each new inquiry becomes a task for your team, so you can see who still needs a reply."
       },
       {
         "publication": "published",
-        "heading": "Too much back-and-forth?",
-        "text": "I can use n8n to check your calendar, suggest open times and send booking reminders."
+        "heading": "Book with fewer messages",
+        "text": "Clients choose from open times on your calendar and get a reminder before the appointment."
       },
       {
         "publication": "published",
-        "heading": "Building reports by hand?",
-        "text": "I build custom apps and dashboards that bring sales from different stores into one report."
+        "heading": "One report for every store",
+        "text": "Check every store’s sales in one report without adding up separate figures by hand."
       }
     ],
     "methodology": [
@@ -163,7 +163,7 @@
       {
         "publication": "published",
         "heading": "How do I request a call?",
-        "text": "Open the calendar below and choose a time in your time zone. If the calendar says demo, email Mark to arrange a real call."
+        "text": "Choose a time, then select Zoom or Google Meet in the last step. If the calendar says Preview only, use the email link in About to arrange a call."
       },
       {
         "publication": "published",

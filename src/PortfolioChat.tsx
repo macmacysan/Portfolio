@@ -19,7 +19,7 @@ function reply(question: string) {
     const service = site.lists.services.find(item => {
       const heading = item.heading ?? "";
       return (/lead/i.test(heading) && /leads?|inquir|crm|email|sales team/i.test(question)) ||
-        (/forth/i.test(heading) && /appointment|schedule|book|calendar|reminder/i.test(question)) ||
+        (/book|forth/i.test(heading) && /appointment|schedule|book|calendar|reminder/i.test(question)) ||
         (/report/i.test(heading) && /report|dashboard|store|retail/i.test(question));
     });
     if (service) return service.text.replace(/^I /, "Mark ");

@@ -48,7 +48,7 @@
 .scheduler fieldset { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; border:none; padding:0; margin:0; min-width:0; }
 .scheduler legend { margin-bottom:6px; }
 .scheduler fieldset label { display:flex; align-items:center; min-height:32px; font-size:13px; cursor:pointer; }
-.scheduler input[type=checkbox] { width:16px; height:16px; flex:none; margin:0; accent-color:var(--accent); }
+.scheduler :is(input[type=checkbox],input[type=radio]) { width:16px; height:16px; flex:none; margin:0; accent-color:var(--accent); }
 #contact .scheduler form { gap:12px; }
 .scheduler form button { width:100%; padding-inline:8px; }
 .scheduler:has(form) { max-width:530px; }

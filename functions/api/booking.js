@@ -10,11 +10,13 @@ const input = z.discriminatedUnion("action", [
   z.strictObject({
     action:z.literal("book"),timeZone:zone,start:instant,requestId:z.uuid(),
     name:z.string().trim().min(1).max(100),email:z.email().max(254),
+    meetingPlatform:z.enum(["Zoom","Google Meet"]),
     interest:z.string().trim().min(1).max(100),
     industry:z.string().max(100), tools:z.string().max(250),
     website:z.union([z.literal(""),z.httpUrl().max(400)]),
     tasks:z.array(z.string().max(100)).max(8),
-    budget:z.string().max(100), timeline:z.string().max(100), source:z.string().max(100),
+    budget:z.string().max(100), timeline:z.string().max(100),
+    company:z.string().max(120).default(""), workflow:z.string().max(800).default(""),
     topic:z.string().max(1200),estimate:z.string().max(1200)
   })
 ]);

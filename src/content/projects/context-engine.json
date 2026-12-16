@@ -1,7 +1,7 @@
 {
   "title": "Five stores, one sales report",
   "category": "Business systems",
-  "summary": "I brought sales from five retail branches together so managers could check them in one place.",
+  "summary": "I built a sales entry tool and a shared report so managers could check all five stores in one place.",
   "order": 1,
   "featured": true,
   "figure": "wave",

@@ -142,8 +142,20 @@ test("booking requires opt-in, filters slots, rejects conflicts and checks confi
   assert.equal((await run(list,mock)).status,503);
   env.BOOKING_ENABLED="true";
   assert.deepEqual(await (await run(list,mock)).json(),{slots:[start]});
-  const booking={action:"book",interest:"Connect existing apps",industry:"",website:"",tools:"",tasks:["Bookings"],budget:"",timeline:"",source:"",name:"Test",email:"test@example.org",topic:"",estimate:"",start,requestId:crypto.randomUUID()};
+  const booking={action:"book",meetingPlatform:"Zoom",interest:"Keep my apps in sync",industry:"",website:"",tools:"",tasks:["Copying data"],budget:"",timeline:"",company:"Example Studio",workflow:"I copy requests from Gmail into Sheets.",name:"Test",email:"test@example.org",topic:"",estimate:"",start,requestId:crypto.randomUUID()};
   assert.equal((await run({...booking,website:"javascript:alert(1)"},mock)).status,400);
+  assert.equal((await run({...booking,meetingPlatform:"Other"},mock)).status,400);
+  for (const meetingPlatform of ["Zoom","Google Meet"]) {
+    const result=await run({...booking,meetingPlatform},async(_,init)=>{
+      const payload=JSON.parse(init.body);
+      assert.equal(payload.meetingPlatform,meetingPlatform);
+      assert.equal(payload.company,booking.company);
+      assert.equal(payload.workflow,booking.workflow);
+      assert.equal("source" in payload,false);
+      return Response.json({confirmed:true});
+    });
+    assert.equal(result.status,200);
+  }
   assert.equal((await run({...booking,interest:""},mock)).status,400);
   assert.equal((await run({...booking,email:"invalid"},mock)).status,400);
   assert.equal((await run(booking,mock)).status,502);

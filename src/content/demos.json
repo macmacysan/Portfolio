@@ -37,8 +37,8 @@
       ]
     ],
     "card": {
-      "title": "Find a time that works",
-      "summary": "See how a booking request gets a new time when the first choice is taken.",
+      "title": "When a time is taken",
+      "summary": "A client asks for 2 pm. The calendar offers 3 pm and saves the booking once the client agrees.",
       "cover": {
         "src": "/previews/booking.svg",
         "alt": "Illustrated calendar with a new time for a booking"
@@ -64,8 +64,8 @@
       ]
     ],
     "card": {
-      "title": "Sort customer emails",
-      "summary": "Follow a late order from the inbox to the person who can help.",
+      "title": "From email to support task",
+      "summary": "A late-order email becomes a task with a link to the message, so support can pick it up without searching the inbox.",
       "cover": {
         "src": "/previews/email.svg",
         "alt": "Illustrated inbox sorting messages by task"

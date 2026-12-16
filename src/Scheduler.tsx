@@ -6,15 +6,14 @@ const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 const dayKey = (d: Date) => [d.getFullYear(),d.getMonth()+1,d.getDate()].join("-");
 const dayLabel = (d: Date) => d.toLocaleDateString("en", {weekday:"short",month:"long",day:"numeric"});
 const zones = [...new Set([localZone,"UTC","Asia/Manila",...Intl.supportedValuesOf("timeZone")])];
-const empty = {name:"",email:"",topic:"",interest:"",industry:"",website:"",tools:"",
-  tasks:[] as string[],budget:"",timeline:"",source:""};
+const empty = {meetingPlatform:"",name:"",email:"",topic:"",interest:"",industry:"",website:"",tools:"",
+  tasks:[] as string[],budget:"",timeline:"",company:"",workflow:""};
 const options = {
-  interest:["Automate a routine task","Connect existing apps","Build a custom app","Add an AI assistant","Explore what’s possible"],
+  interest:["Cut down on manual work","Keep my apps in sync","Give my team a custom tool","Use AI for part of a task","Figure out where to start"],
   budget:["Under $500","$500–$1,499","$1,500–$4,999","$5,000 or more","Need an estimate"],
   timeline:["Within two weeks","Within a month","In one to three months","Flexible"],
-  source:["Upwork","Referral","Social media","Web search","AI assistant","Other"],
 };
-const tasks = ["Sales follow-ups","Bookings","Email sorting","Customer onboarding","Reports","Invoices","Content planning","Other / unsure"];
+const tasks = ["Copying data","Chasing replies","Scheduling calls","Setting up new clients","Checking for errors","Getting approvals","Compiling reports","Something else"];
 
 function displayDate(instant:Date, zone:string) {
   const parts = new Intl.DateTimeFormat("en-US",{timeZone:zone,year:"numeric",month:"numeric",day:"numeric"}).formatToParts(instant);
@@ -191,7 +190,7 @@ export function Scheduler({estimate}: {estimate:string}) {
       {status==="loading" && "Checking availability…"}
       {status==="error" && "Availability couldn’t be loaded."}
       {status==="failed" && "Booking couldn’t be confirmed. Check your email before retrying."}
-      {status==="done" && (live ? "Your call is confirmed." : "Preview complete. No appointment was booked.")}
+      {status==="done" && (live ? "Your "+details.meetingPlatform+" call is confirmed." : "Preview complete. No appointment was booked.")}
     </div>
     {status==="error" ? <button onClick={()=>refresh(n=>n+1)}>Retry</button> :
       status==="loading" ? null : choice ? <>
@@ -199,30 +198,40 @@ export function Scheduler({estimate}: {estimate:string}) {
         {status==="done" ? <button onClick={()=>{select();setDetails(empty);refresh(n=>n+1)}}>Back to calendar</button> :
           <form key={step} className={step===2?"projectExtras":undefined} onSubmit={submit}>
             <div className="wide bookingProgress" aria-live="polite">
-              <strong>{["Your goal","Project details (optional)","Your contact details"][step-1]}</strong>
+              <strong>{["Your workflow","Business context (optional)","Your contact details"][step-1]}</strong>
               <span>Step {step} of 3</span>
             </div>
             {step===1 ? <>
-              {dropdown("interest","Main goal *")}
-              <fieldset className="wide"><legend>What takes up your time?</legend>
+              {dropdown("interest","What would you like to change? *")}
+              <fieldset className="wide"><legend>Which steps slow you down? (optional)</legend>
                 {tasks.map(task=><label key={task}><input type="checkbox" checked={details.tasks.includes(task)}
                   onChange={e=>setDetails({...details,tasks:e.target.checked?[...details.tasks,task]:details.tasks.filter(t=>t!==task)})}/>{task}</label>)}
               </fieldset>
+              <label className="wide">How does it work today? (optional)
+                <textarea rows={3} maxLength={800} placeholder="We get 20 leads a week by email. I copy each one into Sheets and assign a rep." value={details.workflow} onChange={e=>setDetails({...details,workflow:e.target.value})}/>
+              </label>
               <button type="button" onClick={()=>select()}>Change time</button>
               <button className="primary">Continue →</button>
             </> : step===2 ? <>
+              <label>Business name<input autoComplete="organization" maxLength={120} value={details.company} onChange={e=>setDetails({...details,company:e.target.value})}/></label>
               <label>Industry<input placeholder="e.g. Retail" maxLength={100} value={details.industry} onChange={e=>setDetails({...details,industry:e.target.value})}/></label>
-              <label>Tools you use<input placeholder="e.g. Gmail" maxLength={250} value={details.tools} onChange={e=>setDetails({...details,tools:e.target.value})}/></label>
-              <label>Website<input type="url" pattern="https?://.+" placeholder="https://" maxLength={400} value={details.website} onChange={e=>setDetails({...details,website:e.target.value})}/></label>
-              {dropdown("timeline","Target timing")}
+              <label>Apps in this workflow<input placeholder="e.g. Gmail" maxLength={250} value={details.tools} onChange={e=>setDetails({...details,tools:e.target.value})}/></label>
+              <label>Website or public profile<input type="url" pattern="https?://.+" placeholder="https://" maxLength={400} value={details.website} onChange={e=>setDetails({...details,website:e.target.value})}/></label>
+              {dropdown("timeline","When do you need it?")}
               {dropdown("budget","Budget (USD)")}
-              {dropdown("source","How did you find me?")}
               <button type="button" onClick={()=>{setStep(1);focusStep()}}>← Back</button>
-              <button className="primary">{details.industry || details.tools || details.website || details.timeline || details.budget || details.source ? "Continue" : "Skip"} →</button>
+              <button className="primary">{details.industry || details.tools || details.website || details.timeline || details.budget || details.company ? "Continue" : "Skip"} →</button>
             </> : <>
               <label>Your name *<input autoComplete="name" required maxLength={100} disabled={busy} value={details.name} onChange={e=>setDetails({...details,name:e.target.value})}/></label>
               <label>Your email *<input autoComplete="email" type="email" required maxLength={254} disabled={busy} value={details.email} onChange={e=>setDetails({...details,email:e.target.value})}/></label>
-              <label>What would a good result look like?<textarea rows={3} maxLength={1200} disabled={busy} value={details.topic} onChange={e=>setDetails({...details,topic:e.target.value})}/></label>
+              <fieldset className="wide callPlatform">
+                <legend>Where should we meet? *</legend>
+                {["Zoom","Google Meet"].map(platform=>
+                  <label key={platform}><input type="radio" name="meetingPlatform" value={platform}
+                    required disabled={busy} checked={details.meetingPlatform===platform}
+                    onChange={()=>setDetails({...details,meetingPlatform:platform})}/>{platform}</label>)}
+              </fieldset>
+              <label>What would a good result look like?<textarea rows={2} maxLength={1200} disabled={busy} value={details.topic} onChange={e=>setDetails({...details,topic:e.target.value})}/></label>
               {estimate && <p>{estimate}</p>}
               <button type="button" disabled={busy} onClick={()=>{setStep(step-1);focusStep()}}>← Back</button>
               <button className="primary" disabled={busy}>{busy?"Booking…":live?"Confirm booking":"Preview booking"}</button>
