@@ -1,21 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<style>
+@media (prefers-color-scheme:dark) {
+stop[stop-color="#f8efff"] { stop-color:#563361; }
+stop[stop-color="#dfceef"] { stop-color:#160f21; }
+[fill="#fffcff"] { fill:#1c1627; } [stroke="#fffcff"] { stroke:#1c1627; }
+[fill="#c7aed8"] { fill:#544264; } [stroke="#c7aed8"] { stroke:#544264; }
+[fill="#852caf"] { fill:#e2a4ff; } [stroke="#852caf"] { stroke:#e2a4ff; }
+[fill="#994a08"] { fill:#ffc486; } [stroke="#994a08"] { stroke:#ffc486; }
+[fill="#834d99"] { fill:#e9c9ff; } [stroke="#834d99"] { stroke:#e9c9ff; }
+[fill="#21162e"] { fill:#faf5ff; } [stroke="#21162e"] { stroke:#faf5ff; }
+}
+</style>
 <defs>
 <radialGradient id="glow" cx="32%" cy="33%" r="85%">
-<stop stop-color="#21554e"/>
-<stop offset="1" stop-color="#0d1722"/>
+<stop stop-color="#f8efff"/>
+<stop offset="1" stop-color="#dfceef"/>
 </radialGradient>
 </defs>
 <rect width="640" height="360" fill="url(#glow)"/>
-<path d="M18 44V18H44M596 18h26v26M18 316v26h26M596 342h26v-26" stroke="#80dac1" stroke-width="2" fill="none"/>
-<path d="M213 0v360M427 0v360M0 120h640M0 240h640" stroke="#a0f6df" opacity=".10"/>
-<rect x="66" y="155" width="510" height="6" rx="9" fill="#edf6ff"/>
-<rect x="48" y="111" width="158" height="138" rx="18" fill="#101923" stroke="#385560"/>
-<text x="106" y="166" fill="#6fe4c2" font-family="Arial,sans-serif" font-size="29" font-weight="bold">01</text>
-<text x="86" y="210" fill="#edf6ff" font-family="Arial,sans-serif" font-size="20" font-weight="bold">Receive</text>
-<rect x="240" y="111" width="158" height="138" rx="18" fill="#101923" stroke="#385560"/>
-<text x="298" y="166" fill="#6fe4c2" font-family="Arial,sans-serif" font-size="29" font-weight="bold">02</text>
-<text x="278" y="210" fill="#edf6ff" font-family="Arial,sans-serif" font-size="20" font-weight="bold">Process</text>
-<rect x="432" y="111" width="158" height="138" rx="18" fill="#101923" stroke="#385560"/>
-<text x="490" y="166" fill="#6fe4c2" font-family="Arial,sans-serif" font-size="29" font-weight="bold">03</text>
-<text x="470" y="210" fill="#edf6ff" font-family="Arial,sans-serif" font-size="20" font-weight="bold">Review</text>
+<path d="M18 44V18H44M596 18h26v26M18 316v26h26M596 342h26v-26" stroke="#994a08" stroke-width="2" fill="none"/>
+<path d="M213 0v360M427 0v360M0 120h640M0 240h640" stroke="#834d99" opacity=".10"/>
+<rect x="66" y="155" width="510" height="6" rx="9" fill="#21162e"/>
+<rect x="48" y="111" width="158" height="138" rx="18" fill="#fffcff" stroke="#c7aed8"/>
+<text x="106" y="166" fill="#852caf" font-family="Arial,sans-serif" font-size="29" font-weight="bold">01</text>
+<text x="86" y="210" fill="#21162e" font-family="Arial,sans-serif" font-size="20" font-weight="bold">Receive</text>
+<rect x="240" y="111" width="158" height="138" rx="18" fill="#fffcff" stroke="#c7aed8"/>
+<text x="298" y="166" fill="#852caf" font-family="Arial,sans-serif" font-size="29" font-weight="bold">02</text>
+<text x="278" y="210" fill="#21162e" font-family="Arial,sans-serif" font-size="20" font-weight="bold">Process</text>
+<rect x="432" y="111" width="158" height="138" rx="18" fill="#fffcff" stroke="#c7aed8"/>
+<text x="490" y="166" fill="#852caf" font-family="Arial,sans-serif" font-size="29" font-weight="bold">03</text>
+<text x="470" y="210" fill="#21162e" font-family="Arial,sans-serif" font-size="20" font-weight="bold">Review</text>
 </svg>

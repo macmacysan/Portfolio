@@ -17,8 +17,53 @@ import { AgentDemo } from "./Lab";
 import { ProfessionalProfile, TechnicalSkills, ToolStrip } from "./Profile";
 import "./style.css";
 import "./flow.css";
-function Header() {
+function Header({ hash }: { hash: string }) {
   const [menu, setMenu] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const [active, setActive] = useState("");
+  useEffect(() => {
+    let previous = window.scrollY;
+    const sections = config.navigation
+      .filter(item => item.enabled)
+      .map(item => document.getElementById(item.target))
+      .filter((el): el is HTMLElement => !!el);
+    function update() {
+      const y = Math.max(0, window.scrollY);
+      setCompact(y > 24);
+      if (y <= 80 || y < previous) {
+        setHidden(false);
+        previous = y;
+      } else if (y - previous > 8) {
+        setHidden(true);
+        previous = y;
+      }
+      const bottom = y + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      let current = hash.startsWith("#/project/") || hash === "#project_library" ? "featured_projects" : "";
+      let nearest = -Infinity;
+      for (const section of sections) {
+        const top = section.getBoundingClientRect().top;
+        if ((bottom || top <= Math.max(108, window.innerHeight * .25)) && top > nearest) {
+          current = section.id;
+          nearest = top;
+        }
+      }
+      setActive(current);
+    }
+    function reveal(event: PointerEvent) {
+      if (event.pointerType === "mouse" && event.clientY <= 24) setHidden(false);
+    }
+    update();
+    setHidden(false);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    window.addEventListener("pointermove", reveal);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      window.removeEventListener("pointermove", reveal);
+    };
+  }, [hash]);
   const [theme, setTheme] = useState(document.documentElement.dataset.theme || "system");
   function changeTheme(value: string) {
     setTheme(value);
@@ -26,8 +71,14 @@ function Header() {
     try { localStorage.setItem("portfolio-theme", value); } catch {}
   }
   return (
-    <header>
-      <a className="brand" href="#">
+    <header data-compact={compact} data-hidden={hidden && !menu}
+      onKeyDown={e => {
+        if (e.key === "Escape" && menu) {
+          setMenu(false);
+          e.currentTarget.querySelector<HTMLButtonElement>(".menuToggle")?.focus();
+        }
+      }}>
+      <a className="brand" href="#" onClick={() => setMenu(false)}>
         <svg viewBox="0 0 30 30" aria-hidden="true">
           <path d="M2 24V6l8 12 8-12v18M18 6l6 17 5-17" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round"/>
         </svg>
@@ -47,7 +98,7 @@ function Header() {
         {config.navigation
           .filter((n) => n.enabled && visible(n.target as Section))
           .map((n) => (
-            <a key={n.target} href={"#" + n.target}>
+            <a key={n.target} href={"#" + n.target} aria-current={active === n.target ? "location" : undefined}>
               {n.label}
               {n.target === "contact" ? " ↗" : ""}
             </a>
@@ -247,7 +298,7 @@ function App() {
       >
         Skip to content
       </a>
-      <Header />
+      <Header hash={hash} />
       <main id="main" tabIndex={-1}>
         {library ? <Library tools={tools} /> : detail ? (
           project ? (

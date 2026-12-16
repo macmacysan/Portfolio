@@ -1,14 +1,14 @@
 @font-face { font-family: Manrope; src: url('/fonts/manrope-latin.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
 :root {
   color-scheme: light;
-  --bg: light-dark(#f6f8fc, #0b1016);
-  --surface: light-dark(#e8edf5, #161e2a);
-  --panel: light-dark(#ffffff, #101722);
-  --text: light-dark(#10182d, #f2f6ff);
-  --muted: light-dark(#475570, #bdc8d6);
-  --accent: light-dark(#006c59, #6fe4c2);
-  --action-text: light-dark(white, #101d32);
-  --line: light-dark(#cbd4e3, #2c3749);
+  --bg: light-dark(#faf7ff, #120f1a);
+  --surface: light-dark(#f0e9f7, #241c30);
+  --panel: light-dark(#ffffff, #1b1625);
+  --text: light-dark(#21162e, #f9f5ff);
+  --muted: light-dark(#5d506b, #c7bfd4);
+  --accent: light-dark(#852caf, #e2a4ff);
+  --action-text: light-dark(white, #24112e);
+  --line: light-dark(#d9cde4, #41354f);
   --sans: Manrope, sans-serif;
   --mono: Consolas, monospace;
   font-family: var(--sans); background: var(--bg); color: var(--text);

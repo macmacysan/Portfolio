@@ -1,5 +1,5 @@
 /* The hero diagram uses the same theme tokens as the project and tools pages. */
-:root { --signal:light-dark(#096859,#95dec9); --manual:light-dark(#465879,#a5b7d2); }
+:root { --signal:light-dark(#994a08,#ffc486); --manual:light-dark(#465879,#a5b7d2); }
 h1,h2,h3,.brand { font-family:"Space Grotesk Variable",var(--sans); }
 h2,h3 { font-weight:630; letter-spacing:-.04em; }
 .hero .proof { font-size:15px; }
@@ -11,7 +11,7 @@ small, .study dt {
   letter-spacing:.045em;
 }
 .eyebrow { color:var(--muted); line-height:1.5; font-size:13px; letter-spacing:.055em; font-weight:650; }
-.hero .eyebrow::before { content:""; display:inline-block; width:22px; height:2px; background:currentColor; flex:none; }
+.hero .eyebrow::before { content:""; display:inline-block; width:22px; height:2px; background:var(--signal); flex:none; }
 .primary, .actions a.primary { font-weight:750; border-radius:6px; }
 #services .benefits>div { border-color:var(--line); }
 .benefits h3::before { color:var(--accent); content:"/ "; font:inherit; }
@@ -42,6 +42,7 @@ small, .study dt {
   position:relative;
   width:100%;
   max-width:310px;
+  background:radial-gradient(ellipse closest-side, light-dark(#a143dc12, #c45aff10), transparent);
   justify-self:center;
 }
 .workflowHero svg { display:block; width:100%; overflow:visible; }
@@ -54,7 +55,7 @@ small, .study dt {
 .workflowHero .lens { filter:drop-shadow(0 0 12px color-mix(in srgb,var(--accent) 18%,transparent)); }
 .workflowHero .monogram { stroke:var(--action-text); stroke-width:3; }
 .workflowHero .focusRing { stroke:var(--accent); stroke-width:1; stroke-dasharray:1 4; opacity:.6; }
-.workflowHero .check, .workflowHero .travel { stroke:var(--accent); stroke-width:3; }
+.workflowHero .check, .workflowHero .travel { stroke:var(--signal); stroke-width:3; }
 .workflowHero .travel { stroke-dasharray:9 100; }
 .workflowHero text { font:600 14px var(--sans); fill:var(--muted); text-anchor:middle; }
 @media(prefers-reduced-motion:reduce) {
@@ -134,3 +135,8 @@ small, .study dt {
   .hero .intro { margin-top:14px; }
   #about_me .profile img { width:132px; }
 }
+
+.brand svg { color:var(--signal); }
+.hero .primary { box-shadow:0 0 24px light-dark(#9b42bf20,#d281ff18); }
+.hero h1 span:nth-child(n+3) { text-shadow:0 0 32px light-dark(#a343c310,#d281ff15); }
+.workflowHero .frame { stroke:light-dark(#ac8bad,#886982); }

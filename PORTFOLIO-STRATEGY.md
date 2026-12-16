@@ -63,7 +63,7 @@ These seven Upwork links are research leads. Only the booking brief was recovere
 | [Nick Saraev’s LeftClick](https://www.leftclick.ai/) | Put business evidence beside the promise. Use Mark’s five-branch reporting example. |
 | [Francis Joseph Danao](https://www.francisjoseph.tech/) | Make it easy to find relevant tools and different kinds of work. |
 
-The [older design brief](DESIGN.md) describes a previous visual direction. Photography informs the composition. Use a fixed MV lens, fine viewfinder corners and leading lines for three five-second examples (booking, email and sales). Keep the left-aligned message dominant. Use Space Grotesk headings, Manrope body text, graphite and mint, and keep the portrait in About. Preserve keyboard access, theme controls and responsive behavior. Check the first screen at 1362 × 633 so both actions and the demo remain visible. On phones, prioritize readable text and natural scrolling.
+The [older design brief](DESIGN.md) describes a previous visual direction. Photography informs the composition. Use a fixed MV lens, fine viewfinder corners and leading lines for three five-second examples (booking, email and sales). Keep the left-aligned message dominant. Use Space Grotesk headings, Manrope body text, deep plum and orchid with sparse amber details in dark mode, lavender white, deep orchid and burnt amber in light mode, and keep the portrait in About. Preserve keyboard access, theme controls and responsive behavior. Check the first screen at 1362 × 633 so both actions and the demo remain visible. On phones, prioritize readable text and natural scrolling.
 
 ### Future portfolio reference template
 
