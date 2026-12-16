@@ -1,3 +1,4 @@
+import { WorkflowExamples } from "./WorkflowHero";
 import { useState } from "react";
 import { demos, projects, visible, reportingSlug } from "./content";
 import type { Project } from "./types";
@@ -47,6 +48,20 @@ function PreviewCard({href,title,label,summary,cover,previewVideo,action,compact
     {cover && previewVideo && <button className="clipToggle" aria-label={(show?"Stop":"Play")+" preview of "+title}
       onClick={()=>show ? stop() : setManual(true)}>{show?"Stop":"Play"}</button>}
   </div>;
+}
+
+export function AutomationExamples() {
+  return <section className="section">
+    <div className="sectionHead"><h2>Automation examples</h2></div>
+    <div className="examplePair">
+      <WorkflowExamples />
+      <div className="workGrid">
+        {demos.map(d =>
+          d.kind === "simulation" && d.card && <PreviewCard key={d.name}
+            {...d.card} href={"#demo/"+encodeURIComponent(d.name)} label="Simulation" action="Try example" />)}
+      </div>
+    </div>
+  </section>;
 }
 
 export function ProjectShowcase({ featured = false }: { featured?: boolean }) {
@@ -128,11 +143,8 @@ export function ProjectShowcase({ featured = false }: { featured?: boolean }) {
         </p>
       )}
       <div className={featured ? "workGrid" : "projectList"}>
-        {featured && visible("automation_lab") && demos.map(d =>
-          d.kind === "simulation" && d.card && <PreviewCard key={d.name}
-            {...d.card} href={"#demo/"+encodeURIComponent(d.name)} label="Simulation" action="Try example" />)}
-        {matches.map(p => <PreviewCard key={p.slug} {...p} compact={!featured}
-          href={"#/project/"+p.slug} label={p.publication !== "published" ? "Preview · Unverified draft" : p.category}
+      {matches.map(p => <PreviewCard key={p.slug} {...p} compact={!featured}
+          href={"#/project/"+p.slug} label={p.publication !== "published" ? "Preview · Unverified draft" : [p.status, p.category].filter(Boolean).join(" · ")}
           action="View project" />)}
       </div>
     </div>

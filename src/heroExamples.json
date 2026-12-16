@@ -1,0 +1,53 @@
+[
+  {
+    "name": "Booking",
+    "message": "Can we talk Thursday at 2 pm Manila time for half an hour?",
+    "request": ["AI reads the request", "Thursday · 14:00–14:30 · Asia/Manila"],
+    "choices": [
+      {
+        "action": "Try an open slot",
+        "check": ["Calendar conflict", "2 pm is taken. The next 30-minute slot is 3 pm."],
+        "result": ["Ask before rescheduling", "“Would 3 pm Manila time work?” No invite sent."]
+      },
+      {
+        "action": "Try a calendar conflict",
+        "check": ["Calendar available", "All 30 minutes are free. The time zone matches."],
+        "result": ["Create the invitation", "Thursday, 2 pm Manila · 6 am UTC"]
+      }
+    ]
+  },
+  {
+    "name": "Email",
+    "message": "My order #1042 arrived damaged. Can I get a replacement?",
+    "request": ["AI identifies the issue", "Order #1042 · Damaged item · Replacement"],
+    "choices": [
+      {
+        "action": "Add a damage photo",
+        "check": ["Check the returns policy", "The order is eligible but the required photo is missing."],
+        "result": ["Draft a reply for review", "“Could you send a photo of the damaged item?”"]
+      },
+      {
+        "action": "Remove the photo",
+        "check": ["Check the returns policy", "The order is eligible and a photo is attached."],
+        "result": ["Route to the returns team", "Attach the photo to ticket #1042 for human approval."]
+      }
+    ]
+  },
+  {
+    "name": "Sales",
+    "message": "Are sales up across our five stores today?",
+    "request": ["AI interprets the question", "Compare today’s total with yesterday’s $5,000."],
+    "choices": [
+      {
+        "action": "Add Store 5’s report",
+        "check": ["Validate the sales data", "4 of 5 stores reported · $4,400 so far"],
+        "result": ["Hold the comparison", "Request Store 5’s figures to avoid a false 12% drop."]
+      },
+      {
+        "action": "Remove Store 5’s report",
+        "check": ["Recalculate with Store 5", "$4,400 + $1,100 = $5,500 · 5 of 5 stores"],
+        "result": ["AI drafts the manager’s update", "“Sales rose $500 today, up 10% across five stores.”"]
+      }
+    ]
+  }
+]

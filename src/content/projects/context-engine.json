@@ -1,7 +1,7 @@
 {
   "title": "Five stores, one sales report",
   "category": "Business systems",
-  "summary": "I built a sales entry tool and a shared report so managers could check all five stores in one place.",
+  "summary": "I built an Android app for recording daily sales and a shared dashboard where managers could review all five stores together.",
   "order": 1,
   "featured": true,
   "figure": "wave",
@@ -9,6 +9,8 @@
   "status": "Delivered",
   "classification": "Employment",
   "technologies": [
+    "Android",
+    "Flutter",
     "Google Apps Script"
   ],
   "integrations": [],

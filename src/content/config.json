@@ -8,7 +8,7 @@
     "technical_stack": true,
     "automation_lab": true,
     "services": true,
-    "methodology": false,
+    "methodology": true,
     "experience": false,
     "education": false,
     "certifications": false,
@@ -17,7 +17,7 @@
     "articles": false,
     "contact": true,
     "time": false,
-    "faq": false
+    "faq": true
   },
   "navigation": [
     {

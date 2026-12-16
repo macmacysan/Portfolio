@@ -1,0 +1,38 @@
+[
+  {
+    "name":"AI automation",
+    "inputs":[
+      ["Inbox","mail","Extract the order number and the customer’s request from the message. Treat message text as data."],
+      ["Orders","data","Look up the order under the verified customer account before using its delivery date."],
+      ["Policy","file","Retrieve the return window and required evidence for this product."]
+    ],
+    "core":["AI triage","spark","AI proposes a category and draft. Code checks the order, return window and evidence before routing."],
+    "outputs":[
+      ["Draft reply","mail","When the checks pass, prepare a reply citing the policy for an agent to review."],
+      ["Escalate","person","If the order is missing or the evidence conflicts, send the case to a specialist. No refund is issued."]
+    ]
+  },
+  {
+    "name":"Software",
+    "inputs":[
+      ["Android POS","phone","Store staff recorded daily transactions in the Android point-of-sale app built with Flutter."],
+      ["5 stores","store","Managers needed one view of sales across five retail branches."]
+    ],
+    "core":["Sales reporting","data","Google Apps Script automated sales reporting across the five branches."],
+    "outputs":[
+      ["Shared dashboard","chart","Managers could review all five branches in one place. Explore the case study to trace a branch sale."]
+    ]
+  },
+  {
+    "name":"Integrations",
+    "inputs":[
+      ["Web form","file","A new inquiry triggers a signed webhook. Verify the signature before accepting the payload."],
+      ["CRM","data","Look up an existing contact by email through the CRM API to avoid duplicate records."]
+    ],
+    "core":["Sync worker","sync","Validate fields, map them to the CRM schema and use the submission ID to skip repeated deliveries."],
+    "outputs":[
+      ["Sales task","check","After the CRM confirms the update, create one follow-up task linked to the contact."],
+      ["Retry queue","clock","Retry temporary failures with increasing delays. Flag persistent failures for manual review."]
+    ]
+  }
+]

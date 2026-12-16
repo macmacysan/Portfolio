@@ -95,7 +95,7 @@ export function PortfolioChat() {
       </form>
       <div className="chatLinks">
 
-        <a href="#discovery" onClick={contact}>Free discovery call ↗</a>
+        <a href="#contact" onClick={contact}>Contact me ↗</a>
       </div>
     </dialog>
   </>;

@@ -587,7 +587,7 @@ input, textarea { width: 100%; min-width: 0; border-radius: 4px; }
   .proof { margin-top:12px; }
 }
 
-.workGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2vw,32px); }
+.workGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,2vw,32px); }
 .workItem,.libraryItem { position:relative; }
 .workLink { display:block; }
 .previewMedia { position:relative; aspect-ratio:16/9; overflow:hidden; border-radius:8px; background:var(--surface); }
@@ -616,13 +616,18 @@ input, textarea { width: 100%; min-width: 0; border-radius: 4px; }
 .toolTrack li::after { content:"✳"; color:var(--accent); margin-inline:26px; font-size:.7em; }
 .toolWindow:hover .toolTrack,.toolWindow:focus .toolTrack { animation-play-state:paused; }
 @keyframes tools-scroll { to { transform:translateX(-50%); } }
-@media(prefers-reduced-motion:reduce) {
+@media(prefers-reduced-motion:reduce), (max-width:760px) {
   .toolTrack { animation:none; }
   .toolWindow { overflow:auto; mask-image:none; }
   .toolTrack ul[aria-hidden=true] { display:none; }
 }
 @media(max-width:760px) {
-  .workGrid { grid-template-columns:1fr; gap:28px; }
+  .workGrid { grid-template-columns:1fr; gap:24px; }
+  .workLink .previewMedia { aspect-ratio:2.1; margin-bottom:12px; }
+  .toolTrack,.toolTrack ul { width:100%; }
+  .toolTrack ul { flex-wrap:wrap; gap:10px 18px; }
+  .toolTrack li { font-size:17px; }
+  .toolTrack li::after { content:none; }
   .project .previewMedia { width:30%; }
   #services .benefits { gap:12px; }
   #services .benefits > div { padding-top:4px; }
@@ -746,7 +751,7 @@ header[data-hidden=true]:not(:has(:focus-visible)) { transform:translateY(-105%)
 .chatLinks a { color:var(--accent); padding:8px 0; font-weight:650; }
 footer { padding-right:76px; }
 @media(max-width:640px) {
-  .chatLaunch { width:44px; height:44px; right:12px; }
+  .chatLaunch { color:var(--accent); background:var(--surface); border:1px solid var(--line); width:44px; height:44px; right:12px; }
   #contact { padding-bottom:64px; }
 }
 

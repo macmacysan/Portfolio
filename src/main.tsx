@@ -1,8 +1,10 @@
 import "@fontsource-variable/space-grotesk";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   site,
+  profile,
+  hasExamples,
   config,
   projects,
   demos,
@@ -11,7 +13,7 @@ import {
   type Section,
 } from "./content";
 import { Hero, Skills, Timeline, Downloads } from "./components";
-import { ProjectShowcase, ProjectCaseStudy } from "./Projects";
+import { AutomationExamples, ProjectShowcase, ProjectCaseStudy } from "./Projects";
 import { AgentDemo } from "./Lab";
 import { ProfessionalProfile, TechnicalSkills, ToolStrip } from "./Profile";
 import { PortfolioChat } from "./PortfolioChat";
@@ -176,8 +178,9 @@ function TimeCalculator({share}: {share: (summary:string) => void}) {
   </div>;
 }
 
-function Body({ id, estimate, share }: { estimate:string; share:(value:string)=>void; id: Exclude<Section, "hero"> }) {
+function Body({ id, estimate, share }: { estimate:string; share:(value:string)=>void; id: Exclude<Section, "hero" | "automation_lab"> }) {
   switch (id) {
+    case "methodology":
     case "services":
     case "core_capabilities":
       return <div className="benefits">{site.lists[id].map(({heading,text},i) =>
@@ -201,18 +204,16 @@ function Body({ id, estimate, share }: { estimate:string; share:(value:string)=>
         <>
           <div className="contactCopy">
             <p>{site.contact}</p>
+            {profile?.email && <p><a href={"mailto:" + profile.email}>{profile.email} ↗</a></p>}
           </div>
           <Scheduler estimate={estimate} />
         </>
       );
-    case "automation_lab":
-      return <DemoPicker />;
     case "resources":
       return <Downloads items={site.lists.resources} />;
     case "experience":
     case "education":
     case "certifications":
-    case "methodology":
       return <Timeline items={site.lists[id].map((r) => r.text)} />;
     default:
       return <Skills items={site.lists[id].map((r) => r.text)} />;
@@ -313,11 +314,15 @@ function App() {
         ) : (
           <>
             {visible("hero") && <Hero />}
-            {order.filter(id => id !== "project_library" && visible(id) &&
-              (id !== "automation_lab" || hash === "#automation_lab" ||
-                demos.some(d => hash === "#demo/" + encodeURIComponent(d.name)))
-            ).map((id) => (
-              ["experience","education","core_capabilities","automation_lab"].includes(id) ?
+            {order.filter(id => id !== "project_library" && visible(id)).map((id) => (
+              id === "automation_lab" ? <Fragment key={id}>
+                {hasExamples && <AutomationExamples />}
+                {(hash === "#automation_lab" || demos.some(d => hash === "#demo/" + encodeURIComponent(d.name))) &&
+                  <details className="extra" id={id}>
+                    <summary>{site.sections[id]}</summary><DemoPicker />
+                  </details>}
+              </Fragment> :
+              ["experience","education","core_capabilities"].includes(id) ?
               <details className="extra" id={id} key={id}>
                 <summary>{site.sections[id]}</summary><Body id={id} estimate={estimate} share={share} />
               </details> :

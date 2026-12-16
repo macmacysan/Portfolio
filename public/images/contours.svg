@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 800" preserveAspectRatio="none" fill="none" stroke="black">
+  <defs>
+    <path id="ridge" vector-effect="non-scaling-stroke" d="M-140-60 C-40-140 105-185 159-102 S172-8 247 24 S362 121 295 170 C223 226 125 117 57 186 S-62 336-148 249 S-276 138-184 55 Q-120 20-140-60Z"/>
+    <g id="terrace">
+      <use href="#ridge"/>
+      <use href="#ridge" transform="rotate(1) scale(1.065)"/>
+      <use href="#ridge" transform="rotate(2) scale(1.13)"/>
+      <use href="#ridge" transform="rotate(3) scale(1.195)"/>
+    </g>
+    <g id="slopes">
+      <use href="#terrace" transform="scale(.48)"/>
+      <use href="#terrace" transform="rotate(4) scale(.63)"/>
+      <use href="#terrace" transform="rotate(8) scale(.82)"/>
+      <use href="#terrace" transform="rotate(12) scale(1.06)"/>
+      <use href="#terrace" transform="rotate(16) scale(1.36)"/>
+      <use href="#terrace" transform="rotate(20) scale(1.74)"/>
+    </g>
+  </defs>
+  <use href="#slopes" transform="translate(40 -65) scale(1.25 1)"/>
+  <use href="#slopes" transform="translate(1400 845) rotate(178) scale(1.5 1.15)"/>
+</svg>
