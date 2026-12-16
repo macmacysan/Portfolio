@@ -468,8 +468,20 @@ button { color: var(--text); }
 .extra[open], #faq details[open] { padding-bottom:28px; }
 #faq p { max-width:70ch; }
 @media(prefers-reduced-motion:no-preference){
-  .hero { animation:arrive .5s ease-out; }
-  @keyframes arrive { from { opacity:0; transform:translateY(8px); } }
+  .hero > div > :where(:not(:focus-within)) {
+    animation:heroEnter .48s cubic-bezier(.2,.75,.25,1) backwards;
+  }
+  .hero > div > h1 { animation-delay:50ms; }
+  .hero > div > .intro { animation-delay:115ms; }
+  .hero > div > .heroAvailability { animation-delay:145ms; }
+  .hero > div > .actions { animation-delay:175ms; }
+  .hero > div > .proof { animation-delay:230ms; }
+  .hero .eyebrow::before {
+    transform-origin:left;
+    animation:heroLine .55s ease-out;
+  }
+  @keyframes heroEnter { from { opacity:.18; translate:0 9px; } }
+  @keyframes heroLine { from { transform:scaleX(0); } }
   .primary, .profile img { transition:transform .3s; }
   .profile img:hover { transform:scale(1.025); }
   .primary:hover { transform:translateY(-2px); }

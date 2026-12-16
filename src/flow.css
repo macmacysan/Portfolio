@@ -73,9 +73,39 @@ small, .study dt {
   @keyframes grow { from {transform:scaleY(.06)} }
   @keyframes focusLens { 0%,48%,100% {transform:scale(1)} 27% {transform:scale(1.12) rotate(22deg)} }
   .workLink:hover img { transform:scale(1.03); }
-  @supports (animation-timeline:view()) {
-    .workItem, .benefits>div, .profile { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 32%; }
-    @keyframes rise { from { transform:translateY(18px); opacity:.45; } to { transform:none; opacity:1; } }
+  @supports (animation-timeline:scroll()) {
+    .shell::before {
+      content:"";
+      position:fixed;
+      inset:0 0 auto;
+      height:2px;
+      background:var(--accent);
+      transform-origin:left;
+      pointer-events:none;
+      z-index:10;
+      animation:reading linear both;
+      animation-timeline:scroll(root);
+    }
+    @keyframes reading { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+  }
+  .enterFrame:not(:focus-within) {
+    animation:rise .55s cubic-bezier(.2,.75,.25,1) backwards;
+  }
+  @media(min-width:761px) {
+    :is(.workGrid,.benefits) > .enterFrame:nth-child(2) { animation-delay:75ms; }
+    :is(.workGrid,.benefits) > .enterFrame:nth-child(3) { animation-delay:150ms; }
+  }
+  .profile.enterFrame img, .workItem.enterFrame .previewMedia {
+    animation:frameIn .72s cubic-bezier(.2,.75,.25,1) backwards;
+    animation-delay:inherit;
+  }
+  @keyframes rise {
+    from { opacity:.12; translate:0 22px; }
+    to { opacity:1; translate:0 0; }
+  }
+  @keyframes frameIn {
+    from { clip-path:inset(8% 5%); }
+    to { clip-path:inset(0); }
   }
 }
 @media(max-width:1060px) {

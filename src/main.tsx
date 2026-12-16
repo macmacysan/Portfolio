@@ -178,6 +178,33 @@ function Library({ tools }: { tools: boolean }) {
     {tools ? <TechnicalSkills /> : <ProjectShowcase />}
   </section>;
 }
+function useScrollReveals(route: string) {
+  useEffect(() => {
+    if (!("IntersectionObserver" in window) ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        entry.target.classList.add("enterFrame");
+      }
+    });
+    // Leave the initial viewport and deep-link destination immediately readable.
+    const targets = document.querySelectorAll(
+      ".sectionHead, .benefits > div, .workItem, .profile, .toolRow, " +
+      ".contactCopy, #contact form, .libraryItem, .skillGroups details, .markdown > h2",
+    );
+    for (const target of targets) {
+      if (target.getBoundingClientRect().top >= window.innerHeight) observer.observe(target);
+    }
+    return () => {
+      observer.disconnect();
+      targets.forEach(target => target.classList.remove("enterFrame"));
+    };
+  }, [route]);
+}
+
 function App() {
   const [estimate, share] = useState("");
   const [hash, setHash] = useState(location.hash);
@@ -207,6 +234,7 @@ function App() {
       (library ? (tools ? "Tools and skills | " : "Projects | ") : detail ? (project?.title ?? "Project unavailable") + " | " : "") +
       site.brand;
   }, [hash, detail, project, library, tools]);
+  useScrollReveals(hash);
   return (
     <div className="shell">
       <a
@@ -233,7 +261,10 @@ function App() {
         ) : (
           <>
             {visible("hero") && <Hero />}
-            {order.filter(id => id !== "project_library" && visible(id)).map((id) => (
+            {order.filter(id => id !== "project_library" && visible(id) &&
+              (id !== "automation_lab" || hash === "#automation_lab" ||
+                demos.some(d => hash === "#demo/" + encodeURIComponent(d.name)))
+            ).map((id) => (
               ["experience","education","core_capabilities","automation_lab"].includes(id) ?
               <details className="extra" id={id} key={id}>
                 <summary>{site.sections[id]}</summary><Body id={id} estimate={estimate} share={share} />
