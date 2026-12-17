@@ -97,6 +97,12 @@ nav a,
 .sectionHead a {
   font-size: 14px;
 }
+nav a {
+  border-bottom: 2px solid transparent;
+  font-weight: 650;
+  letter-spacing: -.01em;
+  transition: color .18s ease, border-color .18s ease;
+}
 nav a:last-child {
   border: 1px solid color-mix(in srgb,var(--line) 65%,transparent);
   border-radius: 5px;
@@ -448,7 +454,7 @@ button { color: var(--text); }
   grid-template-columns: minmax(0, 1fr) clamp(268px, 24vw, 310px);
   align-items:center;
   gap:6%;
-  padding-block:clamp(44px,5vw,82px);
+  padding-block:calc(clamp(44px,5vw,82px)*1.08);
   min-height:min(820px,calc(100svh - 80px));
 }
 .hero h1 { font-size:clamp(46px,6vw,86px); line-height:1; }
@@ -485,7 +491,7 @@ button { color: var(--text); }
 }
 /* On short laptop screens, leave room for the case link and both actions. */
 @media (min-width:761px) {
-  .hero { padding-block:clamp(22px, 10svh - 36px, 72px); }
+  .hero { padding-block:calc(clamp(22px, 10svh - 36px, 72px)*1.08); }
   .hero h1 { font-size:clamp(42px, min(6vw, 9svh), 86px); }
 
 }

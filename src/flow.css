@@ -180,7 +180,7 @@ small, .study dt {
   .brand svg { display:block; flex:none; width:24px; }
 }
 @media(max-width:760px) {
-  .hero { min-height:0; padding-block:28px 22px; row-gap:16px; }
+  .hero { min-height:0; padding-block:calc(28px*1.08) calc(22px*1.08); row-gap:16px; }
   .workflowHero { max-width:370px; }
   .hero h1 { font-size:clamp(40px,10.8vw,60px); line-height:1.03; }
   .menuToggle { border:none; background:none; padding:0 6px; font-weight:650; }

@@ -291,60 +291,60 @@ function App() {
   }, [hash, detail, project, library, tools, examples]);
   useScrollReveals(hash);
   return (
-    <div className="shell">
-      <a
-        className="skip"
-        href="#main"
-        onClick={(e) => {
-          e.preventDefault();
-          document.getElementById("main")?.focus();
-        }}
-      >
-        Skip to content
-      </a>
-      <Header hash={hash} />
-      <main id="main" tabIndex={-1}>
-        {library ? <Library hash={hash} /> : detail ? (
-          project ? (
-            <ProjectCaseStudy project={project} />
-          ) : (
-            <section>
-              <h1>Project unavailable</h1>
-              <a href="#">Return home</a>
-            </section>
-          )
-        ) : (
-          <>
-            {visible("hero") && <Hero />}
-            {order.filter(visible).map((id) => (
-              ["experience","education","core_capabilities"].includes(id) ?
-              <details className="extra" id={id} key={id}>
-                <summary>{site.sections[id]}</summary><Body id={id} estimate={estimate} share={share} />
-              </details> :
-              <section className="section" id={id} key={id}>
-                <div className="sectionHead">
-                  <div>
-                    {site.contentLabel && id === "featured_projects" && (
-                      <small className="sampleLabel">{site.contentLabel}</small>
-                    )}
-                    <h2>{site.sections[id]}</h2>
-                  </div>
-                  {id === "featured_projects" && visible("project_library") && <a href="#project_library">Project library ↗</a>}
-                  {id === "technical_stack" && <a href="#/tools">All tools ↗</a>}
-                </div>
-                <Body id={id} estimate={estimate} share={share} />
-              </section>
-            ))}
-          </>
-        )}
-      </main>
-      {visible("contact") && site.lists.assistant.length > 0 && <PortfolioChat hasHero={!library && !detail && visible("hero")} />}
-      <footer>
-        {site.brand}
-        {visible("project_library") && <a href="#project_library">Project library ↗</a>}
-        {site.contentLabel && <small>{site.contentLabel}</small>}
-      </footer>
-    </div>
+<div className="shell">
+  <a
+    className="skip"
+    href="#main"
+    onClick={(e) => {
+      e.preventDefault();
+      document.getElementById("main")?.focus();
+    }}
+  >
+    Skip to content
+  </a>
+  <Header hash={hash} />
+  <main id="main" tabIndex={-1}>
+    {library ? <Library hash={hash} /> : detail ? (
+      project ? (
+        <ProjectCaseStudy project={project} />
+      ) : (
+        <section>
+          <h1>Project unavailable</h1>
+          <a href="#">Return home</a>
+        </section>
+      )
+    ) : (
+      <>
+        {visible("hero") && <Hero />}
+        {order.filter(visible).map((id) => (
+          ["experience","education","core_capabilities"].includes(id) ?
+          <details className="extra" id={id} key={id}>
+            <summary>{site.sections[id]}</summary><Body id={id} estimate={estimate} share={share} />
+          </details> :
+          <section className="section" id={id} key={id}>
+            <div className="sectionHead">
+              <div>
+                {site.contentLabel && id === "featured_projects" && (
+                  <small className="sampleLabel">{site.contentLabel}</small>
+                )}
+                <h2>{site.sections[id]}</h2>
+              </div>
+              {id === "featured_projects" && visible("project_library") && <a href="#project_library">Project library ↗</a>}
+              {id === "technical_stack" && <a href="#/tools">All tools ↗</a>}
+            </div>
+            <Body id={id} estimate={estimate} share={share} />
+          </section>
+        ))}
+      </>
+    )}
+  </main>
+  {visible("contact") && site.lists.assistant.length > 0 && <PortfolioChat hasHero={!library && !detail && visible("hero")} />}
+  <footer>
+    {site.brand}
+    {visible("project_library") && <a href="#project_library">Project library ↗</a>}
+    {site.contentLabel && <small>{site.contentLabel}</small>}
+  </footer>
+</div>
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);
