@@ -56,8 +56,8 @@ export function PersonalOS({ hash, estimate }: { hash: string; estimate: string 
               <div className="osHeroActions"><a href="#featured_projects" onClick={()=>setManualPanel("work")}>Explore my work <span>↘</span></a>{profile?.resume&&<a href={profile.resume} download>View résumé <span>↗</span></a>}</div>
               <div className="osFacts"><span>7 YEARS SOFTWARE</span><span>5 YEARS AUTOMATION</span></div>
             </div>
+            {visible("automation_lab") && <div className="heroCanvasWrap"><AutomationCanvas/></div>}
           </section>
-          {visible("automation_lab") && <div className="heroCanvasWrap"><AutomationCanvas/></div>}
           <div className="osCapabilityLine"><span>WHAT I BUILD</span><p>AI agents <b>·</b> workflow automation <b>·</b> system integrations <b>·</b> web and mobile software</p></div>
           {visible("automation_lab") && <section className="osSection" id="systems"><div className="osSectionTitle"><small>LIVE WORKBENCH / 01</small><h2>Systems in motion</h2><p>Explore sample requests, decisions and handoffs.</p></div><AutomationExamples/><a className="osInlineLink" href="#/demos" onClick={() => setManualPanel("systems")}>Open the simulation bench ↗</a></section>}
           {visible("featured_projects") && <section className="osSection osWork" id="work"><div className="osSectionTitle"><small>SELECTED EVIDENCE / 02</small><h2>Built for real operations</h2><p>Published work and the systems behind it.</p></div><ProjectShowcase overview/>{visible("project_library") && <a className="osInlineLink" href="#project_library" onClick={() => setManualPanel("work")}>Open complete project library ↗</a>}</section>}

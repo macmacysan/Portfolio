@@ -14,17 +14,15 @@ export function AutomationCanvas() {
   const scenario = scenarios[active];
   useEffect(() => {
     if (!running) return;
+    if (stage >= 4) { setRunning(false); return; }
     const timer = window.setTimeout(() => {
-      setStage(current => {
-        if (current >= 4) { setRunning(false); return 4; }
-        return current + 1;
-      });
+      setStage(current => current + 1);
     }, 750);
     return () => clearTimeout(timer);
   }, [running, stage]);
   function choose(i:number) { setActive(i); setStage(-1); setRunning(false); }
   function execute() { setStage(0); setRunning(true); }
-  const activeNode = (n:number) => stage >= n && stage < 4;
+  const activeNode = (n:number) => stage === n;
 
   return <section className="automationCanvas" aria-label="Interactive workflow simulation">
     <div className="canvasHeader"><div><span className="statusDot"/> WORKFLOW PREVIEW <span className="canvasSlash">/</span> SIMULATED</div><span>NO LIVE CONNECTIONS</span></div>
@@ -38,16 +36,16 @@ export function AutomationCanvas() {
         <path className="wireBase" d="M585 95 C625 95 625 267 680 267 H790 C830 267 825 166 866 166"/>
         <path className="wireRun" pathLength="1" style={{strokeDashoffset:stage<0?1:Math.max(0,1-stage*.24)}} d={stage<2?"M135 166 H310 C345 166 338 95 380 95 H585":"M135 166 H310 C345 166 338 95 380 95 H585 C625 95 625 166 680 166 H866"}/>
       </svg>
-      <div className={`flowNode inputNode ${activeNode(0)?"nodeActive":""} ${stage>=0?"nodeDone":""}`} style={{"--node-x":"7%","--node-y":"39%"} as React.CSSProperties}><small>TRIGGER / 01</small><strong>{scenario.source}</strong><span>{scenario.sourceApp}</span></div>
+      <div className={`flowNode inputNode ${activeNode(0)?"nodeActive":""} ${stage>=0?"nodeDone":""}`} style={{"--node-x":"9%","--node-y":"39%"} as React.CSSProperties}><small>TRIGGER / 01</small><strong>{scenario.source}</strong><span>{scenario.sourceApp}</span></div>
       <div className={`flowNode agentNode ${activeNode(1)?"nodeActive":""} ${stage>=1?"nodeDone":""}`} style={{"--node-x":"36%","--node-y":"15%"} as React.CSSProperties}><small>AI AGENT / 02</small><strong>{scenario.agent}</strong><span>Interpret · transform</span></div>
       <div className={`flowNode branchNode ${activeNode(2)?"nodeActive":""} ${stage>=2?"nodeDone":""}`} style={{"--node-x":"55%","--node-y":"56%"} as React.CSSProperties}><small>CONDITION / 03</small><strong>{scenario.branch}</strong><span>Yes ↗ &nbsp; No ↘</span></div>
       <div className={`flowNode apiNode ${activeNode(3)?"nodeActive":""} ${stage>=3?"nodeDone":""}`} style={{"--node-x":"72%","--node-y":"21%"} as React.CSSProperties}><small>ROUTE / 04</small><strong>{stage>=2?scenario.yes:"Process or hand off"}</strong><span>API · validation</span></div>
-      <div className={`flowNode outputNode ${activeNode(4)?"nodeActive":""} ${stage>=4?"nodeDone":""}`} style={{"--node-x":"85%","--node-y":"39%"} as React.CSSProperties}><small>OUTCOME / 05</small><strong>{scenario.output}</strong><span>{scenario.outputApp}</span></div>
+      <div className={`flowNode outputNode ${activeNode(4)?"nodeActive":""} ${stage>=4?"nodeDone":""}`} style={{"--node-x":"91%","--node-y":"39%"} as React.CSSProperties}><small>OUTCOME / 05</small><strong>{scenario.output}</strong><span>{scenario.outputApp}</span></div>
       <div className="canvasNote">A human reviews actions that need approval</div>
     </div>
     <div className="canvasInspector">
       <div className="sampleData"><small>INPUT SAMPLE</small><p>{scenario.input}</p><div className="transformLine"><span>TRANSFORM</span><b>→</b><p>{scenario.transformed}</p></div><div className="outputSample"><small>OUTPUT PREVIEW</small><p>{stage>=4?scenario.result:"Run workflow to inspect the result"}</p></div></div>
-      <div className="executionHistory"><small>EXECUTION HISTORY</small><ol>{scenario.history.map((entry,i)=><li key={entry} className={stage>i?"historyDone":stage===i?"historyCurrent":""}><span>{String(i+1).padStart(2,"0")}</span>{entry}<i>{stage>i?"done":stage===i?"running":"queued"}</i></li>)}</ol><p role="status">{stage<0?"Idle · sample data only":running?"Executing simulated steps…":stage===4?"Complete · no external systems changed":"Paused · sample data only"}</p></div>
+      <div className="executionHistory"><small>EXECUTION HISTORY</small><ol>{scenario.history.map((entry,i)=><li key={entry} className={stage>i?"historyDone":stage===i?"historyCurrent":""}><span>{String(i+1).padStart(2,"0")}</span>{entry}<i>{stage>i?"done":stage===i?"running":"queued"}</i></li>)}</ol><p role="status" aria-live="polite" aria-atomic="true">{stage<0?"Idle · sample data only":running?"Executing simulated steps…":stage===4?"Complete · no external systems changed":"Paused · sample data only"}</p></div>
     </div>
   </section>;
 }
