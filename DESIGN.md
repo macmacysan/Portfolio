@@ -1,20 +1,27 @@
-# Mark Joseph Verdadero — graphic identity
+# Mark Joseph Verdadero — Personal Operating System
 
-Current direction — [portfolio strategy](PORTFOLIO-STRATEGY.md). The interactive architecture diagram belongs in the hero. The portrait belongs in About.
+Current visual system · December 2026
 
-## Accent strategy
+## Product expression
 
-Use 85% neutral surfaces and whitespace, 10% typography and structure, and 5% accent as a visual guide. Judge the balance by eye in both themes.
+The portfolio behaves like a small, legible software product built by its subject. Navigation uses a persistent section rail on desktop and a horizontal section bar on mobile. The overview pairs Mark’s identity and role with a runnable, local-only task routing example. Dedicated views expose simulations, published work, profile and contact.
 
-- Reserve solid burnt-orange button fills for the primary conversion action in each section. Use the existing `--accent` and `--action-text` tokens.
-- Keep “Book a free discovery call ↗” as the single hero action linking to `#discovery`. Give it 24px horizontal padding and a subtle hover lift that respects reduced motion.
-- Keep the second headline line orange. Use orange text, underlines, outlines or a light tint for active tabs, diagram nodes, calendar selections and secondary controls. Keep navigation Contact neutral.
-- Keep chat out of the hero. Use a neutral surface for the launcher and simulation controls. Preserve visible keyboard focus.
+## Visual language
 
-## Archived design notes
+- Near-black green graphite in dark mode; cool mineral paper in light mode.
+- Electric leaf green is reserved for focus, active states, execution and primary actions. Fine green-gray dividers structure the interface.
+- Manrope carries identity and reading. Space Grotesk is retained for expressive display moments. Monospace labels are limited to state, provenance and technical annotations. Serif italics are reserved for occasional emphasis, never interface labels.
+- Modular app chrome, asymmetric main canvas, a narrow context rail and open work surfaces replace the previous landing-page composition.
+- No decorative grid texture, gradient wash, generic terminal, or disconnected diagram. Workflow visualizations must explain a request, a decision, a route, or an outcome.
 
-A solid vermilion #e34b32 hero field carries the full-name typographic nameplate above an asymmetric content and portrait composition. Dark olive #252820 replaces black; stone #eeeae1 supports the project sections. The supplied portrait is shown directly, with no fade or decorative frame. Manrope is self-hosted. The hero explains connecting tools, automating handoffs, and building workflow software. The same rectangular controls, olive diagrams, and strong section typography extend below the hero.
+## Interaction and accessibility
 
-Mobile wraps the nameplate and stacks the statement and portrait. The portrait uses object-fit cropping rather than image manipulation. Hover gently enlarges the image; reduced-motion preferences disable transitions. Professional content remains JSON-backed; publication filtering and case routes are preserved.
+- The overview task router accepts editable sample text and demonstrates a human-reviewed next step. It performs no network request and stores no input.
+- Existing automation demonstrations retain their sample-data and simulation labels.
+- Navigation reflects configured section visibility. Hash routes continue to support project cases, demos, tools and contact.
+- Respect reduced motion, retain visible keyboard focus, semantic controls, contrast, and narrow-screen natural scrolling.
+- Theme preference uses the existing `portfolio-theme` key and supports system, light and dark modes.
 
-Validation: npm test and npm run build pass. Hero screenshots reviewed at 1440×900 and 390×844. Full interaction regression pending. Taste skill gate attempted: GATE: OFF (no build active); no gate pass is claimed.
+## Content and evidence
+
+Professional facts stay JSON-backed and project prose stays in paired Markdown. The project library follows publication configuration and labels unverified drafts. Homepage evidence remains published work. Do not add measured results, client claims, or platform delivery claims without source evidence.

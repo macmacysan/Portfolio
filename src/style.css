@@ -992,3 +992,23 @@ footer { border-top:1px solid var(--line); min-height:76px; }
  .osContactPanel { grid-template-columns:1fr; gap:30px; }
 }
 @media(prefers-reduced-motion:reduce) { .osRoot *, .osRoot *::before,.osRoot *::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+
+.osBarActions { justify-self:end; display:flex; align-items:center; gap:18px; }
+.osRoot .routeMap { background-image:none; background-color:var(--panel); }
+.osRoot .toolWindow { mask-image:none; }
+.osRoot .toolWindow:hover .toolTrack,.osRoot .toolWindow:focus .toolTrack { animation-play-state:paused; }
+.osRoot :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.osTheme { position:relative; width:36px; height:36px; display:grid; place-items:center; color:var(--muted); }
+.osTheme select { position:absolute; inset:0; opacity:0; width:100%; cursor:pointer; }
+.osTheme:focus-within { outline:2px solid var(--accent); outline-offset:2px; }
+.osMethod { margin-top:32px; }
+.osMethod h2,.osMethod h3 { font-size:21px; margin-bottom:18px; }
+.osMethod>div { display:grid; grid-template-columns:44px minmax(120px,.45fr) 1fr; gap:14px; border-top:1px solid var(--line); padding:14px 0; align-items:start; }
+.osMethod>div>span { color:var(--accent); font:10px var(--mono); }
+.osMethod strong { font-size:13px; }
+.osMethod p { font-size:12px; }
+.osDemoPicker { margin-top:28px; border-top:1px solid var(--line); }
+.osDemoPicker>a { display:flex; justify-content:space-between; align-items:center; gap:15px; padding:15px 0; border-bottom:1px solid var(--line); font-size:13px; }
+.osDemoPicker>a span { color:var(--muted); font:10px var(--mono); }
+.osDraftNote { border-top:1px solid var(--line); margin-top:30px; padding-top:15px; color:var(--muted); font-size:11px; }
+@media(max-width:700px) { .osMethod>div { grid-template-columns:30px 1fr; } .osMethod>div p { grid-column:2; } .osBarActions { gap:10px; } }
