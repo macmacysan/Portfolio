@@ -1,17 +1,15 @@
 {
   "brand": "Mark Joseph Verdadero",
-  "role": "AI Automation Specialist & Software Developer",
+  "role": "AI Automation Specialist & Developer",
   "title": [
-    "You run",
-    "the business.",
-    "I’ll automate",
-    "the rest."
+    "I build intelligent",
+    "systems for real work."
   ],
-  "intro": "I connect the tools you already use and build custom software when they fall short, so requests, bookings and sales data move through your business with less manual work.",
+  "intro": "I design AI agents and workflows that connect business tools, then build custom software when an existing system cannot do the job.",
   "contact": "Tell me which task takes too long and what tools you use. I’ll reply with a suggested next step. If you’d like to talk it through, ask for a free 30-minute call on Zoom or Google Meet.",
   "sections": {
-    "services": "How I can help",
-    "featured_projects": "Projects",
+    "services": "From manual steps to working systems",
+    "featured_projects": "Selected systems",
     "project_library": "Projects",
     "automation_lab": "Explore step-by-step workflows",
     "time": "What does this task cost your team?",

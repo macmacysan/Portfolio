@@ -1,6 +1,6 @@
 import { WorkflowExamples } from "./WorkflowHero";
 import { useState } from "react";
-import { overviewProjects, demos, projects, visible, reportingSlug } from "./content";
+import { overviewProjects, publishedProjects, demos, projects, visible, reportingSlug, accessibleProject, config } from "./content";
 import type { Project } from "./types";
 import { ReportingExample } from "./components";
 import { ProjectFigure } from "./Figures";
@@ -69,8 +69,10 @@ export function ProjectShowcase({ overview = false }: { overview?: boolean }) {
     [category, setCategory] = useState(""),
     [status, setStatus] = useState(""),
     [sort, setSort] = useState("editorial");
-  const matches = overview ? overviewProjects : projects.filter(
-    (p) =>
+  const matches = overview ? [
+    ...overviewProjects.filter(p => p.slug !== reportingSlug),
+    ...overviewProjects.filter(p => p.slug === reportingSlug),
+   ] : projects.filter((p) => accessibleProject(p) && (
       (!category || p.category === category) &&
       (!status || p.status === status) &&
       [
@@ -84,10 +86,11 @@ export function ProjectShowcase({ overview = false }: { overview?: boolean }) {
       ]
         .join(" ")
         .toLowerCase()
-        .includes(q.trim().toLowerCase()),
-  );
+        .includes(q.trim().toLowerCase())
+  ));
+  const orderedMatches = [...matches];
   if (sort === "az" || sort === "za")
-    matches.sort(
+    orderedMatches.sort(
       (a, b) => a.title.localeCompare(b.title) * (sort === "az" ? 1 : -1),
     );
   function options(k: "category" | "status") {
@@ -97,7 +100,7 @@ export function ProjectShowcase({ overview = false }: { overview?: boolean }) {
   }
   return (
     <div>
-      {!overview && projects.length > 1 && (
+      {!overview && (config.enabled.project_library ? projects.length : publishedProjects.length) > 1 && (
         <div className="filters">
           <label>
             Search projects
@@ -121,7 +124,7 @@ export function ProjectShowcase({ overview = false }: { overview?: boolean }) {
             Status
             <select value={status} onChange={(e) => setStatus(e.target.value)}>
               <option value="">All statuses</option>
-              {options("status")}
+              {[...new Set(publishedProjects.map(p => p.status).filter(Boolean))].sort().map(v => <option key={v}>{v}</option>)}
             </select>
           </label>
           <label>
@@ -136,13 +139,13 @@ export function ProjectShowcase({ overview = false }: { overview?: boolean }) {
       )}
       {!overview && (
         <p role="status">
-          {matches.length
-            ? matches.length + (matches.length === 1 ? " project" : " projects")
+          {orderedMatches.length
+            ? orderedMatches.length + (orderedMatches.length === 1 ? " project" : " projects")
             : "No matching projects."}
         </p>
       )}
       <div className={overview ? "workGrid" : "projectList"}>
-      {matches.map(p => <PreviewCard key={p.slug} {...p} compact={!overview}
+      {orderedMatches.map(p => <PreviewCard key={p.slug} {...p} compact={!overview}
           href={"#/project/"+p.slug} label={p.publication !== "published" ? "Preview · Unverified draft" : [p.status, p.category].filter(Boolean).join(" · ")}
           action="View project" />)}
       </div>

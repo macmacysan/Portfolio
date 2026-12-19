@@ -10,3 +10,13 @@
 - Keep browser-only simulations explicit. Keep credentials and authorization on the server. Live webhook endpoints must be opt-in and same-origin.
 - Preserve keyboard access, responsive layout, text alternatives and status announcements. Keep new controls styled with the existing tokens.
 - Run `npm test` and `npm run build`. Exercise preview and published views, case reloads, project filters, hero rotation, lab controls, keyboard focus and the narrow-screen contact form after relevant changes.
+
+## Design Autonomy
+
+The agent is authorized to independently evaluate, select, and implement design directions.
+
+Concept exploration, design reviews, and challenger comparisons may be performed internally. Do not require manual design approval unless explicitly requested by the user.
+
+Prioritize originality, modern minimalism, technical identity, usability, accessibility, performance, and maintainability.
+
+Follow mandatory tool requirements, but avoid unnecessary approval checkpoints.

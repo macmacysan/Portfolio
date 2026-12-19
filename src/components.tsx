@@ -32,7 +32,7 @@ export function Hero() {
   return <section id="hero" className="hero">
     <div>
     <p className="eyebrow">{site.role}</p>
-    <h1>{site.title.map(line => <span key={line}>{line}</span>)}</h1>
+    <h1><span>I build intelligent</span><span>systems for real work.</span></h1>
     {site.intro && <p className="intro">{site.intro}</p>}
     {profile?.availability && <p className="heroAvailability">{profile.availability}</p>}
     <div className="actions">

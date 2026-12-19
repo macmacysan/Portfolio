@@ -31,12 +31,12 @@ export function visible(key: Section): boolean {
   }
 }
 export function accessibleProject(p: (typeof projects)[number]) {
-  return (
-    config.enabled.project_library || (p.featured && config.enabled.featured_projects)
-  );
+  return config.enabled.project_library || (p.publication === "published" && p.featured && config.enabled.featured_projects);
 }
 
 export const overviewProjects = projects.filter(p => p.publication === "published" && accessibleProject(p));
 export const reportingSlug = "context-engine";
 export const heroProject = projects.find(p => p.slug === reportingSlug && accessibleProject(p))
   ?? projects.find(accessibleProject);
+
+export const publishedProjects = projects.filter(p => p.publication === "published" && accessibleProject(p));

@@ -49,7 +49,9 @@ export function Architecture() {
     </button>;
   }
 
-  return <figure className="workflowHero architecture" aria-label="System architecture">
+  return <figure className="workflowHero architecture" aria-label="Interactive workflow map">
+    <figcaption className="systemCaption"><span>Workflow map</span><span>Browser simulation · Sample data</span></figcaption>
+    <p className="diagramIntro">Choose a system to trace how a request becomes a useful outcome.</p>
     <div className="samples">
       {views.map(v => <button key={v.name} aria-pressed={v === view}
         onClick={() => { setView(v); select(v.core); }}>{v.name}</button>)}
