@@ -2,6 +2,7 @@
   "title": "Example project",
   "category": "Event orchestration",
   "summary": "A simulated intake flow that classifies incoming signals and routes them for review.",
+  "stages": [["Receive", "An example signal arrives."], ["Review", "A person checks the result."]],
   "order": 1,
   "featured": true,
   "figure": "wave",

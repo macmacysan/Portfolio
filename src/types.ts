@@ -15,6 +15,7 @@ export interface Skill extends z.infer<typeof skillSchema> {}
 export type Demo = z.infer<typeof demoSchema>;
 type Lists = typeof siteData.lists;
 export interface PortfolioContent {
+  preview: boolean;
   site: Omit<typeof siteData, "lists"> & {
     lists: {
       [K in keyof Lists]: K extends "resources"

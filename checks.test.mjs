@@ -164,3 +164,11 @@ test("booking requires opt-in, filters slots, rejects conflicts and checks confi
   env.N8N_BOOKING_PATH="//external.example";
   assert.equal((await run(list,mock)).status,503);
 });
+
+test("inquiry walkthroughs include distinct outcomes and a required engineering note", () => {
+  const inquiry = readContent(true).demos.find(d => d.name === "Customer inquiries");
+  assert.equal(inquiry.scenarios.length, 4);
+  assert.equal(new Set(inquiry.scenarios.map(s => s.steps.at(-1)[1])).size, 4);
+  const scenario = inquiry.scenarios[0];
+  assert.throws(() => demoSchema.parse({...inquiry, scenarios: [{...scenario, note: ""}]}));
+});

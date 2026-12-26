@@ -16,6 +16,80 @@
         "Follow up",
         "A draft asks for the delivery city. A salesperson reviews it before sending."
       ]
+    ],
+    "scenarios": [
+      {
+        "label": "Complete inquiry",
+        "steps": [
+          [
+            "Receive",
+            "Quote for 20 chairs, delivery to Cebu."
+          ],
+          [
+            "Validate",
+            "Quantity and delivery city are present."
+          ],
+          [
+            "Route",
+            "A new sales request is ready for a quote."
+          ]
+        ],
+        "note": "I keep pricing with the salesperson so the customer gets an approved quote."
+      },
+      {
+        "label": "Missing details",
+        "steps": [
+          [
+            "Receive",
+            "I’d like a quote for 20 chairs."
+          ],
+          [
+            "Validate",
+            "The request has no delivery city."
+          ],
+          [
+            "Route",
+            "Draft for review: Which city should we deliver to?"
+          ]
+        ],
+        "note": "I ask only for the missing information and leave the draft with a person."
+      },
+      {
+        "label": "Duplicate",
+        "steps": [
+          [
+            "Receive",
+            "Quote for 20 chairs, Cebu. Request #42."
+          ],
+          [
+            "Validate",
+            "Request #42 already exists."
+          ],
+          [
+            "Route",
+            "Linked to the existing request. No second record created."
+          ]
+        ],
+        "note": "I check the request ID before creating a record so retries don’t double the workload."
+      },
+      {
+        "label": "CRM unavailable",
+        "steps": [
+          [
+            "Receive",
+            "Quote for 20 chairs, delivery to Cebu."
+          ],
+          [
+            "Validate",
+            "The CRM connection timed out."
+          ],
+          [
+            "Route",
+            "Request held for review. No confirmation sent."
+          ]
+        ],
+        "note": "I would check for an existing record before retrying a write that timed out."
+      }
     ]
   },
   {

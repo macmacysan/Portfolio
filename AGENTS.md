@@ -1,5 +1,6 @@
 # Working on Signalform
 
+- Apply the [Client Risk & Trust Framework](PORTFOLIO-STRATEGY.md#client-risk--trust-framework) when planning or reviewing layouts, copy, features, case studies and interactive experiences.
 - Before changing positioning or selecting featured work, consult [portfolio strategy](PORTFOLIO-STRATEGY.md) and [client requirements](CLIENT-REQUIREMENTS.md).
 - When reviewing new job posts or portfolio references, save useful findings using the templates in those files. Update existing entries by source URL. Separate confirmed requests, inferred needs and verified experience. Omit private client details.
 

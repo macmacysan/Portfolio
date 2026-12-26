@@ -1,7 +1,7 @@
 {
   "title": "Five stores, one sales report",
   "category": "Business systems",
-  "summary": "Managers could review sales across five branches in one shared dashboard.",
+  "summary": "I built an Android checkout app and automated sales reporting so managers could review five branches in one dashboard.",
   "order": 1,
   "featured": true,
   "figure": "wave",
@@ -17,5 +17,19 @@
   "cover": {
     "src": "/previews/report.svg",
     "alt": "Illustrated sales dashboard with sample figures"
-  }
+  },
+  "stages": [
+    [
+      "Capture",
+      "Staff record a sale on Android at branch {branch}."
+    ],
+    [
+      "Process",
+      "Google Apps Script brings the branch figures together."
+    ],
+    [
+      "Review",
+      "Managers can compare sales across five stores in one view."
+    ]
+  ]
 }

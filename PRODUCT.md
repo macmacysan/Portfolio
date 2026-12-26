@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Businesses looking for an AI Automation Specialist to improve or connect their workflows and systems.
+Owners and operations teams hiring Mark for AI automation, integrations and custom software. They need evidence of delivery, clarity about costs and a practical next step.
 
 ## Product Purpose
 
@@ -22,14 +22,19 @@ The portfolio presents practical automation alongside custom software developmen
 
 ## Operating Context
 
-Business prospects visit the portfolio to assess services and delivered projects, then contact Mark about work. The portfolio is a static web application with project case studies and a contact form that prepares a local email draft.
+Business prospects review case studies and try browser simulations to assess how Mark would handle their workflows. They can email Mark directly or use the discovery-call scheduler when live booking is enabled.
+
+The homepage contains the Lab, about section, toolkit, FAQ and discovery calendar. All projects is the only separate destination. Open cases inline and keep project filters intact.
 
 ## Capabilities and Constraints
 
 - Services presented include AI agent development, workflow automation, API and system integration, CRM and lead automation, reporting and dashboards, and custom software development.
 - Published project records describe business transaction automation, an Android point-of-sale system, and a multi-branch POS and reporting dashboard.
 - The portfolio describes solutions as simple, reliable, and maintainable.
-- Confidentiality requirements and a required accessibility standard have not been specified.
+- The automation lab uses sample data to demonstrate customer inquiries, appointments, email, sales reports, content, and accounting. Clearly label simulations and distinguish them from delivered client work.
+- Without live booking, public visitors contact Mark by email. In preview, the scheduler shows fictional times in the visitor’s time zone. Previewing a booking sends no personal data and reserves no appointment. Keep email available as a fallback.
+- Live booking requires explicit configuration on both the client and server. Use the same-origin `/api/booking` endpoint and keep credentials and authorization on the server. See [booking setup](BOOKING.md).
+- Keep private files outside public assets and restrict published views and deep links to approved records.
 
 ## Brand Commitments
 
@@ -40,9 +45,14 @@ The existing portfolio uses the name Signalform and identifies Mark as an AI Aut
 - `src/content/profile.json`: professional title, biography, location, email, LinkedIn, GitHub, and portfolio link.
 - `src/content/projects/`: published project records and paired Markdown case studies for the POS, reporting, and automation work.
 - `src/content/skills.json`: published skills and tools.
+- `src/content/demos.json`: six published workflow simulations.
 
 ## Product Principles
 
 - Reduce manual work through practical automation.
 - Connect business systems where that improves operations.
 - Build simple, reliable, maintainable software.
+
+## Accessibility & Inclusion
+
+Preserve keyboard access, visible focus, semantic controls, text alternatives, and readable contrast. Announce status changes during simulations and booking. Respect reduced-motion preferences and keep forms usable with natural scrolling on narrow screens. No formal conformance level has been specified.

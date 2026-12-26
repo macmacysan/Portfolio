@@ -6,7 +6,7 @@
     "project_library": true,
     "core_capabilities": false,
     "technical_stack": true,
-    "automation_lab": true,
+    "automation_lab": false,
     "services": true,
     "methodology": true,
     "experience": false,
@@ -17,7 +17,9 @@
     "articles": false,
     "contact": true,
     "time": false,
-    "faq": true
+    "faq": true,
+    "risk": true,
+    "principles": true
   },
   "navigation": [
     {

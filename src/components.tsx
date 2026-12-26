@@ -2,14 +2,15 @@ import { Architecture } from "./Architecture";
 import { useState } from "react";
 import { profile, site, visible } from "./content";
 
-export function ReportingExample() {
+export function ReportingExample({title, stages}: {title: string; stages: [string,string][]}) {
+  const [stage, inspect] = useState(0);
   const [branch, select] = useState(1);
   const branches = [1, 2, 3, 4, 5];
   return <figure className="reportExample">
-    <figcaption>Interactive example</figcaption>
+    <figcaption>{title}</figcaption>
     <div className="routeMap">
       <div className="branchInputs">{branches.map(n =>
-        <button key={n} aria-label={`Branch ${n}`} aria-pressed={branch === n} onClick={() => select(n)}>
+        <button key={n} aria-label={`Branch ${n}`} aria-pressed={branch === n} onClick={() => {select(n);inspect(0)}}>
           <span>Branch </span>{String(n).padStart(2, "0")}
         </button>)}</div>
       <svg viewBox="0 0 100 250" preserveAspectRatio="none" aria-hidden="true">
@@ -20,12 +21,15 @@ export function ReportingExample() {
         {[...branches.filter(n => n !== branch), branch].map(n =>
           <path key={n} pathLength="1" className={branch === n ? "selected" : ""} d={`M${n*20-10} 0 V10 Q${n*20-10} 20 ${(n*20+40)/2} 20 T50 30 V40`} />)}
       </svg>
-      <div className="reportNode"><svg key={branch} viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M4 3v25h25"/>
-        <path d="M10 23v-7"/><path d="M17 23V9"/><path d="M24 23V5"/>
-      </svg>Central report</div>
+      <button className="reportNode" onClick={()=>inspect(stages.length-1)} aria-label="Inspect the shared dashboard">
+        <svg viewBox="0 0 110 60" aria-hidden="true">
+          {[42,26,39,48,29].map((v,i)=><rect key={i} x={i*22+3} y={56-v} width="14" height={v} rx="2" fill={branch===i+1?"var(--accent)":"var(--muted)"}/>)}
+        </svg>Shared dashboard</button>
     </div>
-    <p role="status">Selected route · A sale from branch {branch} flows into the central report.</p>
+    <div className="stages">{stages.map(([name],i)=>
+      <button key={name} aria-pressed={stage===i} onClick={()=>inspect(i)}>{name}</button>)}</div>
+    <p role="status">{stages[stage][1].replace("{branch}",String(branch))}</p>
+    <small>Interactive illustration · Sample data</small>
   </figure>;
 }
 export function Hero() {
@@ -71,25 +75,21 @@ export function Workflow({
 }
 export function ExecutionVisualizer({ demo }: { demo: Demo }) {
   const [step, setStep] = useState(-1);
-  return (
-    <>
-      <Workflow steps={demo.steps} active={step} select={setStep} />
-      <p role="status">
-        {demo.steps[step]?.[1] ?? "Choose a step or run the example."}
-      </p>
-      <button
-        className="secondary"
-        onClick={() => setStep((step + 1) % demo.steps.length)}
-      >
-        {step < 0
-          ? "Run simulation"
-          : step === demo.steps.length - 1
-            ? "Replay simulation"
-            : "Next step"}{" "}
-        →
-      </button>
-    </>
-  );
+  const [choice, choose] = useState(0);
+  const scenario = demo.scenarios?.[choice];
+  const steps = scenario?.steps ?? demo.steps;
+  const done = step === steps.length-1;
+  return <>
+    {demo.scenarios && <div className="stages">{demo.scenarios.map(({label},i)=>
+      <button key={label} aria-pressed={i===choice} onClick={()=>{choose(i);setStep(-1)}}>{label}</button>)}</div>}
+    <Workflow steps={steps} active={step} select={setStep}/>
+    <p role="status">{steps[Math.max(0,step)][1]}</p>
+    {done && scenario && <p className="decision"><strong>Engineering note</strong> {scenario.note}</p>}
+    <button className="secondary" onClick={()=>setStep(step<0 ? steps.length-1 : done ? 0 : step+1)}>
+      {step<0?"Run simulation":done?"Inspect from start":"Next step"} →
+    </button>
+    <button className="reset" onClick={()=>{choose(0);setStep(-1)}}>Reset</button>
+  </>;
 }
 export function Skills({ items }: { items: string[] }) {
   return (

@@ -8,15 +8,39 @@ Working reference · 16 December 2026 · Review before changing copy, layout or 
 
 Write for owners and operations teams, including Upwork clients comparing specialists. Lead with the task they recognize, explain what changes for them, then show evidence. Keep tool names easy to find in case studies for clients who require a particular platform.
 
-## Homepage length decision
+## Client Risk & Trust Framework
 
-Show the offer, three short service descriptions, two labeled simulations, one verified project, a pausable tools row and a brief inquiry form. Keep the full library and skills list on the separate Projects & tools page. Open interactive steps from featured cards. Work history, education and the calculator stay off. Preview drafts belong in the library.
+Review the portfolio from the perspective of a business client considering a **$1,000–$10,000 USD** investment in AI automation, integrations or custom software. This is a review scenario, not a published price range.
 
-## Copy decisions
+**Attention → Evidence → Trust → Conversation**
+
+Every major section should help clients recognize their problem, assess Mark’s ability to solve it, understand the risks or take the next step. Use these three questions as a review checklist.
+
+### Can Mark actually deliver what he promises?
+
+- Lead with verified work and business outcomes. Show Mark’s responsibility, supporting artifacts and what changed for the client before listing tools.
+- Preserve Mark’s personal technical voice through first-person decisions, annotated diagrams and examples of how exceptions are handled. Clearly distinguish simulations from delivered work.
+- Flag missing evidence. Never invent results, testimonials or delivery claims.
+
+### Will I lose money working with him?
+
+- Explain how scope, milestones, acceptance checks and recurring costs are agreed. Help clients judge whether the expected benefit justifies automation.
+- Address data access, security, failure recovery and human oversight. Clarify ownership, documentation, handover and support. Confirm commercial terms and safeguards before promising them.
+
+### Will he waste my time?
+
+- Make relevant projects easy to find. Explain what the client needs to provide, when they can review progress and how decisions are made.
+- Show the discovery call’s duration, agenda and expected next step before booking. Keep optional questions skippable and email accessible. Clearly identify calendar previews that cannot reserve a slot.
+
+## Homepage sequence
+
+Lead with Mark and an illustrative n8n workflow. Keep the interactive five-store diagram inside its delivered case study. Show up to three featured published cases, then services, the interactive Lab, delivery and risk questions, biography, FAQ and discovery invitation. Keep the toolkit, inline case studies and discovery calendar on the homepage. Only All projects opens a separate view. After time selection, collect required booking details in one form with optional questions collapsed.
+
+## Historical copy explorations
 
 - **Previous homepage** — “Less time on busywork. More time for your business.” Clear benefit, but many providers could say it.
 - **Rejected** — “If it can be automated, I’ll find a way.” It describes effort and leaves the client guessing about the benefit.
-- **Implemented hero** — “You run the business. I’ll automate the rest.”
+- **Previous hero** — “You run the business. I’ll automate the rest.”
 - **Services section** — “I automate what I can. I build what’s missing.”
 - **Alternative for growth-focused clients** — “Grow your business. Not your workload.”
 
@@ -72,6 +96,14 @@ Reviewed the sites’ homepage text and the Zapier listing against Mark’s loca
 The working collection has 15 projects, including 12 pending review. The production build exposes three cases and six browser simulations. Judge the selection and visitor path separately from the upcoming project uploads. For the photography brief, test starting the first step directly from the booking card and showing how the owner can change availability. Keep Pixieset compatibility and training terms open until confirmed.
 
 The [older design brief](DESIGN.md) describes a previous visual direction. Photography informs the composition. Use a fixed MV lens, fine viewfinder corners and leading lines for three five-second examples (booking, email and sales). Keep the left-aligned message dominant. Use Space Grotesk headings, Manrope body text, deep plum and orchid with sparse amber details in dark mode, lavender white, deep orchid and burnt amber in light mode, and keep the portrait in About. Preserve keyboard access, theme controls and responsive behavior. Check the first screen at 1362 × 633 so both actions and the demo remain visible. On phones, prioritize readable text and natural scrolling.
+
+### [Jose Adrian Buctuanon](https://www.joseadrianbuctuanon.dev/) — 26 December 2026
+
+- **Source** — Homepage text and markup. Visual rendering and interactions were unavailable.
+- **Audience and promise** — Jose introduces himself to product teams as a full-stack engineer who started in graphic design. His greeting invites visitors to interact with his portrait.
+- **Evidence and next step** — He cites shipped products and teams, then offers selected work and a project or role inquiry.
+- **Lesson for Mark** — Keep the general automation offer. Add a personal question about where staff enter the same information twice. Connect it to the five-store checkout and reporting case to show how Mark thinks about systems.
+- **Decision** — Proposed. Test the question against the current introduction without adding more hero controls.
 
 ### Future portfolio reference template
 

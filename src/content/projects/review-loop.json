@@ -3,7 +3,7 @@
   "category": "Mobile applications",
   "summary": "I built a Flutter app so store staff could record each sale on an Android device.",
   "order": 7,
-  "featured": false,
+  "featured": true,
   "figure": "orbit",
   "publication": "published",
   "status": "Delivered",

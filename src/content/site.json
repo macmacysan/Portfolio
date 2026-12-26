@@ -1,30 +1,33 @@
 {
   "brand": "Mark Joseph Verdadero",
-  "role": "AI Automation Specialist & Developer",
+  "role": "AI Automation / Systems Development",
   "title": [
-    "I build intelligent",
-    "systems for real work."
+    "Your tools,",
+    "working",
+    "together."
   ],
-  "intro": "I design AI agents and workflows that connect business tools, then build custom software when an existing system cannot do the job.",
-  "contact": "Tell me which task takes too long and what tools you use. I’ll reply with a suggested next step. If you’d like to talk it through, ask for a free 30-minute call on Zoom or Google Meet.",
+  "intro": "I'm Mark. I build custom software and automations that keep your team from doing the same work twice.",
+  "contact": "Tell me where your team gets stuck. In 30 minutes, we can sketch out what to build, what to connect and what to leave alone.",
   "sections": {
-    "services": "From manual steps to working systems",
-    "featured_projects": "Selected systems",
+    "services": "What I can help you with",
+    "featured_projects": "Systems I’ve built",
     "project_library": "Projects",
-    "automation_lab": "Explore step-by-step workflows",
+    "automation_lab": "See how I approach automation",
     "time": "What does this task cost your team?",
-    "methodology": "How I work",
+    "methodology": "How we’ll work together",
     "about_me": "About me",
     "core_capabilities": "How I can help",
     "experience": "Work history",
     "education": "Education",
     "technical_stack": "Tools I work with",
-    "faq": "Frequently asked questions",
+    "faq": "Before we start",
     "certifications": "Certifications",
     "resources": "Resources",
     "testimonials": "Testimonials",
     "articles": "Articles",
-    "contact": "What’s slowing your team down?"
+    "contact": "What would you like to build?",
+    "risk": "What happens after launch?",
+    "principles": "How I make decisions"
   },
   "lists": {
     "core_capabilities": [
@@ -47,18 +50,18 @@
     "services": [
       {
         "publication": "published",
-        "heading": "Automate repetitive work",
-        "text": "I automate tasks like processing documents and routing requests. AI extracts the details and flags exceptions for your team to review."
+        "heading": "Custom business systems",
+        "text": "I build the app your staff use to enter data and the dashboards you use to make decisions. That can mean a checkout app, a payment tracker or a reporting tool for several branches."
       },
       {
         "publication": "published",
-        "heading": "Keep your systems in sync",
-        "text": "I connect your CRM, forms and business apps so teams can enter information once and use it across departments."
+        "heading": "System integrations",
+        "text": "When people retype the same data in different tools, I connect forms, CRMs, spreadsheets and reporting systems through APIs and webhooks."
       },
       {
         "publication": "published",
-        "heading": "Build tools for your team",
-        "text": "I build custom web, mobile and desktop software for work your current tools can’t handle, from recording sales to comparing branch performance."
+        "heading": "AI agents and automation",
+        "text": "When the same requests fill your inbox, I can sort email, extract details, qualify leads or draft replies for your team to review."
       }
     ],
     "methodology": [
@@ -69,8 +72,8 @@
       },
       {
         "publication": "published",
-        "text": "We choose what to automate and where your team should stay in control.",
-        "heading": "Design"
+        "heading": "Define the scope",
+        "text": "We agree on the deliverables, dependencies, costs and tests that will show the workflow is ready."
       },
       {
         "publication": "published",
@@ -134,6 +137,21 @@
         "publication": "published",
         "heading": "What support is available after launch?",
         "text": "I document how the system works and walk your team through it. We can agree on maintenance, troubleshooting and future updates before the project begins."
+      },
+      {
+        "publication": "published",
+        "heading": "What other costs should I budget for?",
+        "text": "Check subscription limits, hosting and usage charges such as API calls. We can estimate these from your expected monthly volume."
+      },
+      {
+        "publication": "published",
+        "heading": "What if an automation fails?",
+        "text": "We identify which actions can safely retry and which need a person to review them. For example, a repeated request could create a duplicate order."
+      },
+      {
+        "publication": "published",
+        "heading": "Can we improve an existing automation?",
+        "text": "Yes. A walkthrough of the current workflow and an example of where it breaks help me assess whether to repair or replace a step."
       }
     ],
     "assistant": [
@@ -161,6 +179,45 @@
         "publication": "published",
         "heading": "What happens after delivery?",
         "text": "Mark tests the software and prepares instructions. Discuss any training or ongoing support before the project starts."
+      }
+    ],
+    "risk": [
+      {
+        "publication": "published",
+        "heading": "Costs and scope",
+        "text": "We compare the value of the time saved with the cost of building, hosting and maintaining the workflow."
+      },
+      {
+        "publication": "published",
+        "heading": "Reliability",
+        "text": "We identify where incomplete data or failed connections could interrupt work and decide when someone needs to step in."
+      },
+      {
+        "publication": "published",
+        "heading": "Access and data",
+        "text": "We agree on the permissions each tool needs and which actions require approval."
+      },
+      {
+        "publication": "published",
+        "heading": "Documentation and handover",
+        "text": "Before launch, we clarify who controls the accounts, how your team will operate the system and what support you need."
+      }
+    ],
+    "principles": [
+      {
+        "publication": "published",
+        "heading": "Start with the process",
+        "text": "I look for steps we can simplify before adding software."
+      },
+      {
+        "publication": "published",
+        "heading": "Keep people in control",
+        "text": "I identify decisions that need human approval and test what happens when information is missing."
+      },
+      {
+        "publication": "published",
+        "heading": "Plan for maintenance",
+        "text": "I consider recurring costs and how the team will manage the workflow after handover."
       }
     ]
   },

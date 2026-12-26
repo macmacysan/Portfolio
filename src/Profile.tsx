@@ -1,4 +1,4 @@
-import { visible, profile, skills, projects, accessibleProject } from "./content";
+import { visible, profile, skills } from "./content";
 export function ProfessionalProfile() {
   if (!profile) return null;
   const p = profile,
@@ -11,7 +11,7 @@ export function ProfessionalProfile() {
     ].filter((l) => l.url);
   return (
     <div className="profile">
-      {p.image && (
+      {!visible("hero") && p.image && (
         <img
           loading="lazy"
           src={p.image}
@@ -39,53 +39,15 @@ export function ProfessionalProfile() {
   );
 }
 export function ToolStrip() {
-  const highlighted = skills.filter(s=>s.highlight);
-  const tools = highlighted.length ? highlighted : skills;
-  return <>
-    <div className="toolRow">
-      <div className="toolWindow" tabIndex={0} role="group" aria-label="Business and automation tools">
-        <div className="toolTrack">
-          {[0,1].map(n=><ul key={n} aria-hidden={n===1}>
-            {tools.map(tool=><li key={tool.name}>{tool.name}</li>)}
-          </ul>)}
-        </div>
-      </div>
-    </div>
-  </>;
-}
-export function TechnicalSkills() {
   return (
-    <div className="skillGroups">
-      <p>These are tools and skills I’m familiar with. Follow the project links for examples of where I’ve used them.</p>
-      {[...new Set(skills.map(s => s.category || "Other"))].map(category => <details key={category}>
-      <summary>{category}<span>{skills.filter(s => (s.category || "Other") === category).length} tools</span></summary>
-      <ul className="skills">
-      {skills.filter(s => (s.category || "Other") === category).map((s) => {
-        const related = projects.filter(
-          (p) => s.relatedProjects.includes(p.slug) && accessibleProject(p),
-        );
-        return (
-          <li key={s.name}>
-            {s.icon && (
-              <img className="skillIcon" alt="" loading="lazy" src={s.icon} />
-            )}
-            <strong>{s.name}</strong>
-            {s.category && <p>{s.category}</p>}
-            {s.description && <p>{s.description}</p>}
-            {s.proficiency && <p>{s.proficiency}</p>}
-            {!!related.length && (
-              <div className="linkList">
-                {related.map((p) => (
-                  <a key={p.slug} href={"#/project/" + p.slug}>
-                    {p.title}
-                  </a>
-                ))}
-              </div>
-            )}
-          </li>
-        );
+    <ul id="tools" className="toolLogos" aria-label="Business and automation tools" tabIndex={-1}>
+      {skills.filter(s => s.highlight).map(({name, icon}) => {
+        const showName = !icon || !["Zapier", "HubSpot"].includes(name);
+        return <li key={name}>
+          {icon && <img src={icon} alt={showName ? "" : name}/>}
+          {showName && name}
+        </li>;
       })}
-      </ul></details>)}
-    </div>
+    </ul>
   );
 }

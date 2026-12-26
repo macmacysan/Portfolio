@@ -96,6 +96,7 @@ export function readContent(production, dir = "src/content") {
   const selectedProjects = projects.filter(included);
   const publicSlugs = new Set(selectedProjects.map((p) => p.slug));
   return {
+    preview,
     site,
     profile: included(profile) ? profile : null,
     projects: selectedProjects,

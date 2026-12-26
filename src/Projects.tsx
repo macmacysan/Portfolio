@@ -1,6 +1,5 @@
-import { WorkflowExamples } from "./WorkflowHero";
 import { useState } from "react";
-import { overviewProjects, publishedProjects, demos, projects, visible, reportingSlug, accessibleProject, config } from "./content";
+import { overviewProjects, publishedProjects, projects, visible, reportingSlug, accessibleProject, config } from "./content";
 import type { Project } from "./types";
 import { ReportingExample } from "./components";
 import { ProjectFigure } from "./Figures";
@@ -12,10 +11,10 @@ function Artwork({ p }: { p: Project }) {
   ) : null;
 }
 type PreviewProps = {
-  href: string; title: string; label?: string; summary?: string;
+  href: string; title: string; technologies: string[]; label?: string; summary?: string;
   cover?: Project["cover"]; previewVideo?: string; action: string; compact?: boolean;
 };
-function PreviewCard({href,title,label,summary,cover,previewVideo,action,compact}: PreviewProps) {
+function PreviewCard({href,title,technologies,label,summary,cover,previewVideo,action,compact}: PreviewProps) {
   const [hover, setHover] = useState(false);
   const [manual, setManual] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -29,20 +28,14 @@ function PreviewCard({href,title,label,summary,cover,previewVideo,action,compact
     onPointerLeave={e=>{ if(e.pointerType === "mouse") stop(); }}
     onKeyDown={e=>{if(e.key==="Escape")stop();}}>
     <a href={href} className={compact ? "project" : "workLink"}
-      onFocus={e=>{if(e.currentTarget.matches(":focus-visible")) start();}} onBlur={stop}
-      onClick={()=>{
-        if (href.startsWith("#demo/") && location.hash === href) {
-          const lab = document.querySelector<HTMLDetailsElement>("#automation_lab");
-          if (lab) { lab.open = true; lab.scrollIntoView(); lab.querySelector("summary")?.focus(); }
-        }
-      }}>
+      onFocus={e=>{if(e.currentTarget.matches(":focus-visible")) start();}} onBlur={stop}>
       {cover && <div className="previewMedia">
         <img loading="lazy" src={cover.src} alt={cover.alt}/>
         {previewVideo && show && <video src={previewVideo} muted autoPlay playsInline loop aria-hidden="true"
           onPlaying={()=>setPlaying(true)} onError={stop} style={{opacity:playing?1:0}}/>}
       </div>}
       <div>{label && <small>{label}</small>}<h3>{title}</h3>
-        {summary && <p>{summary}</p>}<span className="projectAction">{action} ↗</span>
+        {summary && <p>{summary}</p>}{!!technologies.length && <small>{technologies.join(" · ")}</small>}<span className="projectAction">{action} ↗</span>
       </div>
     </a>
     {cover && previewVideo && <button className="clipToggle" aria-label={(show?"Stop":"Play")+" preview of "+title}
@@ -50,29 +43,14 @@ function PreviewCard({href,title,label,summary,cover,previewVideo,action,compact
   </div>;
 }
 
-export function AutomationExamples() {
-  return <section className="section">
-    <div className="sectionHead"><h2>Automation examples</h2></div>
-    <div className="examplePair">
-      <WorkflowExamples />
-      <div className="workGrid">
-        {demos.map(d =>
-          d.kind === "simulation" && d.card && <PreviewCard key={d.name}
-            {...d.card} href={"#demo/"+encodeURIComponent(d.name)} label="Simulation" action="Try example" />)}
-      </div>
-    </div>
-  </section>;
-}
-
 export function ProjectShowcase({ overview = false }: { overview?: boolean }) {
   const [q, search] = useState(""),
     [category, setCategory] = useState(""),
+    [technology, setTechnology] = useState(""),
     [status, setStatus] = useState(""),
     [sort, setSort] = useState("editorial");
-  const matches = overview ? [
-    ...overviewProjects.filter(p => p.slug !== reportingSlug),
-    ...overviewProjects.filter(p => p.slug === reportingSlug),
-   ] : projects.filter((p) => accessibleProject(p) && (
+  const matches = overview ? overviewProjects : projects.filter((p) => accessibleProject(p) && (
+      (!technology || p.technologies.includes(technology)) &&
       (!category || p.category === category) &&
       (!status || p.status === status) &&
       [
@@ -94,7 +72,7 @@ export function ProjectShowcase({ overview = false }: { overview?: boolean }) {
       (a, b) => a.title.localeCompare(b.title) * (sort === "az" ? 1 : -1),
     );
   function options(k: "category" | "status") {
-    return [...new Set(projects.map((p) => p[k]).filter(Boolean))]
+    return [...new Set(projects.filter(accessibleProject).map((p) => p[k]).filter(Boolean))]
       .sort()
       .map((v) => <option key={v}>{v}</option>);
   }
@@ -121,10 +99,17 @@ export function ProjectShowcase({ overview = false }: { overview?: boolean }) {
             </select>
           </label>
           <label>
+            Technology
+            <select value={technology} onChange={e=>setTechnology(e.target.value)}>
+              <option value="">All technologies</option>
+              {[...new Set(projects.filter(accessibleProject).flatMap(p=>p.technologies))].sort().map(t=><option key={t}>{t}</option>)}
+            </select>
+          </label>
+          <label>
             Status
             <select value={status} onChange={(e) => setStatus(e.target.value)}>
               <option value="">All statuses</option>
-              {[...new Set(publishedProjects.map(p => p.status).filter(Boolean))].sort().map(v => <option key={v}>{v}</option>)}
+              {options("status")}
             </select>
           </label>
           <label>
@@ -146,13 +131,13 @@ export function ProjectShowcase({ overview = false }: { overview?: boolean }) {
       )}
       <div className={overview ? "workGrid" : "projectList"}>
       {orderedMatches.map(p => <PreviewCard key={p.slug} {...p} compact={!overview}
-          href={"#/project/"+p.slug} label={p.publication !== "published" ? "Preview · Unverified draft" : [p.status, p.category].filter(Boolean).join(" · ")}
-          action="View project" />)}
+          href={(overview?"#/project/":"#project_library/")+p.slug} label={p.publication !== "published" ? "Preview · Unverified draft" : [p.status, p.category].filter(Boolean).join(" · ")}
+          action="View case study" />)}
       </div>
     </div>
   );
 }
-export function ProjectCaseStudy({ project: p }: { project: Project }) {
+export function ProjectCaseStudy({ project: p, library }: { project: Project; library: boolean }) {
   const details = [
     ["Classification", p.classification],
     ["Status", p.status],
@@ -168,18 +153,17 @@ export function ProjectCaseStudy({ project: p }: { project: Project }) {
   ].filter((l) => l.url);
   return (
     <article className="study">
-      <a
-        href={
-          visible("project_library") ? "#project_library" : visible("featured_projects") ? "#featured_projects" : "#hero"
-        }
-      >
-        ← Projects
-      </a>
+      <a href={library?"#project_library":"#work"}>← Close case study</a>
       {p.category && <p className="eyebrow">{p.category}</p>}
       {p.publication !== "published" && <p className="accent">Preview · Unverified draft</p>}
-      <h1>{p.title}</h1>
+      <h2>{p.title}</h2>
       {p.summary && <p className="intro">{p.summary}</p>}
-      {p.slug === reportingSlug ? <ReportingExample /> : <Artwork p={p} />}
+      {p.slug === reportingSlug && p.stages ?
+        <ReportingExample title="How a sale reaches the dashboard" stages={p.stages}/> : <>
+          <Artwork p={p}/>
+          {p.stages && <ol>{p.stages.map(([label,description])=>
+            <li key={label}><strong>{label}</strong> {description}</li>)}</ol>}
+        </>}
       {!!details.length && (
         <dl>
           {details.map(([k, v]) => (
@@ -216,6 +200,12 @@ export function ProjectCaseStudy({ project: p }: { project: Project }) {
           ))}
         </div>
       )}
+      {publishedProjects.length>1 && <nav className="related" aria-label="Related work">
+        <h2>Related work</h2>
+        {publishedProjects.filter(other=>other.slug!==p.slug)
+          .sort((a,b)=>Number(b.category===p.category)-Number(a.category===p.category))
+          .slice(0,2).map(other=><a key={other.slug} href={(library?"#project_library/":"#/project/")+other.slug}>{other.title} ↗</a>)}
+      </nav>}
       {visible("contact") && <a className="caseInquiry" href="#contact">I need something similar &#8599;</a>}
     </article>
   );

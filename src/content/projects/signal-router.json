@@ -3,7 +3,7 @@
   "category": "Workflow automation",
   "summary": "I automated transaction steps with Google Apps Script and set up n8n on a local server for recurring tasks.",
   "order": 8,
-  "featured": false,
+  "featured": true,
   "figure": "grid",
   "publication": "published",
   "status": "Delivered",

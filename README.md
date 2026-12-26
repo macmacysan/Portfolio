@@ -14,7 +14,7 @@ Set `publishingMode` in `src/content/config.json`. The default `auto` shows samp
 
 Give every project, profile, demo, skill, resource or list entry a `publication` of `sample`, `placeholder` or `published`. Review the whole record, including its Markdown, attachments and links, before marking it published. The build validates records before filtering and supplies the browser with the selected dataset. Navigation, case routes, related-project links and section visibility use that dataset. Keep private or unreleased files outside `public/`: Vite copies that directory verbatim. Never store secrets in content.
 
-The brand, role, hero title lines, contact instructions, headings and navigation labels in the site/config files are public interface copy in all modes. `introPublication` controls the hero introduction. The template label appears in preview. Until professional content is approved, the default public build presents the hero and local contact draft form.
+The brand, role, hero title lines, contact instructions, headings and navigation labels in the site/config files are public interface copy in all modes. `introPublication` controls the hero introduction. Without live booking, public visitors can email Mark. Only preview shows the simulated calendar.
 
 ## Authoring
 
@@ -26,7 +26,7 @@ Runtime schemas in `content/schema.mjs` and their derived TypeScript models in `
 | Projects | Pair `src/content/projects/<slug>.json` with `<slug>.md`. Use lowercase hyphenated slugs. Metadata drives both indexes, deep links, search and sorting. Editorial order uses ascending numeric order and then slug. Category and status filters derive from visible records. Search covers title, summary, classification, category, status, technologies and integrations. |
 | Case studies | Use GitHub-flavored Markdown including headings, lists, code fences, tables and task lists. Raw HTML is escaped. Use root-relative or HTTPS links and images. Optional cover, screenshots and diagrams need descriptive alt text. Videos are labeled links. Workflow downloads should use local files. |
 | Skills | Append objects to `src/content/skills.json`. Name and publication are required. Optional category, icon, description, proficiency and related project slugs supply detail. Only accessible cases receive links. |
-| Lab | Append a discriminated demo record to `src/content/demos.json`. The six shapes in `examples/demos.json` cover step execution, workflow inspection, choice forms, keyword chat, local text-file word counts and webhooks. Names must be unique. |
+| Lab | Append a discriminated demo record to `src/content/demos.json`. The six shapes in `examples/demos.json` cover step execution, workflow inspection, choice forms, keyword chat, local text-file word counts and webhooks. Names must be unique. Simulations can add a nonempty `scenarios` array. Each scenario has a label, ordered [step, explanation] pairs in `steps` and a required `note`. The first published simulation with scenarios appears on Overview. |
 | Lists and resources | Use records in `site.json` under `lists`. Timeline and text records have text and publication. Download entries have label, file and publication. See `examples/list-entries.json`. |
 | Sections | Preserve the keys in `config.enabled`. Toggle sections and navigation items independently. Order section headings in `site.sections` and navigation in `config.navigation`. To add a list section, add its switch, heading, list and optional navigation entry. For a new data shape, extend the schema, loader, TypeScript model, visibility predicate and renderer. |
 | Design | Edit existing tokens and layout in `src/style.css`. The interactive SVG and its module styles live in `src/Figures.tsx` and `src/Figure.module.css`. |
@@ -47,7 +47,7 @@ Every project uses a 16:9 cover. Set `cover.src` and `cover.alt` in its JSON und
 
 For a public, silent preview, put a short 16:9 MP4 in public/previews and add `"previewVideo": "/previews/booking.mp4"` beside the cover object. This optional field is separate from the full case study video links. The poster remains until playback starts. Mouse hover and keyboard focus start the clip, Escape stops it, and Play works on touch and with reduced motion. Keep essential information in the text and alt description. Never put private recordings or unredacted client data in public, even for drafts.
 
-Set `highlight` to true on skills to include them in the moving row. With no highlights it uses all visible skills. Reduced motion disables automatic scrolling.
+Set `highlight` to true on published skills for the static logo row below the hero. Use a root-relative `icon` path or omit it to display the name.
 
 ## Projects and tools
 
@@ -58,3 +58,5 @@ Open `#project_library` for project filters, `#/demos` for interactive examples 
 Both #contact and #discovery open the same scheduler. See [n8n booking setup](BOOKING.md) for the optional server connection. The old /api/contact email function is independent and no longer called by this UI.
 
 The floating assistant in src/PortfolioChat.tsx uses local keyword matching and the publication-filtered services and assistant lists in src/content/site.json. Keep each assistant entry’s publication, heading and text together. Empty the assistant list to hide it. Chat is held in memory only, with no model, credentials or network requests. A future local model should be connected through an opt-in same-origin server route.
+
+Project JSON may include a nonempty `stages` list of [label, explanation] pairs. The five-store diagram substitutes the selected store number for `{branch}`. Other cases show the steps in order. Review and publish the explanations with their parent case.

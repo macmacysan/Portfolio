@@ -1,75 +1,161 @@
 import { useEffect, useState } from "react";
-import { profile, site, visible, type Section, projects, accessibleProject, demos, config } from "./content";
-import { AutomationExamples, ProjectShowcase, ProjectCaseStudy } from "./Projects";
-import { ProfessionalProfile, TechnicalSkills } from "./Profile";
-import { Scheduler } from "./Scheduler";
+import { profile, site, visible, projects, accessibleProject, demos, preview } from "./content";
+import { ProjectShowcase, ProjectCaseStudy } from "./Projects";
+import { ProfessionalProfile, ToolStrip } from "./Profile";
+import { Scheduler, live } from "./Scheduler";
 import { AgentDemo } from "./Lab";
-import { AutomationCanvas } from "./AutomationCanvas";
+
+import { moveWorkflow } from "./WorkflowIllustration";
+import { KeyFlow } from "./KeyFlow";
+
+const work = visible("featured_projects") || visible("project_library");
+const about = visible("about_me") || visible("principles") || visible("experience") || visible("education") || visible("resources") || visible("certifications");
+const workLink = visible("featured_projects") ? "#work" : "#project_library";
 const panels = [
-  { id: "overview", label: "Overview", code: "00", section: "hero" },
-  { id: "systems", label: "Automation Lab", code: "01", section: "automation_lab" },
-  { id: "work", label: "Selected work", code: "02", section: "featured_projects" },
-  { id: "profile", label: "Profile", code: "03", section: "about_me" },
-  { id: "contact", label: "Start a project", code: "04", section: "contact" },
+  ["Work",workLink,work],
+  ["Automation Lab","#lab",visible("automation_lab")],
+  ["About","#about_me",about],["Process","#methodology",visible("methodology")]
 ] as const;
-type Panel = typeof panels[number]["id"];
-function IdentityMark() {
-  return <span className="identityMark" aria-label="Mark Joseph Verdadero">MV<span>•</span></span>;
+const simulations = demos.filter(d=>d.kind==="simulation");
+const inquiry = simulations.find(d=>d.scenarios && d.publication==="published");
+function Topics({section}:{section:"services"|"methodology"|"risk"|"faq"|"principles"|"experience"|"education"|"certifications"}){
+  if(!visible(section)) return null;
+  const expandable = section==="faq";
+  return <section className="chapter" id={section} tabIndex={-1}>
+    <h2>{site.sections[section]}</h2>
+    <div className={expandable?"topics":"steps"}>
+      {site.lists[section].map(({heading,text},i)=>expandable ?
+        <details key={i}><summary>{heading}</summary><p>{text}</p>
+        </details> :
+        <div key={i}><span className="caption">0{i+1}</span><div><h3>{heading}</h3><p>{text}</p></div></div>)}
+    </div>
+  </section>
 }
-export function PersonalOS({ hash, estimate }: { hash: string; estimate: string }) {
-  const route: Panel = hash.startsWith("#/project/") || hash === "#/tools" || hash === "#/demos" || hash.startsWith("#demo/") || hash === "#project_library" || hash === "#featured_projects" ? hash === "#/tools" ? "profile" : hash === "#/demos" || hash.startsWith("#demo/") ? "systems" : "work" : hash === "#contact" || hash === "#discovery" ? "contact" : hash === "#about_me" ? "profile" : "overview";
-  const demo = demos.find(d => hash === "#demo/" + encodeURIComponent(d.name)) ?? demos[0];
-  const [manualPanel, setManualPanel] = useState<Panel | null>(null);
-  const panel = manualPanel ?? route;
-  const [task, setTask] = useState("New customer inquiry");
-  const [routed, setRouted] = useState(false);
-  const [theme, setTheme] = useState(document.documentElement.dataset.theme || "system");
-  useEffect(() => { try { const saved=localStorage.getItem("portfolio-theme"); if(saved){setTheme(saved);document.documentElement.dataset.theme=saved;} } catch {} }, []);
-  const navigation = panels.filter(item => item.id === "overview" || ("section" in item && visible(item.section as Section)));
-  const selected = panels.find(item => item.id === panel)!;
+function Invitation(){
+  return <div className="invitation">
+    <h2>{site.sections.contact}</h2><p>{site.contact}</p>
+    {profile?.email && <a className="inline" href={"mailto:"+profile.email}>{profile.email} ↗</a>}
+  </div>
+}
+function CaseDetails({slug,library=false}:{slug:string;library?:boolean}){
+  const project = projects.find(p=>p.slug===slug && accessibleProject(p));
+  const back = library ? "#project_library" : workLink;
+  return <section id="case" tabIndex={-1}>
+    {project ? <ProjectCaseStudy project={project} library={library}/> :
+      <><h2>Project unavailable</h2><a href={back}>Return to work</a></>}
+  </section>
+}
+
+function Monogram() {
+  return <svg width="50" height="32" viewBox="0 0 50 32" fill="none" aria-hidden="true">
+          <path d="M3 28V4L15 21 27 4V28M27 4L37 28 47 4" stroke="currentColor" strokeWidth="4" strokeLinejoin="round"/>
+        </svg>
+}
+
+function Overview({hash,estimate}:{hash:string;estimate:string}){
+  const demo = simulations.find(d=>hash==="#demo/"+encodeURIComponent(d.name)) ?? inquiry ?? simulations[0];
+  const caseOpen = hash.startsWith("#/project/");
+  return <>
+    {visible("hero") && <section className="lead" onPointerMove={moveWorkflow} onPointerLeave={moveWorkflow}>
+      <div className="leadPortrait">
+        <Monogram/>
+        {profile?.image && <img src={profile.image} fetchPriority="high" alt={profile.fullName || site.brand}/>}
+        <KeyFlow/>
+      </div>
+      <div className="leadCopy">
+        <div className="caption">{site.role}</div>
+        <h1>{site.title.map(line => <span key={line}>{line} </span>)}</h1>
+        <p>{site.intro}</p>
+        <div className="leadActions">
+          {work && <a className="workIndex" href={workLink}>Explore my work ↓</a>}
+          {visible("contact") && <a className="callLink" href="#contact">Book a call ↗</a>}
+        </div>
+      </div>
+    </section>}
+    {visible("technical_stack") && <ToolStrip/>}
+    {visible("featured_projects") && <section id="work" tabIndex={-1} className="chapter selected">
+      <div className="row"><h2>{site.sections.featured_projects}</h2>
+        {visible("project_library") && <a className="inline" href="#project_library">All projects ↗</a>}</div>
+      <ProjectShowcase overview/>
+    </section>}
+    {caseOpen && <CaseDetails slug={hash.slice(10)}/> }
+    <Topics section="services"/>
+    {visible("automation_lab") && demo && <section id="lab" tabIndex={-1} className="chapter">
+      <div>
+        <h2>{site.sections.automation_lab}</h2>
+        <nav className="stages" aria-label="Simulations">{simulations.map(d=>
+          <a key={d.name} aria-current={demo===d?"true":undefined}
+            href={"#demo/"+encodeURIComponent(d.name)}>{d.name}</a>)}</nav>
+      </div>
+      <AgentDemo key={demo.name} demo={demo}/>
+    </section>}
+    <Topics section="methodology"/>
+    <Topics section="risk"/>
+    {about && <div id="about_me" tabIndex={-1}>
+      {visible("about_me") && <section className="chapter"><h2>A little about me</h2><ProfessionalProfile/></section>}
+      <Topics section="experience"/><Topics section="principles"/>
+      <Topics section="education"/><Topics section="certifications"/>
+      {visible("resources") && site.lists.resources.map(r=><a key={r.file} href={r.file} download>{r.label} ↓</a>)}
+    </div>}
+    <Topics section="faq"/>
+    {visible("contact") && <section id="contact" className="chapter" tabIndex={-1}>
+      <div><Invitation/>
+        {!live && !preview && profile?.email && <p>Email me to arrange a call. Online booking is currently unavailable.</p>}
+      </div>
+      {(live || preview) && <Scheduler estimate={estimate}/>}
+    </section>}
+  </>
+}
+
+export function PersonalOS({hash,estimate}:{hash:string;estimate:string}){
+  const library = visible("project_library") && (hash==="#project_library" || hash.startsWith("#project_library/"));
+  const target = hash.startsWith("#/project/") || (library && hash.includes("/")) ? "case" :
+    hash.startsWith("#demo/") || hash==="#/demos" || hash==="#automation_lab" ? "lab" :
+    hash==="#featured_projects" ? "work" : hash==="#/tools" ? "tools" :
+    hash==="#discovery" ? "contact" : hash.slice(1) || "hero";
+  const [theme,setTheme]=useState(document.documentElement.dataset.theme || "system");
+  useEffect(()=>{
+    if(!hash) { window.scrollTo(0,0); return; }
+    const section = document.getElementById(target) ?? document.getElementById("main");
+    section?.focus({preventScroll:true});
+    section?.scrollIntoView({block:"start"});
+  },[hash,target]);
   return <div className="osRoot">
+    <a className="jump" href="#main" onClick={e=>{e.preventDefault();document.getElementById("main")?.focus()}}>Skip to content</a>
     <header className="osBar">
-      <a className="osIdentity" href="#" onClick={() => setManualPanel("overview")}><IdentityMark/><span>Mark Verdadero<small>AI AUTOMATION · DEVELOPER</small></span></a>
-      <div className="osPresence"><i/> Available for select projects</div>
-      <div className="osBarActions"><label className="osTheme" title="Color theme"><span aria-hidden="true">◐</span><select aria-label="Color theme" value={theme} onChange={e => {const v=e.target.value;setTheme(v);document.documentElement.dataset.theme=v;try{localStorage.setItem("portfolio-theme",v)}catch{}}}><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><a className="osContact" href="#contact" onClick={() => setManualPanel("contact")}>Let’s talk <span>↗</span></a></div>
+      <a className="osIdentity" href="#hero" aria-label={site.brand + " home"}>
+        <Monogram/>
+        <span>{site.brand.replace(" Joseph ", " ")}</span>
+      </a>
+      <nav className="topNav" aria-label="Portfolio">
+        {panels.map(([label,url,enabled])=>enabled &&
+          <a key={url} href={url} aria-current={url==="#"+target || (label==="Work" && (library || target==="case")) ? "location":undefined}>{label}</a>)}
+      </nav>
+      <div className="osBarActions">
+        {profile?.availability && <span className="availability">{profile.availability}</span>}
+        <label className="osTheme" title="Color theme"><span aria-hidden="true">◐</span>
+          <select aria-label="Color theme" value={theme} onChange={e=>{
+            const value=e.target.value;
+            setTheme(value);
+            document.documentElement.dataset.theme=value;
+            try{localStorage.setItem("portfolio-theme",value)}catch{}
+          }}><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+        </label>
+        {visible("contact") && <a className="osContact" href="#contact" aria-current={target==="contact"?"location":undefined}>{live?"Book a call":"Let’s talk"} ↗</a>}
+      </div>
     </header>
     <div className="osFrame">
-      <aside className="osRail" aria-label="Portfolio sections">
-        <p>PERSONAL SYSTEM / 01</p>
-        <nav>
-          {navigation.filter(item=>item.id!=="overview"&&item.id!=="contact").map(item => <button key={item.id} className={panel === item.id ? "isActive" : ""} aria-current={panel === item.id ? "page" : undefined} onClick={() => { setManualPanel(item.id); if(item.id === "work") location.hash="featured_projects"; if(item.id === "profile") location.hash="about_me"; if(item.id === "systems") location.hash="/demos"; }}>
-            <span>{item.code}</span>{item.label}
-          </button>)}
-        </nav>
-        <div className="osRailFoot"><span>PH · UTC+8</span><span>BUILD 2026</span></div>
-      </aside>
       <main id="main" className="osMain" tabIndex={-1}>
-        <div className="osBreadcrumb"><span>MV / PORTFOLIO</span><span>{selected.code} — {selected.label.toUpperCase()}</span></div>
-      {panel === "overview" && <>
-          <section className="osWelcome">
-            <div className="osIntro">
-              <p className="osLabel">INDEPENDENT BUILDER · PHILIPPINES</p>
-              <p className="identityHeading">Mark Joseph Verdadero</p>
-              <p className="osRole">AI Automation Specialist <span>+</span> Developer</p>
-              <h1 className="heroStatement">Intelligent systems.<br/><em>Effortless workflows.</em></h1>
-              <p className="osSummary">I build AI agents, automate business workflows, and develop custom software that connects systems and simplifies operations.</p>
-              <div className="osHeroActions"><a href="#featured_projects" onClick={()=>setManualPanel("work")}>Explore my work <span>↘</span></a>{profile?.resume&&<a href={profile.resume} download>View résumé <span>↗</span></a>}</div>
-              <div className="osFacts"><span>7 YEARS SOFTWARE</span><span>5 YEARS AUTOMATION</span></div>
-            </div>
-            {visible("automation_lab") && <div className="heroCanvasWrap"><AutomationCanvas/></div>}
-          </section>
-          <div className="osCapabilityLine"><span>WHAT I BUILD</span><p>AI agents <b>·</b> workflow automation <b>·</b> system integrations <b>·</b> web and mobile software</p></div>
-          {visible("automation_lab") && <section className="osSection" id="systems"><div className="osSectionTitle"><small>LIVE WORKBENCH / 01</small><h2>Systems in motion</h2><p>Explore sample requests, decisions and handoffs.</p></div><AutomationExamples/><a className="osInlineLink" href="#/demos" onClick={() => setManualPanel("systems")}>Open the simulation bench ↗</a></section>}
-          {visible("featured_projects") && <section className="osSection osWork" id="work"><div className="osSectionTitle"><small>SELECTED EVIDENCE / 02</small><h2>Built for real operations</h2><p>Published work and the systems behind it.</p></div><ProjectShowcase overview/>{visible("project_library") && <a className="osInlineLink" href="#project_library" onClick={() => setManualPanel("work")}>Open complete project library ↗</a>}</section>}
-          {(visible("about_me") || visible("methodology")) && <section className="osSection" id="profile"><div className="osSectionTitle"><small>OPERATOR / 03</small><h2>How I work</h2></div>{visible("about_me") && <ProfessionalProfile/>}{visible("methodology") && <div className="osMethod"><h3>{site.sections.methodology}</h3>{site.lists.methodology.map((step,i)=><div key={step.heading}><span>0{i+1}</span><strong>{step.heading}</strong><p>{step.text}</p></div>)}</div>}</section>}
-          {visible("technical_stack") && <section className="osSection"><div className="osSectionTitle"><small>TOOLS IN CONTEXT</small><h2>Working stack</h2></div><TechnicalSkills/></section>}
-        </>}
-        {panel === "systems" && <section className="osPanel"><div className="osSectionTitle"><small>LIVE WORKBENCH / 01</small><h1>Systems in motion</h1><p>Browser-based examples use sample data only.</p></div><AutomationExamples/>{hash.startsWith("#demo/") && <div className="osAgentDemo"><div className="osSectionTitle"><small>STEP THROUGH / SIMULATION</small><h2>{demo.name}</h2></div><AgentDemo key={demo.name} demo={demo}/></div>}{config.enabled.automation_lab && <div className="osDemoPicker">{demos.filter(d=>d.kind==="simulation").map(d=><a key={d.name} href={'#demo/'+encodeURIComponent(d.name)}>{d.name}<span>Open simulation ↗</span></a>)}</div>}</section>}
-        {panel === "work" && <section className="osPanel"><small>SELECTED EVIDENCE / 02</small>{hash.startsWith("#/project/") ? (() => { const p=projects.find(p => p.slug === hash.slice(10) && accessibleProject(p)); return p ? <ProjectCaseStudy project={p}/> : <><h1>Project unavailable</h1><a href="#project_library">Return to projects</a></>; })() : <><div className="osSectionTitle"><h1>Project index</h1></div><ProjectShowcase/>{visible("project_library") && <div className="osDraftNote">Unverified project drafts are visible in this library and labeled before opening. They are not included in the homepage’s published work.</div>}</>}</section>}
-        {panel === "profile" && <section className="osPanel"><div className="osSectionTitle"><small>OPERATOR / 03</small><h1>Profile &amp; tools</h1></div>{visible("about_me") && <ProfessionalProfile/>}{visible("experience") && <div className="osMethod"><h2>{site.sections.experience}</h2>{site.lists.experience.map((item,i)=><div key={i}><span>0{i+1}</span><p>{item.text}</p></div>)}</div>}{visible("education") && <div className="osMethod"><h2>{site.sections.education}</h2>{site.lists.education.map((item,i)=><p key={i}>{item.text}</p>)}</div>}{visible("technical_stack") && <TechnicalSkills/>}{visible("resources") && site.lists.resources.length>0 && <div className="osMethod"><h2>{site.sections.resources}</h2>{site.lists.resources.map(item=><a key={item.file} href={item.file} download>{item.label} ↓</a>)}</div>}{visible("certifications") && site.lists.certifications.map((item,i)=><p key={i}>{item.text}</p>)}</section>}
-        {panel === "contact" && <section className="osPanel osContactPanel"><div className="osSectionTitle"><small>NEW ENGAGEMENT / 04</small><h1>What should<br/>work better?</h1><p>{site.contact}</p>{profile?.email && <a href={`mailto:${profile.email}`}>{profile.email} ↗</a>}</div><Scheduler estimate={estimate}/></section>}
+        {library ? <section id="project_library" tabIndex={-1} className="page">
+          <h1>All projects</h1>
+          <ProjectShowcase/>
+          {target==="case" && <CaseDetails library slug={hash.slice("#project_library/".length)}/>}
+        </section> : <div id="hero" tabIndex={-1}><Overview hash={hash} estimate={estimate}/></div>}
       </main>
-      <aside className="osContext"><div className="contextTop"><span>CONTEXT</span><span>01—04</span></div><p>BUILDING SYSTEMS THAT RETURN TIME TO PEOPLE.</p><dl><div><dt>FOCUS</dt><dd>Applied AI<br/>Workflow design<br/>Custom software</dd></div><div><dt>APPROACH</dt><dd>Make the process clear.<br/>Keep people in control.</dd></div></dl><div className="contextBottom"><span>MARK / MJV</span><span>© 2026</span></div></aside>
+      {(profile?.github || profile?.linkedin) && <footer className="socialLinks">
+        {profile.github && <a href={profile.github}>GitHub ↗</a>}
+        {profile.linkedin && <a href={profile.linkedin}>LinkedIn ↗</a>}
+      </footer>}
     </div>
-  </div>;
+  </div>
 }

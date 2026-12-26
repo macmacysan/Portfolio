@@ -4,19 +4,23 @@ Current visual system · December 2026
 
 ## Product expression
 
-The portfolio behaves like a small, legible software product built by its subject. Navigation uses a persistent section rail on desktop and a horizontal section bar on mobile. The overview pairs Mark’s identity and role with a runnable, local-only task routing example. Dedicated views expose simulations, published work, profile and contact.
+The portfolio behaves like a small, legible software product built by its subject. The sticky header uses an MV home link, inline navigation, a theme selector and a contact link. On small screens an optional third navigation item moves the links to a second row. The hero blends a wide portrait into the page beside the systems and automation headline. On narrow screens the portrait sits above the greeting. Keep text clear of the photograph. Keep one work link, leave contact in the header and follow the hero with a static row of monochrome tool logos. Only All projects has a separate view. Navigation jumps to homepage sections, case studies open inline, and the discovery calendar sits below the FAQ.
 
 ## Visual language
 
 - Near-black green graphite in dark mode; cool mineral paper in light mode.
 - Electric leaf green is reserved for focus, active states, execution and primary actions. Fine green-gray dividers structure the interface.
 - Manrope carries identity and reading. Space Grotesk is retained for expressive display moments. Monospace labels are limited to state, provenance and technical annotations. Serif italics are reserved for occasional emphasis, never interface labels.
-- Modular app chrome, asymmetric main canvas, a narrow context rail and open work surfaces replace the previous landing-page composition.
+- Use compact top navigation and an open canvas. Place annotations beside the work they explain.
 - No decorative grid texture, gradient wash, generic terminal, or disconnected diagram. Workflow visualizations must explain a request, a decision, a route, or an outcome.
+
+## Accent strategy
+
+Reserve leaf green for primary actions, focus, selected routes and active workflow steps. Pair color with explicit labels or shape changes.
 
 ## Interaction and accessibility
 
-- The overview task router accepts editable sample text and demonstrates a human-reviewed next step. It performs no network request and stores no input.
+- Use the shared inquiry simulation on Overview and in the Lab. Provide selectable scenarios, inspectable steps, an engineering note and reset. No external requests.
 - Existing automation demonstrations retain their sample-data and simulation labels.
 - Navigation reflects configured section visibility. Hash routes continue to support project cases, demos, tools and contact.
 - Respect reduced motion, retain visible keyboard focus, semantic controls, contrast, and narrow-screen natural scrolling.

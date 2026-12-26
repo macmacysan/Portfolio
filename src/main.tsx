@@ -1,6 +1,5 @@
 import "@fontsource-variable/geist";
-import "@fontsource-variable/geist-mono";
-import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource-variable/nunito-sans";
 import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
 import { site } from "./content";
@@ -15,7 +14,7 @@ function App() {
     return () => window.removeEventListener("hashchange", update);
   }, []);
   useEffect(() => {
-    document.title = (hash.startsWith("#/project/") ? "Project | " : hash.startsWith("#demo/") ? "Interactive simulation | " : "") + site.brand;
+    document.title = (hash==="#project_library" ? "All projects | " : hash.startsWith("#/project/") || hash.startsWith("#project_library/") ? "Project | " : hash.startsWith("#demo/") ? "Interactive simulation | " : "") + site.brand;
   }, [hash]);
   return <PersonalOS hash={hash} estimate="" />;
 }

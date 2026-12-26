@@ -32,15 +32,14 @@ export function AutomationCanvas() {
     </div>
     <div className="canvasStage" data-stage={stage}>
       <svg className="flowWires" viewBox="0 0 1000 370" preserveAspectRatio="none" aria-hidden="true">
-        <path className="wireBase" d="M135 166 H310 C345 166 338 95 380 95 H585 C625 95 625 166 680 166 H866"/>
-        <path className="wireBase" d="M585 95 C625 95 625 267 680 267 H790 C830 267 825 166 866 166"/>
-        <path className="wireRun" pathLength="1" style={{strokeDashoffset:stage<0?1:Math.max(0,1-stage*.24)}} d={stage<2?"M135 166 H310 C345 166 338 95 380 95 H585":"M135 166 H310 C345 166 338 95 380 95 H585 C625 95 625 166 680 166 H866"}/>
+        <path className="wireBase" d="M160 244 L330 81 500 244 670 81 840 244"/>
+        <path className="wireRun" pathLength="1" style={{strokeDashoffset:stage<0?1:Math.max(0,1-stage*.25)}} d="M160 244 L330 81 500 244 670 81 840 244"/>
       </svg>
-      <div className={`flowNode inputNode ${activeNode(0)?"nodeActive":""} ${stage>=0?"nodeDone":""}`} style={{"--node-x":"9%","--node-y":"39%"} as React.CSSProperties}><small>TRIGGER / 01</small><strong>{scenario.source}</strong><span>{scenario.sourceApp}</span></div>
-      <div className={`flowNode agentNode ${activeNode(1)?"nodeActive":""} ${stage>=1?"nodeDone":""}`} style={{"--node-x":"36%","--node-y":"15%"} as React.CSSProperties}><small>AI AGENT / 02</small><strong>{scenario.agent}</strong><span>Interpret · transform</span></div>
-      <div className={`flowNode branchNode ${activeNode(2)?"nodeActive":""} ${stage>=2?"nodeDone":""}`} style={{"--node-x":"55%","--node-y":"56%"} as React.CSSProperties}><small>CONDITION / 03</small><strong>{scenario.branch}</strong><span>Yes ↗ &nbsp; No ↘</span></div>
-      <div className={`flowNode apiNode ${activeNode(3)?"nodeActive":""} ${stage>=3?"nodeDone":""}`} style={{"--node-x":"72%","--node-y":"21%"} as React.CSSProperties}><small>ROUTE / 04</small><strong>{stage>=2?scenario.yes:"Process or hand off"}</strong><span>API · validation</span></div>
-      <div className={`flowNode outputNode ${activeNode(4)?"nodeActive":""} ${stage>=4?"nodeDone":""}`} style={{"--node-x":"91%","--node-y":"39%"} as React.CSSProperties}><small>OUTCOME / 05</small><strong>{scenario.output}</strong><span>{scenario.outputApp}</span></div>
+      <div className={`flowNode inputNode ${activeNode(0)?"nodeActive":""} ${stage>=0?"nodeDone":""}`} style={{"--node-x":"16%","--node-y":"66%"} as React.CSSProperties}><small>TRIGGER / 01</small><strong>{scenario.source}</strong><span>{scenario.sourceApp}</span></div>
+      <div className={`flowNode agentNode ${activeNode(1)?"nodeActive":""} ${stage>=1?"nodeDone":""}`} style={{"--node-x":"33%","--node-y":"22%"} as React.CSSProperties}><small>AI AGENT / 02</small><strong>{scenario.agent}</strong><span>Interpret · transform</span></div>
+      <div className={`flowNode branchNode ${activeNode(2)?"nodeActive":""} ${stage>=2?"nodeDone":""}`} style={{"--node-x":"50%","--node-y":"66%"} as React.CSSProperties}><small>CONDITION / 03</small><strong>{scenario.branch}</strong><span>Yes ↗ &nbsp; No ↘</span></div>
+      <div className={`flowNode apiNode ${activeNode(3)?"nodeActive":""} ${stage>=3?"nodeDone":""}`} style={{"--node-x":"67%","--node-y":"22%"} as React.CSSProperties}><small>ROUTE / 04</small><strong>{stage>=2?scenario.yes:"Process or hand off"}</strong><span>API · validation</span></div>
+      <div className={`flowNode outputNode ${activeNode(4)?"nodeActive":""} ${stage>=4?"nodeDone":""}`} style={{"--node-x":"84%","--node-y":"66%"} as React.CSSProperties}><small>OUTCOME / 05</small><strong>{scenario.output}</strong><span>{scenario.outputApp}</span></div>
       <div className="canvasNote">A human reviews actions that need approval</div>
     </div>
     <div className="canvasInspector">

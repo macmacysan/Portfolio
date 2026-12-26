@@ -11,7 +11,8 @@
       "signal-router",
       "video"
     ],
-    "highlight": true
+    "highlight": true,
+    "icon": "/images/n8n.svg"
   },
   {
     "publication": "published",
@@ -20,8 +21,7 @@
     "relatedProjects": [
       "email",
       "financial-reports"
-    ],
-    "highlight": true
+    ]
   },
   {
     "publication": "published",
@@ -32,33 +32,47 @@
       "content-drafts",
       "inquiries"
     ],
-    "highlight": true
+    "highlight": true,
+    "icon": "/images/zapier.svg"
   },
   {
     "publication": "published",
     "name": "GoHighLevel",
     "category": "Automation",
-    "relatedProjects": [],
-    "highlight": true
+    "relatedProjects": []
   },
   {
     "publication": "published",
     "name": "Power Automate",
     "category": "Automation",
-    "relatedProjects": [],
-    "highlight": true
+    "relatedProjects": []
+  },
+  {
+    "publication": "published",
+    "name": "Flutter",
+    "category": "Development",
+    "relatedProjects": [
+      "context-engine",
+      "review-loop"
+    ],
+    "highlight": true,
+    "icon": "/images/flutter.svg"
   },
   {
     "publication": "published",
     "name": "Python",
     "category": "Development",
-    "relatedProjects": []
+    "relatedProjects": [],
+    "highlight": true,
+    "icon": "/images/python.svg"
   },
   {
     "publication": "published",
     "name": "JavaScript",
     "category": "Development",
-    "relatedProjects": []
+    "relatedProjects": [],
+    "highlight": true,
+    "icon": "/images/javascript.svg"
   },
   {
     "publication": "published",
@@ -152,7 +166,7 @@
     "name": "Slack",
     "category": "Collaboration",
     "relatedProjects": [],
-    "highlight": true
+    "icon": "/images/slack.svg"
   },
   {
     "publication": "published",
@@ -197,8 +211,7 @@
     "category": "Collaboration",
     "relatedProjects": [
       "cashier"
-    ],
-    "highlight": true
+    ]
   },
   {
     "publication": "published",
@@ -218,8 +231,7 @@
     "category": "Collaboration",
     "relatedProjects": [
       "financial-reports"
-    ],
-    "highlight": true
+    ]
   },
   {
     "publication": "published",
@@ -244,21 +256,20 @@
     "name": "HubSpot",
     "category": "CRM & operations",
     "relatedProjects": [],
-    "highlight": true
+    "icon": "/images/hubspot.svg"
   },
   {
     "publication": "published",
     "name": "Airtable",
     "category": "CRM & operations",
     "relatedProjects": [],
-    "highlight": true
+    "icon": "/images/airtable.svg"
   },
   {
     "publication": "published",
     "name": "Shopify",
     "category": "CRM & operations",
-    "relatedProjects": [],
-    "highlight": true
+    "relatedProjects": []
   },
   {
     "publication": "published",
@@ -270,8 +281,7 @@
     "publication": "published",
     "name": "QuickBooks",
     "category": "CRM & operations",
-    "relatedProjects": [],
-    "highlight": true
+    "relatedProjects": []
   },
   {
     "publication": "published",
@@ -283,8 +293,7 @@
     "publication": "published",
     "name": "Google Sheets",
     "category": "Data & infrastructure",
-    "relatedProjects": [],
-    "highlight": true
+    "relatedProjects": []
   },
   {
     "publication": "published",

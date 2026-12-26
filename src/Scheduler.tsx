@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./scheduler.css";
 
-const live = import.meta.env.VITE_BOOKING_ENABLED === "true";
+export const live = import.meta.env.VITE_BOOKING_ENABLED === "true";
 const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 const dayKey = (d: Date) => [d.getFullYear(),d.getMonth()+1,d.getDate()].join("-");
 const dayLabel = (d: Date) => d.toLocaleDateString("en", {weekday:"short",month:"long",day:"numeric"});
@@ -92,7 +92,6 @@ async function request(payload: object,zone:string) {
 
 export function Scheduler({estimate}: {estimate:string}) {
   const [zone,setZone] = useState(localZone);
-  const [step,setStep] = useState(1);
   const [slots,setSlots] = useState<{instant:Date;day:Date}[]>([]);
   const timeLabel = (d:Date) => d.toLocaleTimeString("en",{timeZone:zone,hour:"numeric",minute:"2-digit",timeZoneName:"shortOffset"});
   const [direction,setDirection] = useState("next");
@@ -137,7 +136,7 @@ export function Scheduler({estimate}: {estimate:string}) {
     setMonth(next);
     setDate(dayKey(slots.find(({day:d})=>d.getFullYear()*12+d.getMonth()===next)!.day));
   }
-  function focusStep() {
+  function focusCalendar() {
     requestAnimationFrame(()=>{
       heading.current?.focus({preventScroll:true});
       heading.current?.closest(".scheduler")?.scrollIntoView({block:"start"});
@@ -145,17 +144,15 @@ export function Scheduler({estimate}: {estimate:string}) {
   }
   function select(d?:Date) {
     setChoice(d);
-    setStep(1);
     setNote("");
     setStatus("ready");
     key.current = "";
-    focusStep();
+    focusCalendar();
   }
   async function submit(event:React.FormEvent) {
     event.preventDefault();
     if (!choice || busy) return;
-    if (step<3) { setStep(step+1); focusStep(); return; }
-    if (!live) { focusStep(); setStatus("done"); return; }
+    if (!live) { focusCalendar(); setStatus("done"); return; }
     setStatus("sending");
     try {
       key.current ||= crypto.randomUUID();
@@ -196,32 +193,8 @@ export function Scheduler({estimate}: {estimate:string}) {
       status==="loading" ? null : choice ? <>
         <p className="chosen">{dayLabel(displayDate(choice,zone))} · {timeLabel(choice)} · {zone.replaceAll("_"," ")}</p>
         {status==="done" ? <button onClick={()=>{select();setDetails(empty);refresh(n=>n+1)}}>Back to calendar</button> :
-          <form key={step} className={step===2?"projectExtras":undefined} onSubmit={submit}>
-            <div className="wide bookingProgress" aria-live="polite">
-              <strong>{["Your workflow","Business context (optional)","Your contact details"][step-1]}</strong>
-              <span>Step {step} of 3</span>
-            </div>
-            {step===1 ? <>
-              {dropdown("interest","What would you like to change? *")}
-              <fieldset className="wide"><legend>Which steps slow you down? (optional)</legend>
-                {tasks.map(task=><label key={task}><input type="checkbox" checked={details.tasks.includes(task)}
-                  onChange={e=>setDetails({...details,tasks:e.target.checked?[...details.tasks,task]:details.tasks.filter(t=>t!==task)})}/>{task}</label>)}
-              </fieldset>
-              <label className="wide">How does it work today? (optional)
-                <textarea rows={3} maxLength={800} placeholder="We get 20 leads a week by email. I copy each one into Sheets and assign a rep." value={details.workflow} onChange={e=>setDetails({...details,workflow:e.target.value})}/>
-              </label>
-              <button type="button" onClick={()=>select()}>Change time</button>
-              <button className="primary">Continue →</button>
-            </> : step===2 ? <>
-              <label>Business name<input autoComplete="organization" maxLength={120} value={details.company} onChange={e=>setDetails({...details,company:e.target.value})}/></label>
-              <label>Industry<input placeholder="e.g. Retail" maxLength={100} value={details.industry} onChange={e=>setDetails({...details,industry:e.target.value})}/></label>
-              <label>Apps in this workflow<input placeholder="e.g. Gmail" maxLength={250} value={details.tools} onChange={e=>setDetails({...details,tools:e.target.value})}/></label>
-              <label>Website or public profile<input type="url" pattern="https?://.+" placeholder="https://" maxLength={400} value={details.website} onChange={e=>setDetails({...details,website:e.target.value})}/></label>
-              {dropdown("timeline","When do you need it?")}
-              {dropdown("budget","Budget (USD)")}
-              <button type="button" onClick={()=>{setStep(1);focusStep()}}>← Back</button>
-              <button className="primary">{details.industry || details.tools || details.website || details.timeline || details.budget || details.company ? "Continue" : "Skip"} →</button>
-            </> : <>
+          <form onSubmit={submit}>
+            {dropdown("interest","What would you like to change? *")}
               <label>Your name *<input autoComplete="name" required maxLength={100} disabled={busy} value={details.name} onChange={e=>setDetails({...details,name:e.target.value})}/></label>
               <label>Your email *<input autoComplete="email" type="email" required maxLength={254} disabled={busy} value={details.email} onChange={e=>setDetails({...details,email:e.target.value})}/></label>
               <fieldset className="wide callPlatform">
@@ -233,9 +206,25 @@ export function Scheduler({estimate}: {estimate:string}) {
               </fieldset>
               <label>What would a good result look like?<textarea rows={2} maxLength={1200} disabled={busy} value={details.topic} onChange={e=>setDetails({...details,topic:e.target.value})}/></label>
               {estimate && <p>{estimate}</p>}
-              <button type="button" disabled={busy} onClick={()=>{setStep(step-1);focusStep()}}>← Back</button>
-              <button className="primary" disabled={busy}>{busy?"Booking…":live?"Confirm booking":"Preview booking"}</button>
-            </>}
+            <details className="wide"><summary>More project details (optional)</summary>
+              <fieldset disabled={busy}>
+              <fieldset className="wide"><legend>Which steps slow you down? (optional)</legend>
+                {tasks.map(task=><label key={task}><input type="checkbox" checked={details.tasks.includes(task)}
+                  onChange={e=>setDetails({...details,tasks:e.target.checked?[...details.tasks,task]:details.tasks.filter(t=>t!==task)})}/>{task}</label>)}
+              </fieldset>
+              <label className="wide">How does it work today? (optional)
+                <textarea rows={3} maxLength={800} placeholder="We get 20 leads a week by email. I copy each one into Sheets and assign a rep." value={details.workflow} onChange={e=>setDetails({...details,workflow:e.target.value})}/>
+              </label>
+              <label>Business name<input autoComplete="organization" maxLength={120} value={details.company} onChange={e=>setDetails({...details,company:e.target.value})}/></label>
+              <label>Industry<input placeholder="e.g. Retail" maxLength={100} value={details.industry} onChange={e=>setDetails({...details,industry:e.target.value})}/></label>
+              <label>Apps in this workflow<input placeholder="e.g. Gmail" maxLength={250} value={details.tools} onChange={e=>setDetails({...details,tools:e.target.value})}/></label>
+              <label>Website or public profile<input type="url" pattern="https?://.+" placeholder="https://" maxLength={400} value={details.website} onChange={e=>setDetails({...details,website:e.target.value})}/></label>
+              {dropdown("timeline","When do you need it?")}
+              {dropdown("budget","Budget (USD)")}
+              </fieldset>
+            </details>
+            <button type="button" disabled={busy} onClick={()=>select()}>Change time</button>
+            <button className="primary" disabled={busy}>{busy?"Booking…":live?"Confirm booking":"Preview booking"}</button>
           </form>}
       </> : slots.length===0 ? <p>No times available. Please check back later.</p> : <>
         <div className="calendarTop">
