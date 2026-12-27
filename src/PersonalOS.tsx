@@ -92,7 +92,6 @@ function Monogram() {
         </svg>
 }
 
-const displayName = site.brand.replace(" Joseph ", " ");
 const headline = site.titleEndings.length
   ? site.title.join(" ") + " " + new Intl.ListFormat("en").format(site.titleEndings) + "."
   : undefined;
@@ -102,7 +101,7 @@ function Lead(){
   const scene = profile?.image === "/images/mark-joseph-verdadero.jpg";
   return <section ref={hero} className={scene ? "lead scene" : "lead"} onPointerMove={scene ? undefined : moveWorkflow} onPointerLeave={scene ? undefined : moveWorkflow}>
       <div className="leadCopy">
-        <div className="leadIdentity"><strong>{displayName}</strong> {site.role}</div>
+        <div className="leadIdentity"><strong>{site.brand}</strong> {site.role}</div>
         <h1 aria-label={headline}>
           {site.title.map(line => <span key={line}>{line} </span>)}
           {headline && <span className="leadEnding" aria-hidden="true">
@@ -166,9 +165,10 @@ function Overview({hash,estimate}:{hash:string;estimate:string}){
   </>
 }
 
-/** The homepage section under the upper part of the screen, so the menu follows the scroll. */
-function useCurrentSection(hash:string){
+/** The homepage section under the upper part of the screen, and whether the header has left the hero. */
+function useScrollPlace(hash:string){
   const [current,setCurrent] = useState("");
+  const [pastHero,setPastHero] = useState(false);
   useEffect(()=>{
     let frame = 0;
     const measure = () => {
@@ -179,6 +179,8 @@ function useCurrentSection(hash:string){
         const top = document.getElementById(id)?.getBoundingClientRect().top;
         if(top!==undefined && top<=line) found = id==="case" ? "work" : id;
       }
+      const hero = document.querySelector(".lead")?.getBoundingClientRect().bottom;
+      setPastHero(hero===undefined ? scrollY>8 : hero <= (document.querySelector(".osBar")?.clientHeight ?? 0));
       setCurrent(found==="work" ? workLink.slice(1) : found);
     };
     const schedule = () => { frame ||= requestAnimationFrame(measure); };
@@ -187,7 +189,7 @@ function useCurrentSection(hash:string){
     addEventListener("resize",schedule);
     return () => { cancelAnimationFrame(frame); removeEventListener("scroll",schedule); removeEventListener("resize",schedule); };
   },[hash]);
-  return current;
+  return {current,pastHero};
 }
 
 export function PersonalOS({hash,estimate}:{hash:string;estimate:string}){
@@ -196,7 +198,7 @@ export function PersonalOS({hash,estimate}:{hash:string;estimate:string}){
     hash.startsWith("#demo/") || hash==="#/demos" || hash==="#automation_lab" ? "lab" :
     hash==="#featured_projects" ? "work" : hash==="#/tools" ? "tools" :
     hash==="#discovery" ? "contact" : hash.slice(1) || "hero";
-  const current = useCurrentSection(hash);
+  const {current,pastHero} = useScrollPlace(hash);
   useEffect(()=>{
     if(!hash) { window.scrollTo(0,0); return; }
     const section = document.getElementById(target) ?? document.getElementById("main");
@@ -205,9 +207,9 @@ export function PersonalOS({hash,estimate}:{hash:string;estimate:string}){
   },[hash,target]);
   return <div className="osRoot">
     <a className="jump" href="#main" onClick={e=>{e.preventDefault();document.getElementById("main")?.focus()}}>Skip to content</a>
-    <header className="osBar">
+    <header className="osBar" data-past-hero={pastHero || undefined}>
       <a className="osIdentity" href="#hero" aria-label={site.brand + " home"}>
-        <Monogram/><span>{displayName}</span>
+        <Monogram/>
       </a>
       <nav className="topNav" aria-label="Portfolio">
         {panels.map(([label,url,enabled])=>enabled &&
