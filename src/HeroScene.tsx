@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 // Each legend sits on the rendered key's top face; the matrices match the renders' orthographic angles.
 const caps = {
@@ -56,13 +56,32 @@ export function useEndings(count: number) {
   return { hero, index, playing, toggle: () => setPlaying(p => !p) };
 }
 
-export function HeroFigure({ name, index }: { name: string; index: number }) {
+// Front-facing keycaps in a row: a request comes in, the headline's task runs, the work is done.
+function Cap({ color, icon }: { color: "white" | "lime" | "dark"; icon: keyof typeof icons }) {
+  return <span className={"heroCap " + color}>
+    <img src={"/images/hero/cap-" + color + ".webp"} width="400" height="409" alt=""/>
+    <svg viewBox="0 0 24 24"><path d={icons[icon]} pathLength="1"/></svg>
+  </span>;
+}
+
+export function HeroFigure({ name, index, task, children }: { name: string; index: number; task?: string; children?: ReactNode }) {
   return <div className="heroFigure">
-    <img className="heroSlab" src="/images/hero/key-slab.webp" width="1000" height="1044" alt=""/>
-    <img className="heroPerson" src="/images/hero/mark-cutout.webp" width="860" height="880" fetchPriority="high" alt={name}/>
-    <Key cap="white" icon="mail"/>
-    <Key key={index} cap="dark" icon="done"/>
+    <div className="heroPanel">
+      <img src="/images/hero/mark-portrait.webp" width="860" height="880" fetchPriority="high" alt={name}/>
+    </div>
+    <div className="heroCaps" aria-hidden="true">
+      <Cap color="white" icon="mail"/>
+      <Cap key={"task" + index} color="lime" icon={task && task in icons ? task as keyof typeof icons : "route"}/>
+      <Cap key={"done" + index} color="dark" icon="done"/>
+    </div>
+    {children}
   </div>;
+}
+
+export function Arrow({ down = false }: { down?: boolean }) {
+  return <svg className="actionArrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={down ? "M8 3v10M4 9l4 4 4-4" : "M3 8h10M9 4l4 4-4 4"}/>
+  </svg>;
 }
 
 export function EndingsToggle({ playing, onClick }: { playing: boolean; onClick: () => void }) {

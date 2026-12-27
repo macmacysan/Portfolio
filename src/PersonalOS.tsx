@@ -1,4 +1,4 @@
-import { useEffect, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { profile, site, visible, projects, accessibleProject, demos, preview } from "./content";
 import { ProjectShowcase, ProjectCaseStudy } from "./Projects";
 import { ProfessionalProfile, ToolStrip } from "./Profile";
@@ -7,7 +7,7 @@ import { AgentDemo } from "./Lab";
 
 import { moveWorkflow } from "./WorkflowIllustration";
 import { KeyFlow } from "./KeyFlow";
-import { EndingsToggle, HeroFigure, Key, useEndings } from "./HeroScene";
+import { Arrow, EndingsToggle, HeroFigure, Key, useEndings } from "./HeroScene";
 
 const work = visible("featured_projects") || visible("project_library");
 const about = visible("about_me") || visible("principles") || visible("experience") || visible("education") || visible("resources") || visible("certifications");
@@ -100,23 +100,27 @@ const headline = site.titleEndings.length
 function Lead(){
   const {hero, index: ending, playing, toggle} = useEndings(site.titleEndings.length);
   const scene = profile?.image === "/images/mark-joseph-verdadero.jpg";
+  const toggleButton = site.titleEndings.length > 1 && <EndingsToggle playing={playing} onClick={toggle}/>;
   return <section ref={hero} className={scene ? "lead scene" : "lead"} onPointerMove={scene ? undefined : moveWorkflow} onPointerLeave={scene ? undefined : moveWorkflow}>
       <div className="leadCopy">
         <div className="leadIdentity"><strong>{displayName}</strong> {site.role}</div>
         <h1 aria-label={headline}>
           {site.title.map(line => <span key={line}>{line} </span>)}
           {headline && <span className="leadEnding" aria-hidden="true">
-            {site.titleEndings.map((text, i) => <span key={text} className={i === ending ? "active" : undefined}>{text}.{scene && <Key cap="lime" icon={text}/>}</span>)}
+            {site.titleEndings.map((text, i) => <span key={text} className={i === ending ? "active" : undefined}>{text}.</span>)}
           </span>}
         </h1>
         {site.intro && <p>{site.intro}</p>}
         <div className="leadActions">
-          {visible("contact") && <a href="#contact">Let’s talk ↗</a>}
-          {work && <a href={workLink}>Explore my work ↓</a>}
+          {visible("contact") && <a href="#contact">Let’s talk <Arrow/></a>}
+          {work && <a href={workLink}>Explore my work <Arrow down/></a>}
         </div>
+        {scene && (profile?.tagline || profile?.location) && <ul className="leadFacts">
+          {[profile.tagline, profile.location].filter(Boolean).map(fact => <li key={fact}>{fact}</li>)}
+        </ul>}
       </div>
-      {site.titleEndings.length > 1 && <EndingsToggle playing={playing} onClick={toggle}/>}
-      {scene ? <HeroFigure name={site.brand} index={ending}/> : <div className="leadPortrait">
+      {!scene && toggleButton}
+      {scene ? <HeroFigure name={site.brand} index={ending} task={site.titleEndings[ending]}>{toggleButton}</HeroFigure> : <div className="leadPortrait">
         <Monogram/>
         {profile?.image && <img src={profile.image} fetchPriority="high" alt={profile.fullName || site.brand}/>}
         <KeyFlow/>
@@ -166,12 +170,37 @@ function Overview({hash,estimate}:{hash:string;estimate:string}){
   </>
 }
 
+/** The homepage section under the upper part of the screen, so the menu follows the scroll. */
+function useCurrentSection(hash:string){
+  const [current,setCurrent] = useState("");
+  useEffect(()=>{
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const line = innerHeight*.4;
+      let found = "";
+      for(const id of ["work","case","services","lab","methodology","risk","about_me","faq","contact"]){
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        if(top!==undefined && top<=line) found = id==="case" ? "work" : id;
+      }
+      setCurrent(found==="work" ? workLink.slice(1) : found);
+    };
+    const schedule = () => { frame ||= requestAnimationFrame(measure); };
+    schedule();
+    addEventListener("scroll",schedule,{passive:true});
+    addEventListener("resize",schedule);
+    return () => { cancelAnimationFrame(frame); removeEventListener("scroll",schedule); removeEventListener("resize",schedule); };
+  },[hash]);
+  return current;
+}
+
 export function PersonalOS({hash,estimate}:{hash:string;estimate:string}){
   const library = visible("project_library") && (hash==="#project_library" || hash.startsWith("#project_library/"));
   const target = hash.startsWith("#/project/") || (library && hash.includes("/")) ? "case" :
     hash.startsWith("#demo/") || hash==="#/demos" || hash==="#automation_lab" ? "lab" :
     hash==="#featured_projects" ? "work" : hash==="#/tools" ? "tools" :
     hash==="#discovery" ? "contact" : hash.slice(1) || "hero";
+  const current = useCurrentSection(hash);
   useEffect(()=>{
     if(!hash) { window.scrollTo(0,0); return; }
     const section = document.getElementById(target) ?? document.getElementById("main");
@@ -182,15 +211,15 @@ export function PersonalOS({hash,estimate}:{hash:string;estimate:string}){
     <a className="jump" href="#main" onClick={e=>{e.preventDefault();document.getElementById("main")?.focus()}}>Skip to content</a>
     <header className="osBar">
       <a className="osIdentity" href="#hero" aria-label={site.brand + " home"}>
-        <Monogram/>
+        <Monogram/><span>{displayName}</span>
       </a>
       <nav className="topNav" aria-label="Portfolio">
         {panels.map(([label,url,enabled])=>enabled &&
-          <a key={url} href={url} aria-current={url==="#"+target || (label==="Work" && (library || target==="case")) ? "location":undefined}>{label}</a>)}
+          <a key={url} href={url} aria-current={(library ? label==="Work" : url==="#"+current) ? "location":undefined}>{label}</a>)}
       </nav>
       <div className="osBarActions">
         {profile?.availability && <span className="availability">{profile.availability}</span>}
-        {visible("contact") && <a className="osContact" href="#contact" aria-current={target==="contact"?"location":undefined}>{live?"Book a call":"Contact"}</a>}
+        {visible("contact") && <a className="osContact" href="#contact" aria-current={!library && current==="contact"?"location":undefined}>{live?"Book a call":"Contact"}</a>}
       </div>
     </header>
     <div className="osFrame">
