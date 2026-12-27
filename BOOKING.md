@@ -1,6 +1,6 @@
 # Connect the discovery call calendar to n8n
 
-The default browser demo creates fictional weekday slots in the visitor’s time zone. It sends no personal data. The email link is a fallback. Calls default to 30 minutes. To change this, update the label in src/Scheduler.tsx and durationMinutes in functions/api/booking.js together.
+Until live booking is on, the calendar offers weekday hours in the visitor’s time zone as suggestions. They are not checked against a real calendar. Submitting opens an email in the visitor’s own app, and Mark confirms by reply. The site itself sends nothing. Calls default to 30 minutes. To change this, update the label in src/Scheduler.tsx and durationMinutes in functions/api/booking.js together.
 
 ## Connect
 

@@ -618,11 +618,6 @@ button.secondary:hover, .chatPanel button.secondary:hover { border-color:var(--a
 .libraryPage .skills li { max-width:100%; overflow-wrap:anywhere; }
 .contactCopy p { max-width:42ch; margin-top:12px; }
 #contact [role=status]:empty { display:none; }
-@media(min-width:850px) {
-  #contact { display:grid; grid-template-columns:1fr 1.5fr; column-gap:clamp(32px,5vw,88px); grid-template-rows:auto 1fr; }
-  #contact .scheduler { grid-area:1/2/3/3; }
-  #contact > div:first-child { position:sticky; top:calc(var(--bar-height) + 24px); align-self:start; }
-}
 @media(max-width:849px) {
   .sectionHead { flex-wrap:wrap; gap:4px 16px; }
 }
@@ -1269,7 +1264,7 @@ body { margin:0; background:var(--bg); }
 .leadEnding > span {grid-area:1/1;visibility:hidden}
 .leadEnding .active {visibility:visible}
 @media(prefers-reduced-motion:no-preference) {
- .leadEnding .active {animation:enterEnding .22s cubic-bezier(.22,1,.36,1)}
+ .leadEnding .active {animation:enterEnding .14s cubic-bezier(.22,1,.36,1)}
  @keyframes enterEnding {from {opacity:0;transform:translateY(.15em)}}
 }
 .leadCopy p {margin:0;font:450 clamp(18px,1.5vw,21px)/1.55 var(--sans);max-width:45ch;text-wrap:balance}
@@ -1332,16 +1327,10 @@ body { margin:0; background:var(--bg); }
 .heroFigure .key {position:absolute}
 .heroFigure .white {width:19%;right:3%;top:33%}
 .heroFigure .dark {width:24%;right:20%;bottom:7%}
-.lead .pauseToggle {position:absolute;z-index:2;right:0;bottom:24px}
-.pauseToggle {
- flex:none;display:grid;place-items:center;width:44px;height:44px;
- background:var(--bg);border:1px solid var(--line);border-radius:50%;color:var(--text)
-}
-.pauseToggle:hover {color:var(--accent)}
 @media(prefers-reduced-motion:no-preference) {
- .leadEnding .active .key {animation:pressKey .62s cubic-bezier(.22,1,.36,1) .12s}
- .heroFigure .dark {animation:pressKey .62s cubic-bezier(.22,1,.36,1) .5s}
- .heroFigure .dark path {stroke-dasharray:1;animation:drawTick .5s cubic-bezier(.22,1,.36,1) .72s backwards}
+ .leadEnding .active .key {animation:pressKey .36s cubic-bezier(.22,1,.36,1) .04s}
+ .heroFigure .dark {animation:pressKey .36s cubic-bezier(.22,1,.36,1) .16s}
+ .heroFigure .dark path {stroke-dasharray:1;animation:drawTick .28s cubic-bezier(.22,1,.36,1) .26s backwards}
  @keyframes pressKey {30% {transform:translateY(9%) scale(.95,.9)}}
  @keyframes drawTick {from {stroke-dashoffset:1}}
 }
@@ -1351,7 +1340,6 @@ body { margin:0; background:var(--bg); }
  .scene .leadEnding .key {width:.92em}
  .scene h1 > span:nth-child(2) {margin-left:.5em}
  .heroFigure {position:relative;left:auto;align-self:center;width:min(108%,620px);margin-top:20px}
- .lead .pauseToggle {bottom:16px}
 }
 
 /* The rest of the site speaks like the hero: tight two-line titles, graphite shapes, keys that break the edge, little lime, no boxes or rules. */
@@ -1365,10 +1353,8 @@ body { margin:0; background:var(--bg); }
 
 /* Tools: one slow marquee that fades into the page at both ends. */
 .toolStrip {padding-top:clamp(40px,4.4vw,72px)}
-.toolStripHead {display:flex;align-items:center;justify-content:space-between;gap:20px}
-.osMain .toolStrip h2 {font:500 clamp(16px,1.25vw,19px)/1.4 var(--sans);letter-spacing:0;color:var(--muted);text-wrap:balance}
 .marquee {
- --edge:clamp(28px,8vw,140px);overflow:hidden;margin-top:clamp(18px,1.8vw,28px);
+ --edge:clamp(28px,8vw,140px);overflow:hidden;
  mask-image:linear-gradient(90deg,transparent,#000 var(--edge),#000 calc(100% - var(--edge)),transparent)
 }
 .marquee > div {display:flex;width:max-content}
@@ -1377,7 +1363,6 @@ body { margin:0; background:var(--bg); }
 .marquee img {width:auto;height:clamp(21px,1.7vw,26px);filter:brightness(0) invert(.79)}
 @media(prefers-reduced-motion:no-preference) {
  .marquee > div {animation:marquee 80s linear infinite}
- .marquee[data-paused] > div {animation-play-state:paused}
  @media(hover:hover) {.marquee:hover > div {animation-play-state:paused}}
 }
 @keyframes marquee {to {transform:translateX(-50%)}}
@@ -1385,7 +1370,7 @@ body { margin:0; background:var(--bg); }
  .marquee {mask-image:none}
  .marquee > div {width:auto}
  .marquee ul {flex:1;flex-wrap:wrap;gap:20px 36px;padding-right:0}
- .marquee ul + ul, .toolStrip .pauseToggle {display:none}
+ .marquee ul + ul {display:none}
 }
 
 /* Projects: each screen leans on a graphite slab, with one key over its corner. */
@@ -1464,26 +1449,16 @@ body { margin:0; background:var(--bg); }
 .faq [open] summary::after {rotate:45deg}
 .osMain .faq details p {margin:0;padding:0 60px 26px 26px}
 
-/* Closing: the hero's scene once more, without the portrait. */
-.osMain #contact.chapter:not(.closing) {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,88px)}
-.osMain #contact:not(.closing) .statement {font-size:clamp(40px,4.3vw,72px)}
-.osMain .invitation .statement {margin-bottom:clamp(24px,2.6vw,40px)}
-.invitation > p {font-size:clamp(17px,1.5vw,21px)!important;max-width:44ch}
-.osMain .closing {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.osMain .invitation {max-width:none}
-.osMain .closing .statement {font-size:clamp(44px,4.9vw,82px)}
-.osMain #contact .leadActions a:first-child {padding:14px 24px;color:var(--action-text)}
-.osMain #contact .leadActions a + a {padding:10px 0}
-.closingFigure {position:relative;width:min(100%,470px);justify-self:end;margin-right:4%}
-.closingFigure > img {display:block;width:88%;height:auto;margin-left:6%}
-.closingFigure .key {position:absolute}
-.closingFigure .lime {width:52%;left:21%;top:24%}
-.closingFigure .white {width:27%;left:-6%;bottom:6%}
-.closingFigure .dark {width:30%;right:-4%;bottom:14%}
+/* Contact: the title and invitation share a row above the full-width calendar (scheduler.css). */
+.osMain .invitation {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px clamp(32px,5vw,88px);align-items:end;max-width:none}
+.invitation p {margin:0;font-size:clamp(17px,1.4vw,20px);max-width:44ch}
+@media(min-width:901px) {
+ .osMain .invitation .statement {font-size:clamp(44px,5.2vw,78px)}
+ .invitation .statement > span {white-space:nowrap}
+}
+.osMain #contact .invitation .inline {padding:12px 0 0;font-weight:700}
 
 .osFrame .socialLinks {justify-content:flex-start;gap:28px;padding:20px var(--gutter) 40px;border:0;font-size:16px}
-
-@media(min-width:741px){.osMain .closing .statement > span {white-space:nowrap}}
 
 /* All projects and case studies */
 .osMain .page {padding-top:clamp(48px,5vw,88px)}
@@ -1512,9 +1487,8 @@ body { margin:0; background:var(--bg); }
  .process li:not(:last-child)::after {left:calc(var(--stop)/2 - 1px);top:calc(var(--stop) + 10px);width:0;height:calc(100% - var(--stop) - 18px);border-width:0 0 0 2px;border-radius:0}
  .osMain .process h3 {margin-top:0;padding-top:14px}
  .faq .topics {grid-template-columns:1fr}
- .osMain :is(.aboutMe,.closing,#contact.chapter:not(.closing)) {grid-template-columns:minmax(0,1fr)}
+ .osMain :is(.aboutMe,.invitation) {grid-template-columns:minmax(0,1fr)}
  .aboutMe > img {height:auto;aspect-ratio:1.1;min-height:0}
- .closingFigure {justify-self:center;width:min(86%,420px);margin:24px 0 0}
 }
 @media(max-width:740px){
  .osMain .statement {font-size:min(12.4vw,76px)}

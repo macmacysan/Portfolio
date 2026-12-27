@@ -1,6 +1,4 @@
-import { useState } from "react";
 import { visible, profile, skills } from "./content";
-import { PauseToggle } from "./HeroScene";
 import integrations from "./integrations.json";
 export function ProfessionalProfile() {
   if (!profile) return null;
@@ -51,12 +49,7 @@ function Logos({ copy = false }: { copy?: boolean }) {
   </ul>;
 }
 export function ToolStrip() {
-  const [playing, setPlaying] = useState(true);
-  return <section id="tools" className="toolStrip" aria-labelledby="tools-title" tabIndex={-1}>
-    <div className="toolStripHead">
-      <h2 id="tools-title">Tools I build with, and apps I can connect through n8n</h2>
-      <PauseToggle playing={playing} label="tools marquee" onClick={() => setPlaying(p => !p)}/>
-    </div>
-    <div className="marquee" data-paused={!playing || undefined}><div><Logos/><Logos copy/></div></div>
+  return <section id="tools" className="toolStrip" aria-label="Tools I build with, and apps I can connect through n8n" tabIndex={-1}>
+    <div className="marquee"><div><Logos/><Logos copy/></div></div>
   </section>;
 }

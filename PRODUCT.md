@@ -22,7 +22,7 @@ The portfolio presents practical automation alongside custom software developmen
 
 ## Operating Context
 
-Business prospects review case studies and try browser simulations to assess how Mark would handle their workflows. They can email Mark directly or use the discovery-call scheduler when live booking is enabled.
+Business prospects review case studies and try browser simulations to assess how Mark would handle their workflows. They can email Mark directly or use the discovery-call calendar to request a time by email, or to book one when live booking is enabled.
 
 The homepage contains the Lab, about section, toolkit, FAQ and discovery calendar. All projects is the only separate destination. Open cases inline and keep project filters intact.
 
@@ -32,7 +32,7 @@ The homepage contains the Lab, about section, toolkit, FAQ and discovery calenda
 - Published project records describe business transaction automation, an Android point-of-sale system, and a multi-branch POS and reporting dashboard.
 - The portfolio describes solutions as simple, reliable, and maintainable.
 - The automation lab uses sample data to demonstrate customer inquiries, appointments, email, sales reports, content, and accounting. Clearly label simulations and distinguish them from delivered client work.
-- Without live booking, public visitors contact Mark by email. In preview, the scheduler shows fictional times in the visitor’s time zone. Previewing a booking sends no personal data and reserves no appointment. Keep email available as a fallback.
+- Without live booking, the calendar offers weekday working hours in the visitor’s time zone as suggestions, not real availability. Submitting opens an email the visitor sends themselves. The site must say that nothing is booked until Mark confirms. Keep the email address visible as a fallback.
 - Live booking requires explicit configuration on both the client and server. Use the same-origin `/api/booking` endpoint and keep credentials and authorization on the server. See [booking setup](BOOKING.md).
 - Keep private files outside public assets and restrict published views and deep links to approved records.
 

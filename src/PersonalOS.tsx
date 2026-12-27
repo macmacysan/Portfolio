@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import { profile, site, visible, projects, accessibleProject, demos, preview } from "./content";
+import { profile, site, visible, projects, accessibleProject, demos } from "./content";
 import { ProjectShowcase, ProjectCaseStudy } from "./Projects";
 import { ProfessionalProfile, ToolStrip } from "./Profile";
 import { Scheduler, live } from "./Scheduler";
@@ -7,7 +7,7 @@ import { AgentDemo } from "./Lab";
 
 import { moveWorkflow } from "./WorkflowIllustration";
 import { KeyFlow } from "./KeyFlow";
-import { Heading, HeroFigure, Key, PauseToggle, useEndings } from "./HeroScene";
+import { Heading, HeroFigure, Key, useEndings } from "./HeroScene";
 
 const work = visible("featured_projects") || visible("project_library");
 const about = visible("about_me") || visible("principles") || visible("experience") || visible("education") || visible("resources") || visible("certifications");
@@ -71,14 +71,12 @@ function About(){
     </div>
   </section>
 }
-const bookable = live || preview;
+const bookable = live || !!profile?.email;
 function Invitation(){
   return <div className="invitation">
-    <Heading>{site.sections.contact}</Heading><p>{site.contact}</p>
-    {profile?.email && (bookable ? <a className="inline" href={"mailto:"+profile.email}>{profile.email} ↗</a> : <div className="leadActions">
-      <a href={"mailto:"+profile.email}>Email me to arrange a call ↗</a>
-      <a href={"mailto:"+profile.email}>{profile.email}</a>
-    </div>)}
+    <Heading>{site.sections.contact}</Heading>
+    <div><p>{site.contact}</p>
+      {profile?.email && <a className="inline" href={"mailto:"+profile.email}>{profile.email} ↗</a>}</div>
   </div>
 }
 function CaseDetails({slug,library=false}:{slug:string;library?:boolean}){
@@ -101,7 +99,7 @@ const headline = site.titleEndings.length
   : undefined;
 
 function Lead(){
-  const {hero, index: ending, playing, toggle} = useEndings(site.titleEndings.length);
+  const {hero, index: ending} = useEndings(site.titleEndings.length);
   const scene = profile?.image === "/images/mark-joseph-verdadero.jpg";
   return <section ref={hero} className={scene ? "lead scene" : "lead"} onPointerMove={scene ? undefined : moveWorkflow} onPointerLeave={scene ? undefined : moveWorkflow}>
       <div className="leadCopy">
@@ -118,7 +116,6 @@ function Lead(){
           {work && <a href={workLink}>Explore my work ↓</a>}
         </div>
       </div>
-      {site.titleEndings.length > 1 && <PauseToggle label="rotating headline" playing={playing} onClick={toggle}/>}
       {scene ? <HeroFigure name={site.brand} index={ending}/> : <div className="leadPortrait">
         <Monogram/>
         {profile?.image && <img src={profile.image} fetchPriority="high" alt={profile.fullName || site.brand}/>}
@@ -160,12 +157,9 @@ function Overview({hash,estimate}:{hash:string;estimate:string}){
       {visible("resources") && site.lists.resources.map(r=><a key={r.file} href={r.file} download>{r.label} ↓</a>)}
     </div>}
     <Faq/>
-    {visible("contact") && <section id="contact" className={bookable ? "chapter" : "chapter closing"} tabIndex={-1}>
-      <div><Invitation/></div>
-      {bookable ? <Scheduler estimate={estimate}/> : <div className="closingFigure" aria-hidden="true">
-        <img src="/images/hero/key-slab.webp" width="1000" height="1044" loading="lazy" alt=""/>
-        <Key cap="lime" icon="mail"/><Key cap="white" icon="the bookings"/><Key cap="dark" icon="done"/>
-      </div>}
+    {visible("contact") && <section id="contact" className="chapter" tabIndex={-1}>
+      <Invitation/>
+      {bookable && <Scheduler estimate={estimate}/>}
     </section>}
   </>
 }

@@ -33,7 +33,7 @@ export function Key({ cap, icon = "", text, className = "" }: { cap: keyof typeo
   </span>;
 }
 
-/** Advances through the headline endings while the hero is on screen and playback is allowed. */
+/** Advances through the headline endings while the hero is on screen. Reduced motion keeps the first one still. */
 export function useEndings(count: number) {
   const hero = useRef<HTMLElement>(null);
   const [index, setIndex] = useState(0);
@@ -51,11 +51,11 @@ export function useEndings(count: number) {
 
   useEffect(() => {
     if (!playing || !onScreen || count < 2) return;
-    const timer = setInterval(() => { if (!document.hidden) setIndex(i => (i + 1) % count); }, 2800);
+    const timer = setInterval(() => { if (!document.hidden) setIndex(i => (i + 1) % count); }, 1600);
     return () => clearInterval(timer);
   }, [playing, onScreen, count]);
 
-  return { hero, index, playing, toggle: () => setPlaying(p => !p) };
+  return { hero, index };
 }
 
 export function HeroFigure({ name, index }: { name: string; index: number }) {
@@ -65,14 +65,6 @@ export function HeroFigure({ name, index }: { name: string; index: number }) {
     <Key cap="white" icon="mail"/>
     <Key key={index} cap="dark" icon="done"/>
   </div>;
-}
-
-export function PauseToggle({ playing, label, onClick }: { playing: boolean; label: string; onClick: () => void }) {
-  return <button className="pauseToggle" type="button" aria-label={(playing ? "Pause " : "Play ") + label} onClick={onClick}>
-    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-      <path fill="currentColor" d={playing ? "M3 2h3v12H3zM10 2h3v12h-3z" : "M4 2v12l10-6z"}/>
-    </svg>
-  </button>;
 }
 
 /** Section titles take the hero's voice: two tight lines, the second one stepped in. */
