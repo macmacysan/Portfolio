@@ -1,4 +1,5 @@
 import { visible, profile, skills } from "./content";
+import integrations from "./integrations.json";
 export function ProfessionalProfile() {
   if (!profile) return null;
   const p = profile,
@@ -31,16 +32,24 @@ export function ProfessionalProfile() {
     </div>
   );
 }
+// Skills marked as highlights lead; integrations.json lists apps with an official n8n node.
+const strip = [
+  ...skills.filter(s => s.highlight).map(({ name, icon }) => ({ name, icon })),
+  ...integrations,
+];
+function Logos({ copy = false }: { copy?: boolean }) {
+  return <ul aria-hidden={copy || undefined}>
+    {strip.map(({ name, icon }) => {
+      const showName = !icon || name !== "Zapier";
+      return <li key={name}>
+        {icon && <img src={icon} alt={showName ? "" : name}/>}
+        {showName && name}
+      </li>;
+    })}
+  </ul>;
+}
 export function ToolStrip() {
-  return (
-    <ul id="tools" className="toolLogos" aria-label="Business and automation tools" tabIndex={-1}>
-      {skills.filter(s => s.highlight).map(({name, icon}) => {
-        const showName = !icon || !["Zapier", "HubSpot"].includes(name);
-        return <li key={name}>
-          {icon && <img src={icon} alt={showName ? "" : name}/>}
-          {showName && name}
-        </li>;
-      })}
-    </ul>
-  );
+  return <section id="tools" className="toolStrip" aria-label="Tools I build with, and apps I can connect through n8n" tabIndex={-1}>
+    <div className="marquee"><div><Logos/><Logos copy/></div></div>
+  </section>;
 }

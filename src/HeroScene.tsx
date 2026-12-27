@@ -13,6 +13,8 @@ const icons = {
   "Custom business systems": "M3 4h18v16H3zM3 9h18M9 9v11M13 13h4M13 16h4",
   "System integrations": "M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1",
   "AI agents and automation": "M13 2 5 13h6l-1 9 9-12h-6z",
+  "Business systems": "M4 20h16M7 16v-4M12 16V5M17 16V9",
+  "Mobile applications": "M8 2.5h8q1.5 0 1.5 1.5v16q0 1.5-1.5 1.5H8q-1.5 0-1.5-1.5V4q0-1.5 1.5-1.5M10.5 18h3",
   "the follow-ups": "M10 5 4 11l6 6M4 11h10q6 0 6 8",
   "the bookings": "M4 6h16v14H4zM4 11h16M8 3v5M16 3v5M9 15.5l2 2 4-4",
   "the reports": "M4 20h16M7 16v-4M12 16V5M17 16V9",
@@ -31,7 +33,7 @@ export function Key({ cap, icon = "", text, className = "" }: { cap: keyof typeo
   </span>;
 }
 
-/** Advances through the headline endings while the hero is on screen and playback is allowed. */
+/** Advances through the headline endings while the hero is on screen. Reduced motion keeps the first one still. */
 export function useEndings(count: number) {
   const hero = useRef<HTMLElement>(null);
   const [index, setIndex] = useState(0);
@@ -49,26 +51,31 @@ export function useEndings(count: number) {
 
   useEffect(() => {
     if (!playing || !onScreen || count < 2) return;
-    const timer = setInterval(() => { if (!document.hidden) setIndex(i => (i + 1) % count); }, 2800);
+    const timer = setInterval(() => { if (!document.hidden) setIndex(i => (i + 1) % count); }, 1600);
     return () => clearInterval(timer);
   }, [playing, onScreen, count]);
 
-  return { hero, index, playing, toggle: () => setPlaying(p => !p) };
+  return { hero, index };
 }
 
 export function HeroFigure({ name, index }: { name: string; index: number }) {
   return <div className="heroFigure">
     <img className="heroSlab" src="/images/hero/key-slab.webp" width="1000" height="1044" alt=""/>
-    <img className="heroPerson" src="/images/hero/mark-cutout.webp" width="860" height="880" fetchPriority="high" alt={name}/>
+    <img className="heroPerson" src="/images/hero/mark-portrait.webp" width="860" height="880" fetchPriority="high" alt={name}/>
     <Key cap="white" icon="mail"/>
     <Key key={index} cap="dark" icon="done"/>
   </div>;
 }
 
-export function EndingsToggle({ playing, onClick }: { playing: boolean; onClick: () => void }) {
-  return <button className="heroToggle" type="button" aria-label={(playing ? "Pause" : "Play") + " rotating headline"} onClick={onClick}>
-    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-      <path fill="currentColor" d={playing ? "M3 2h3v12H3zM10 2h3v12h-3z" : "M4 2v12l10-6z"}/>
-    </svg>
-  </button>;
+/** Section titles take the hero's voice: two tight lines, the second one stepped in. */
+export function Heading({ children: text, as: Tag = "h2" }: { children: string; as?: "h1" | "h2" }) {
+  const words = text.split(" ");
+  let cut = words.length;
+  if (words.length > 2) {
+    const uneven = (i: number) => Math.abs(words.slice(0, i).join(" ").length - words.slice(i).join(" ").length);
+    cut = words.map((_, i) => i).slice(1).reduce((best, i) => uneven(i) < uneven(best) ? i : best);
+  }
+  return <Tag className="statement">
+    <span>{words.slice(0, cut).join(" ")}</span>{cut < words.length && <> <span>{words.slice(cut).join(" ")}</span></>}
+  </Tag>;
 }

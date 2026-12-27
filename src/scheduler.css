@@ -1,69 +1,57 @@
-/* The discovery call calendar. Anything you can choose is a keycap; lime marks the pressed one. */
+/* The discovery call calendar: a graphite panel with the hero's stepped type. The chosen day is a 3D lime key. */
 .scheduler {
-  --field:var(--bg);
-  container-type:inline-size;
-  min-width:0;
-  width:100%;
-  max-width:760px;
-  justify-self:end;
-  padding:clamp(20px,2.4vw,36px);
-  background:var(--panel);
-  border-radius:12px;
-  scroll-margin-top:16px;
+  --field:var(--bg); --raised:#262a27;
+  position:relative; container-type:inline-size; min-width:0;
+  margin-top:clamp(48px,5.4vw,88px); scroll-margin-top:calc(var(--bar-height) + 40px);
 }
-.sessionTitle { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
-.osMain .sessionTitle h3 { font-size:clamp(25px,2.2vw,34px); }
-.sessionTitle span { font-weight:700; white-space:nowrap; }
-.scheduler .demoNote { margin:8px 0 0; font-size:14px; color:var(--muted); }
-.scheduler [role=status]:not(:empty) { margin-top:20px; font-weight:700; }
-.scheduler [data-state=loading] { min-height:320px; }
-@media (max-width:849px) { .scheduler { margin-top:32px; justify-self:stretch; max-width:none; } }
-
-.slotList,.zoneMenu [role=listbox] { scrollbar-width:thin; scrollbar-color:#ffffff47 transparent; }
-
-/* Keycaps */
-.cap {
-  --top:#2d332f; --side:#0a0c0a; --depth:4px;
-  min-height:48px; padding:8px 12px; color:var(--text);
-  background:linear-gradient(color-mix(in srgb,var(--top) 94%,#fff),var(--top));
-  border:1px solid transparent; border-radius:9px;
-  box-shadow:inset 0 1px 0 #ffffff24, 0 var(--depth) 0 var(--side);
-  font-weight:700; cursor:pointer;
+.booking {
+  display:grid; gap:32px; padding:clamp(20px,3.4vw,56px);
+  background:#191c1a; border-radius:clamp(22px,2.6vw,44px);
 }
-.cap:hover { --top:#3b433d; }
-.cap:active { --depth:1px; transform:translateY(3px); }
-.cap:is([aria-pressed=true],:has(:checked)) {
-  --top:var(--accent); --side:#7b960f; --depth:2px;
-  color:var(--action-text); transform:translateY(2px);
-}
-.cap:disabled, .scheduler fieldset:disabled .cap, .cap:has(:disabled) { cursor:default; opacity:.6; }
+.scheduler .schedulerKey { position:absolute; z-index:1; width:clamp(84px,9.4vw,150px); right:5%; top:0; translate:0 -62%; pointer-events:none; }
+.osMain .session h3 { margin:0; font:700 clamp(20px,1.6vw,25px)/1.2 var(--display); letter-spacing:-.03em; }
+.session p { margin:8px 0 0; max-width:36ch; color:var(--muted); }
+.booking [role=status] { font-weight:700; }
+.booking [data-state=loading] { min-height:320px; }
 
-/* Step 1: day and time */
-.pickDay { display:grid; gap:28px; margin-top:clamp(20px,2vw,28px); }
-.calendarTop { display:flex; align-items:center; gap:4px; }
-.calendarTop strong { flex:1; font:650 20px/1.2 var(--display); letter-spacing:-.03em; }
-.calendarTop button {
-  display:grid; place-items:center; width:44px; padding:0;
-  color:var(--text); background:none; border:0; border-radius:9px;
+/* Everything you can choose is a flat graphite tile. */
+.tile {
+  min-height:48px; padding:8px 16px; color:var(--text); background:var(--raised);
+  border:0; border-radius:12px; font-weight:700; cursor:pointer;
 }
-.calendarTop button:enabled:hover { color:var(--accent); }
-.calendarTop button:disabled { cursor:default; opacity:.35; }
-.calendarTop svg { width:20px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
-.monthDays { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:9px 5px; margin-top:8px; }
-.monthDays span { text-align:center; font-size:14px; color:var(--muted); }
-.monthDays button { min-height:44px; padding:0; font-size:16px; font-variant-numeric:tabular-nums; }
-.monthDays button:disabled { color:var(--muted); background:none; border:0; font-weight:500; opacity:.6; cursor:default; }
-.slotList { display:grid; grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); align-content:start; gap:12px 8px; }
-.slotList button { padding-inline:4px; }
-.slotList strong { grid-column:1/-1; font:650 20px/1.2 var(--display); letter-spacing:-.03em; }
+.tile:enabled:hover, label.tile:not(:has(:checked)):hover { background:#343936; }
+.tile:has(:checked) { background:var(--accent); color:var(--action-text); }
+.tile:disabled, .scheduler fieldset:disabled .tile, .tile:has(:disabled) { cursor:default; opacity:.5; }
+.retry { justify-self:start; }
 
-.zonePicker { display:flex; align-items:center; gap:4px 16px; margin-top:28px; padding-top:20px; border-top:1px solid var(--line); }
-.zonePicker label { font-weight:700; white-space:nowrap; }
+/* Step 1: month, day and time */
+.monthTitle { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:20px; }
+.monthTitle strong, .chosen strong { font:700 clamp(40px,4.6cqw,68px)/.9 var(--display); letter-spacing:-.045em; color:var(--text); }
+:is(.monthTitle,.chosen) strong span { display:block; white-space:nowrap; }
+:is(.monthTitle,.chosen) strong span + span { margin-left:.6em; }
+.monthTitle > div { display:flex; gap:8px; }
+.monthTitle button { display:grid; place-items:center; width:52px; min-height:52px; padding:0; border-radius:50%; }
+.monthTitle svg { width:22px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+.monthDays { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:clamp(4px,.7cqw,9px); align-content:start; }
+.monthDays > span { padding-bottom:6px; text-align:center; font-size:14px; color:var(--muted); }
+.monthDays button {
+  display:grid; place-items:center; min-width:0; min-height:clamp(44px,5.2cqw,70px); padding:0;
+  font:600 clamp(17px,1.75cqw,25px)/1 var(--display); letter-spacing:-.03em; font-variant-numeric:tabular-nums;
+}
+.monthDays button:disabled { background:none; color:var(--muted); font-weight:450; opacity:.6; }
+.monthDays button[aria-pressed=true] { background:none; }
+.monthDays .key { width:min(142%,clamp(62px,8cqw,100px)); margin:-24px -21%; z-index:1; }
+.slotList > strong { display:block; margin-bottom:14px; font:700 20px/1.2 var(--display); letter-spacing:-.03em; }
+.slotList > div { display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:8px; }
+.slotList button { padding-inline:4px; font-variant-numeric:tabular-nums; }
+.slotList button:hover { background:var(--accent); color:var(--action-text); }
+
+.zonePicker label { display:block; margin-bottom:8px; font-weight:700; }
 .zoneSearch { position:relative; flex:1; min-width:0; }
 .zoneSearch input { text-overflow:ellipsis; }
 .zoneMenu {
   position:absolute; inset:auto 0 calc(100% + 6px); z-index:5; overflow:hidden;
-  background:var(--field); border:1px solid var(--line); border-radius:8px;
+  background:var(--field); border:1px solid var(--line); border-radius:12px;
   box-shadow:0 12px 40px #0008; overflow-wrap:anywhere;
 }
 .zoneMenu [role=listbox] { max-height:min(36dvh,240px); overflow:auto; overscroll-behavior:contain; }
@@ -72,38 +60,29 @@
 .zoneMenu [role=option]:hover { background:var(--panel); }
 .zoneMenu [aria-selected=true] { color:var(--accent); background:var(--panel); }
 
-@container (min-width:560px) {
-  .pickDay { grid-template-columns:minmax(0,1fr) 172px; gap:32px; }
-  .slotList { grid-template-columns:1fr; }
-  .slotList strong { display:flex; align-items:center; min-height:44px; }
-  /* Long days scroll beside the month instead of stretching it. */
-  .slotList { height:0; min-height:100%; overflow-y:auto; padding:0 6px 8px; margin-inline:-6px; }
-}
 
 /* Step 2: the chosen time and your details */
-.chosen { display:flex; align-items:center; gap:16px; margin-top:20px; }
-.chosen .key { flex:none; width:76px; }
-.chosen p { flex:1; min-width:0; margin:0; overflow-wrap:anywhere; }
-.chosen strong { display:block; color:var(--text); font:650 20px/1.2 var(--display); letter-spacing:-.03em; }
-.chosen p span { display:block; margin-top:3px; color:var(--muted); font-size:15px; }
+.chosen { display:grid; justify-items:start; align-content:start; gap:20px; }
+.chosen .key { width:clamp(104px,13cqw,172px); margin-left:-6px; }
+.chosen p { margin:0; color:var(--muted); overflow-wrap:anywhere; }
+.chosen strong { display:block; margin-bottom:18px; }
 .textButton {
-  flex:none; padding:0; color:var(--text); background:none; border:0;
-  font-weight:700; text-decoration:underline; text-underline-offset:6px;
+  min-height:44px; padding:0; color:var(--text); background:none; border:0; cursor:pointer;
+  font-weight:700; text-decoration:underline; text-underline-offset:7px;
 }
 .textButton:hover { color:var(--accent); }
 
 .scheduler form, .moreDetails > fieldset {
-  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 16px;
-  max-width:none; margin:24px 0 0;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 16px; align-content:start;
+  max-width:none; margin:0;
 }
-.scheduler form { padding-top:24px; border-top:1px solid var(--line); }
 .scheduler form > p { margin:0; }
 .scheduler :is(.wide,form > p,form > .primary) { grid-column:1/-1; }
-.scheduler form label:not(.cap) { gap:8px; align-content:start; min-width:0; font-weight:700; }
+.scheduler form label:not(.tile) { gap:8px; align-content:start; min-width:0; font-weight:700; }
 .scheduler :is(input:not([type=radio],[type=checkbox]),select,textarea) {
   width:100%; min-width:0; min-height:48px; padding:11px 14px;
   font-size:16px; font-weight:500; color:var(--text);
-  background-color:var(--field); border:1px solid #ffffff47; border-radius:8px;
+  background-color:var(--field); border:1px solid #ffffff38; border-radius:12px;
 }
 .scheduler :is(input,select,textarea):hover { border-color:var(--muted); }
 .scheduler :is(input,select,textarea):disabled { opacity:.7; }
@@ -118,10 +97,10 @@
 .scheduler fieldset { min-width:0; padding:0; border:0; margin:0; }
 .keyChoices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 16px; }
 .keyChoices legend { margin-bottom:8px; padding:0; font-weight:700; }
-.scheduler .keyChoices .cap { display:flex; align-items:center; gap:10px; line-height:1.25; }
+.scheduler .keyChoices .tile { display:flex; align-items:center; gap:10px; line-height:1.25; }
 .keyChoices input { width:16px; height:16px; flex:none; margin:0; accent-color:var(--action-text); }
-.scheduler .cap:has(:focus-visible) { outline:2px solid var(--accent); outline-offset:3px; }
-.scheduler .cap :focus-visible { outline:none; }
+.scheduler .tile:has(:focus-visible) { outline:2px solid var(--accent); outline-offset:3px; }
+.scheduler .tile :focus-visible { outline:none; }
 .moreDetails summary { display:flex; justify-content:space-between; align-items:center; gap:16px; font-weight:700; cursor:pointer; list-style:none; }
 .moreDetails summary::-webkit-details-marker { display:none; }
 .moreDetails summary::after {
@@ -131,34 +110,65 @@
 .moreDetails[open] summary::after { rotate:45deg; }
 .moreDetails summary:hover { color:var(--accent); }
 .scheduler .moreDetails > fieldset { margin:16px 0 8px; }
-.osRoot .scheduler .primary { min-height:52px; border-radius:8px; font-weight:700; }
+.osRoot .scheduler .primary { min-height:56px; border-radius:12px; font-weight:700; }
 .osRoot .scheduler .primary:disabled { cursor:default; opacity:.7; }
 
-/* Step 3: confirmation */
-.scheduler [data-state=done] { font:650 clamp(23px,2vw,30px)/1.15 var(--display); letter-spacing:-.04em; text-wrap:balance; }
-.scheduler:has([data-state=done]) .chosen .key { width:104px; }
-.scheduler > .cap { margin-top:28px; padding-inline:20px; }
 
+/* Step 3: confirmed, or an email ready to send */
+.booking [data-state=done] { font:700 clamp(30px,3.4cqw,50px)/.95 var(--display); letter-spacing:-.045em; text-wrap:balance; }
+.after { align-self:start; }
+.after p { margin:0 0 12px; max-width:56ch; color:var(--muted); }
+.after a:not(.primary) { color:var(--text); text-decoration:underline; text-underline-offset:4px; overflow-wrap:anywhere; }
+.after pre { margin:20px 0 24px; padding:20px 22px; background:var(--field); border-radius:16px; font:500 16px/1.55 var(--sans); white-space:pre-wrap; overflow-wrap:anywhere; }
+.after > div { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; }
+.after .tile { min-height:56px; padding-inline:22px; }
+.osRoot .after .primary { display:inline-flex; align-items:center; min-height:56px; padding:0 24px; border-radius:12px; }
+
+@container (min-width:640px) {
+  .booking { grid-template-columns:minmax(200px,.62fr) minmax(0,1fr); column-gap:clamp(32px,4.6cqw,72px); }
+  .booking [role=status] { grid-column:1/-1; }
+  .booking:is([data-step=details],[data-step=done]) { grid-template-rows:auto auto 1fr; }
+  .booking:not([data-step=day]) :is(.session,.chosen) { grid-column:1; }
+  .booking:not([data-step=day]) .session { grid-row:1; }
+  .booking:not([data-step=day]) .chosen { grid-row:2/4; }
+  .scheduler form { grid-area:1/2/4/3; }
+  .booking[data-step=details] [role=status] { grid-area:4/1/5/3; }
+  .booking[data-step=done] .session { grid-row:1/3; }
+  .booking[data-step=done] .chosen { grid-row:3; }
+  .booking[data-step=done] [role=status] { grid-area:1/2; }
+  .after { grid-area:2/2/4/3; }
+  :is(.monthDays,.slotList) { grid-column:1/-1; }
+  .monthTitle { flex-direction:column; align-items:start; justify-content:start; flex-wrap:nowrap; }
+}
+@container (min-width:980px) {
+  .booking[data-step=day] { grid-template-columns:minmax(0,.72fr) minmax(0,1.36fr) minmax(150px,.34fr); grid-template-rows:auto auto 1fr auto; }
+  [data-step=day] > .session { grid-area:2/1; }
+  [data-step=day] > .monthTitle { grid-area:3/1; }
+  [data-step=day] > .zonePicker { grid-area:4/1; }
+  [data-step=day] > .monthDays { grid-area:2/2/5/3; }
+  /* Long days scroll beside the month instead of stretching it. */
+  [data-step=day] > .slotList { grid-area:2/3/5/4; height:0; min-height:100%; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#ffffff47 transparent; }
+  .slotList > div { grid-template-columns:1fr; }
+}
 @container (max-width:419px) {
-  .monthDays { gap:8px 4px; }
-  .zonePicker { flex-wrap:wrap; }
-  .zoneSearch { flex-basis:100%; }
-  .chosen { display:grid; grid-template-columns:auto minmax(0,1fr); gap:0 16px; }
-  .chosen .textButton { grid-column:2; justify-self:start; }
+  .monthTitle { flex-wrap:nowrap; gap:8px; }
+  .monthTitle strong { font-size:36px; }
+  .monthTitle > div { gap:6px; }
+  .monthTitle button { width:44px; min-height:44px; }
   .keyChoices { column-gap:10px; }
-  .scheduler .keyChoices .cap { gap:8px; padding-inline:10px; }
+  .scheduler .keyChoices .tile { gap:8px; padding-inline:10px; }
   .scheduler form, .scheduler .moreDetails > fieldset { grid-template-columns:minmax(0,1fr); }
   .osRoot .scheduler form .primary { width:100%; }
   .scheduler form > *, .moreDetails > fieldset > * { grid-column:1/-1; }
 }
-
 @container (max-width:279px) { .moreDetails .keyChoices { grid-template-columns:minmax(0,1fr); } }
 
 @media (prefers-reduced-motion:no-preference) {
-  .cap { transition:transform .14s ease-out,box-shadow .14s ease-out; }
-  .monthDays { --slide:10px; animation:monthEnter .22s ease-out backwards; }
-  .monthDays[data-direction=previous] { --slide:-10px; }
-  .scheduler form, .zoneMenu { animation:bookingEnter .22s ease-out backwards; }
+  .tile { transition:background .14s ease-out; }
+  .monthDays { --slide:14px; animation:monthEnter .22s ease-out backwards; }
+  .monthDays[data-direction=previous] { --slide:-14px; }
+  .scheduler form, .after, .zoneMenu { animation:bookingEnter .22s ease-out backwards; }
+  .monthDays .key { animation:pressKey .3s cubic-bezier(.22,1,.36,1); }
   .chosen .key { animation:keyLand .45s cubic-bezier(.22,1,.36,1); }
   .chosen .key.dark path { stroke-dasharray:1; animation:drawTick .45s ease-out .25s backwards; }
 }

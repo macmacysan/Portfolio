@@ -3,6 +3,7 @@ import { overviewProjects, publishedProjects, projects, visible, reportingSlug, 
 import type { Project } from "./types";
 import { ReportingExample } from "./components";
 import { ProjectFigure } from "./Figures";
+import { Heading, Key } from "./HeroScene";
 function Artwork({ p }: { p: Project }) {
   return p.cover ? (
     <figure>
@@ -15,9 +16,9 @@ function Artwork({ p }: { p: Project }) {
 }
 type PreviewProps = {
   href: string; title: string; technologies: string[]; label?: string; summary?: string;
-  cover?: Project["cover"]; previewVideo?: string; action: string; compact?: boolean;
+  cover?: Project["cover"]; previewVideo?: string; action: string; compact?: boolean; category?: string; position?: number;
 };
-function PreviewCard({href,title,technologies,label,summary,cover,previewVideo,action,compact}: PreviewProps) {
+function PreviewCard({href,title,technologies,label,summary,cover,previewVideo,action,compact,category="",position=0}: PreviewProps) {
   const [hover, setHover] = useState(false);
   const [manual, setManual] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -33,12 +34,12 @@ function PreviewCard({href,title,technologies,label,summary,cover,previewVideo,a
     onKeyDown={e=>{if(e.key==="Escape")stop();}}>
     <a href={href} className={compact ? "project" : "workLink"}
       onFocus={e=>{if(e.currentTarget.matches(":focus-visible")) start();}} onBlur={stop}>
-      {cover && <div className="previewMedia">
+      {cover && <div className="shot"><div className="previewMedia">
         <img loading="lazy" src={cover.src} alt={cover.alt}/>
         {cover.label && <span className="coverLabel">{cover.label}</span>}
         {previewVideo && show && <video src={previewVideo} muted autoPlay playsInline loop aria-hidden="true"
           onPlaying={()=>setPlaying(true)} onError={stop} style={{opacity:playing?1:0}}/>}
-      </div>}
+      </div>{!compact && <Key cap={(["lime","white","dark"] as const)[position%3]} icon={category}/>}</div>}
       <div>{label && <small>{label}</small>}<Title>{title}</Title>
         {summary && <p>{summary}</p>}{!!technologies.length && <small>{technologies.join(" · ")}</small>}<span className="projectAction">{action} ↗</span>
       </div>
@@ -135,7 +136,7 @@ export function ProjectShowcase({ overview = false }: { overview?: boolean }) {
         </p>
       )}
       <div className={overview ? "workGrid" : "projectList"}>
-      {orderedMatches.map(p => <PreviewCard key={p.slug} {...p} compact={!overview}
+      {orderedMatches.map((p,i) => <PreviewCard key={p.slug} {...p} position={i} compact={!overview}
           href={(overview?"#/project/":"#project_library/")+p.slug} label={p.publication !== "published" ? "Preview · Unverified draft" : [p.status, p.category].filter(Boolean).join(" · ")}
           action="View case study" />)}
       </div>
@@ -161,7 +162,7 @@ export function ProjectCaseStudy({ project: p, library }: { project: Project; li
       <a href={library?"#project_library":"#work"}>← Close case study</a>
       {p.category && <p className="eyebrow">{p.category}</p>}
       {p.publication !== "published" && <p className="accent">Preview · Unverified draft</p>}
-      <h2>{p.title}</h2>
+      <Heading>{p.title}</Heading>
       {p.summary && <p className="intro">{p.summary}</p>}
       {p.slug === reportingSlug && p.stages ?
         <ReportingExample title="How a sale reaches the dashboard" stages={p.stages}/> : <>

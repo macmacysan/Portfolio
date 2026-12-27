@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Key } from "./HeroScene";
+import { profile } from "./content";
 import "./scheduler.css";
 
+// Live bookings go through /api/booking. Otherwise the visitor suggests a time and sends it as an email.
 export const live = import.meta.env.VITE_BOOKING_ENABLED === "true";
 const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 const dayKey = (d: Date) => [d.getFullYear(),d.getMonth()+1,d.getDate()].join("-");
@@ -68,13 +70,17 @@ function ZonePicker({zone,onChange}:{zone:string;onChange:(zone:string)=>void}) 
   </div>
 }
 
-function sampleSlots() {
-  const now = new Date();
+/** Weekday working hours in the visitor's zone. They are suggestions, not Mark's real availability. */
+function suggestedSlots(zone:string) {
+  const today = displayDate(new Date(),zone);
   const slots: Date[] = [];
   for (let i=1; i<=60; i++) {
-    for (const hour of [10,13,16]) {
-      const d = new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,hour);
-      if (d.getDay() !== 0 && d.getDay() !== 6) slots.push(d);
+    const day = new Date(today.getFullYear(),today.getMonth(),today.getDate()+i);
+    if (day.getDay()===0 || day.getDay()===6) continue;
+    for (const hour of [9,10,11,13,14,15,16]) {
+      const utc = Date.UTC(day.getFullYear(),day.getMonth(),day.getDate(),hour);
+      const shown = Date.parse(new Date(utc).toLocaleString("en-US",{timeZone:zone})+" UTC");
+      slots.push(new Date(2*utc-shown));
     }
   }
   return slots;
@@ -102,6 +108,7 @@ export function Scheduler({estimate}: {estimate:string}) {
   const [choice,setChoice] = useState<Date>();
   const [status,setStatus] = useState<"loading"|"ready"|"error"|"sending"|"failed"|"done">("loading");
   const [note,setNote] = useState("");
+  const [copied,setCopied] = useState(false);
   const [revision,refresh] = useState(0);
   const [details,setDetails] = useState(empty);
   const key = useRef("");
@@ -114,7 +121,7 @@ export function Scheduler({estimate}: {estimate:string}) {
       try {
         const data: Date[] = live
           ? (await request({action:"availability"},zone)).slots.map((value:string)=>new Date(value))
-          : sampleSlots();
+          : suggestedSlots(zone);
         if (!current) return;
         const available = data.filter(d=>d.getTime()>Date.now()).sort((a,b)=>+a-+b);
         setSlots(available.map(instant=>({instant,day:displayDate(instant,zone)})));
@@ -154,7 +161,7 @@ export function Scheduler({estimate}: {estimate:string}) {
   async function submit(event:React.FormEvent) {
     event.preventDefault();
     if (!choice || busy) return;
-    if (!live) { focusCalendar(); setStatus("done"); return; }
+    if (!live) { setCopied(false); setStatus("done"); focusCalendar(); location.href = mail; return; }
     setStatus("sending");
     try {
       key.current ||= crypto.randomUUID();
@@ -169,6 +176,20 @@ export function Scheduler({estimate}: {estimate:string}) {
       setStatus("done");
     } catch { setStatus("failed"); }
   }
+  const when = (d:Date,timeZone:string) => d.toLocaleString("en",{timeZone,weekday:"long",month:"long",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"});
+  const message = choice && !live ? [
+    "Hi, I'd like to request a free 30-minute discovery call.","",
+    "Time: "+when(choice,zone)+" ("+zone.replaceAll("_"," ")+")",
+    "Philippine time: "+when(choice,"Asia/Manila"),
+    "Meet on: "+details.meetingPlatform,
+    "Goal: "+details.interest,
+    ...(details.topic.trim() ? ["","A good result would look like:",details.topic.trim()] : []),
+    "",details.name.trim(),
+  ].join("\n") : "";
+  const mail = "mailto:"+profile?.email+"?subject="+encodeURIComponent("Discovery call request")+"&body="+encodeURIComponent(message.replaceAll("\n","\r\n"));
+  async function copy() {
+    try { await navigator.clipboard.writeText(message); setCopied(true); } catch { setCopied(false); }
+  }
   function dropdown(field:keyof typeof options,label:string) {
     return <label className={field==="interest"?"wide":undefined}>{label}
       <select value={details[field]} required={field==="interest"} disabled={busy}
@@ -178,45 +199,82 @@ export function Scheduler({estimate}: {estimate:string}) {
       </select>
     </label>;
   }
+  const picking = !choice && status==="ready" && slots.length>0;
   return <div className="scheduler">
-    <div className="sessionTitle">
-      <h3 ref={heading} tabIndex={-1}>Free discovery call</h3>
-      <span>30 min</span>
-    </div>
-    {!live && <p className="demoNote">Preview only · No appointments or emails are sent.</p>}
-    <div role="status" data-state={status}>{note}
-      {status==="loading" && "Checking availability…"}
-      {status==="error" && "Availability couldn’t be loaded."}
-      {status==="failed" && "Booking couldn’t be confirmed. Check your email before retrying."}
-      {status==="done" && (live ? "Your "+details.meetingPlatform+" call is confirmed." : "Preview complete. No appointment was booked.")}
-    </div>
-    {status==="error" ? <button className="cap" onClick={()=>refresh(n=>n+1)}>Retry</button> :
-      status==="loading" ? null : choice ? <>
+    <Key cap="white" icon="the bookings" className="schedulerKey"/>
+    <div className="booking" data-step={choice ? status==="done" ? "done" : "details" : "day"}>
+      <div className="session">
+        <h3 ref={heading} tabIndex={-1}>Free discovery call</h3>
+        <p>30 minutes on Zoom or Google Meet.{!live && " Suggest a time and I’ll confirm it by email."}</p>
+      </div>
+      <div role="status" data-state={status}>{note}
+        {status==="loading" && "Checking availability…"}
+        {status==="error" && "Availability couldn’t be loaded."}
+        {status==="failed" && "Booking couldn’t be confirmed. Check your email before retrying."}
+        {status==="done" && (live ? "Your "+details.meetingPlatform+" call is confirmed." : "One more step: send the email.")}
+        {status==="ready" && !choice && !slots.length && "No times available. Please check back later."}
+      </div>
+      {status==="error" && <button className="tile retry" onClick={()=>refresh(n=>n+1)}>Retry</button>}
+      {picking && <>
+        <div className="monthTitle">
+          <strong aria-live="polite"><span>{first.toLocaleDateString("en",{month:"long"})}</span> <span>{first.getFullYear()}</span></strong>
+          <div>
+            <button className="tile" aria-label="Previous month" disabled={month===months[0]} onClick={()=>changeMonth(months[months.indexOf(month)-1])}>{chevron("m15 5-7 7 7 7")}</button>
+            <button className="tile" aria-label="Next month" disabled={month===months.at(-1)} onClick={()=>changeMonth(months[months.indexOf(month)+1])}>{chevron("m9 5 7 7-7 7")}</button>
+          </div>
+        </div>
+        <div key={month} className="monthDays" data-direction={direction}>
+          {["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d=><span key={d}>{d}</span>)}
+          {Array.from({length:days},(_,i)=>{
+            const d=new Date(first.getFullYear(),first.getMonth(),i+1), chosen=date===dayKey(d);
+            return <button className="tile" key={i} style={i===0?{gridColumnStart:first.getDay()+1}:undefined}
+              disabled={!availableDays.has(dayKey(d))} aria-label={dayLabel(d)} aria-pressed={chosen}
+              onClick={()=>setDate(dayKey(d))}>{chosen ? <Key cap="lime" text={String(i+1)}/> : i+1}</button>
+          })}
+        </div>
+        <div className="slotList" aria-live="polite">
+          {times[0] && <strong>{dayLabel(displayDate(times[0],zone),"short")}</strong>}
+          <div>{times.map(t=><button className="tile" key={+t} onClick={()=>select(t)}>{timeLabel(t)}</button>)}</div>
+        </div>
+      </>}
+      {!choice && <ZonePicker zone={zone} onChange={z=>{setZone(z);setNote("")}}/>}
+      {choice && <>
         <div className="chosen">
-          {status==="done" ? <Key key="done" cap="dark" icon="done"/> :
+          {status==="done" ? <Key key="done" cap="dark" icon={live ? "done" : "mail"}/> :
             <Key key="date" cap="lime" text={String(displayDate(choice,zone).getDate())}/>}
-          <p><strong>{dayLabel(displayDate(choice,zone))}</strong>
-            <span>{timeLabel(choice,"shortOffset")}</span><span>{zone.replaceAll("_"," ")}</span></p>
+          <p><strong><span>{displayDate(choice,zone).toLocaleDateString("en",{weekday:"long"})}</span> <span>{timeLabel(choice)}</span></strong>
+            {displayDate(choice,zone).toLocaleDateString("en",{month:"long",day:"numeric",year:"numeric"})}<br/>{zone.replaceAll("_"," ")}</p>
           {status!=="done" && <button className="textButton" type="button" disabled={busy} onClick={()=>select()}>Change time</button>}
         </div>
-        {status==="done" ? <button className="cap" onClick={()=>{select();setDetails(empty);refresh(n=>n+1)}}>Back to calendar</button> :
+        {status==="done" ? <div className="after">
+          {!live && <>
+            <p>Your request is written in a new email. Press send there, and I’ll reply to confirm the time. Nothing is booked until then.</p>
+            <p>Didn’t open? Copy the request and send it to <a href={"mailto:"+profile?.email}>{profile?.email}</a>.</p>
+            <pre>{message}</pre>
+          </>}
+          <div>
+            {!live && <><a className="primary" href={mail}>Open the email again ↗</a>
+              <button className="tile" onClick={copy}><span aria-live="polite">{copied ? "Copied" : "Copy request"}</span></button></>}
+            <button className="textButton" onClick={()=>{select();setDetails(empty);refresh(n=>n+1)}}>Back to calendar</button>
+          </div>
+        </div> :
           <form onSubmit={submit}>
             {dropdown("interest","What would you like to change? *")}
-              <label>Your name *<input autoComplete="name" required maxLength={100} disabled={busy} value={details.name} onChange={e=>setDetails({...details,name:e.target.value})}/></label>
-              <label>Your email *<input autoComplete="email" type="email" required maxLength={254} disabled={busy} value={details.email} onChange={e=>setDetails({...details,email:e.target.value})}/></label>
+              <label className={live?undefined:"wide"}>Your name *<input autoComplete="name" required maxLength={100} disabled={busy} value={details.name} onChange={e=>setDetails({...details,name:e.target.value})}/></label>
+              {live && <label>Your email *<input autoComplete="email" type="email" required maxLength={254} disabled={busy} value={details.email} onChange={e=>setDetails({...details,email:e.target.value})}/></label>}
               <fieldset className="wide keyChoices">
                 <legend>Where should we meet? *</legend>
                 {["Zoom","Google Meet"].map(platform=>
-                  <label className="cap" key={platform}><input type="radio" name="meetingPlatform" value={platform}
+                  <label className="tile" key={platform}><input type="radio" name="meetingPlatform" value={platform}
                     required disabled={busy} checked={details.meetingPlatform===platform}
                     onChange={()=>setDetails({...details,meetingPlatform:platform})}/>{platform}</label>)}
               </fieldset>
-              <label className="wide">What would a good result look like?<textarea rows={2} maxLength={1200} disabled={busy} value={details.topic} onChange={e=>setDetails({...details,topic:e.target.value})}/></label>
+              <label className="wide">What would a good result look like?<textarea rows={2} maxLength={live?1200:500} disabled={busy} value={details.topic} onChange={e=>setDetails({...details,topic:e.target.value})}/></label>
               {estimate && <p>{estimate}</p>}
-            <details className="wide moreDetails"><summary>More project details (optional)</summary>
+            {live && <details className="wide moreDetails"><summary>More project details (optional)</summary>
               <fieldset disabled={busy}>
               <fieldset className="wide keyChoices"><legend>Which steps slow you down? (optional)</legend>
-                {tasks.map(task=><label className="cap" key={task}><input type="checkbox" checked={details.tasks.includes(task)}
+                {tasks.map(task=><label className="tile" key={task}><input type="checkbox" checked={details.tasks.includes(task)}
                   onChange={e=>setDetails({...details,tasks:e.target.checked?[...details.tasks,task]:details.tasks.filter(t=>t!==task)})}/>{task}</label>)}
               </fieldset>
               <label className="wide">How does it work today? (optional)
@@ -229,29 +287,10 @@ export function Scheduler({estimate}: {estimate:string}) {
               {dropdown("timeline","When do you need it?")}
               {dropdown("budget","Budget (USD)")}
               </fieldset>
-            </details>
-            <button className="primary" disabled={busy}>{busy?"Booking…":live?"Confirm booking":"Preview booking"}</button>
+            </details>}
+            <button className="primary" disabled={busy}>{busy?"Booking…":live?"Confirm booking":"Request this time ↗"}</button>
           </form>}
-      </> : slots.length===0 ? <p>No times available. Please check back later.</p> : <div className="pickDay">
-        <div><div className="calendarTop">
-          <strong aria-live="polite">{first.toLocaleDateString("en",{month:"long",year:"numeric"})}</strong>
-          <button aria-label="Previous month" disabled={month===months[0]} onClick={()=>changeMonth(months[months.indexOf(month)-1])}>{chevron("m15 5-7 7 7 7")}</button>
-          <button aria-label="Next month" disabled={month===months.at(-1)} onClick={()=>changeMonth(months[months.indexOf(month)+1])}>{chevron("m9 5 7 7-7 7")}</button>
-        </div>
-        <div key={month} className="monthDays" data-direction={direction}>
-          {["Su","Mo","Tu","We","Th","Fr","Sa"].map(d=><span key={d}>{d}</span>)}
-          {Array.from({length:days},(_,i)=>{
-            const d=new Date(first.getFullYear(),first.getMonth(),i+1);
-            return <button className={availableDays.has(dayKey(d))?"cap":undefined} key={i} style={i===0?{gridColumnStart:first.getDay()+1}:undefined}
-              disabled={!availableDays.has(dayKey(d))} aria-label={dayLabel(d)} aria-pressed={date===dayKey(d)}
-              onClick={()=>setDate(dayKey(d))}>{i+1}</button>
-          })}
-        </div></div>
-        <div className="slotList" aria-live="polite">
-          {times[0] && <strong>{dayLabel(displayDate(times[0],zone),"short")}</strong>}
-          {times.map(t=><button className="cap" key={+t} onClick={()=>select(t)}>{timeLabel(t)}</button>)}
-        </div>
-      </div>}
-    {!choice && <ZonePicker zone={zone} onChange={z=>{setZone(z);setNote("")}}/>}
+      </>}
+    </div>
   </div>
 }
