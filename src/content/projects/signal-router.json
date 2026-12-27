@@ -14,7 +14,8 @@
   ],
   "integrations": [],
   "cover": {
-    "src": "/previews/flow.svg",
-    "alt": "Illustrated workflow connecting three steps"
+    "src": "/previews/sample-workflow.webp",
+    "alt": "Sample workflow: a daily schedule reads sales and checks totals, then updates the report or asks a person to review",
+    "label": "Sample screen"
   }
 }

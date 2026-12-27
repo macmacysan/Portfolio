@@ -19,6 +19,7 @@ const url = str
   .optional();
 const link = z.strictObject({ label: required, url: required.refine(safeUrl) });
 const media = z.strictObject({ src: required.refine(safeUrl), alt: required });
+const cover = media.extend({ label: required.optional() });
 const links = z.array(link).default([]),
   images = z.array(media).default([]);
 export const profileSchema = z.strictObject({
@@ -47,7 +48,7 @@ export const projectSchema = z.strictObject({
   complexity: str.optional(),
   technologies: strings,
   integrations: strings,
-  cover: media.optional(),
+  cover: cover.optional(),
   previewVideo: url,
   screenshots: images,
   diagrams: images,
@@ -114,6 +115,7 @@ export const siteSchema = z.strictObject({
   brand: required,
   role: str,
   title: strings,
+  titleEndings: strings,
   intro: str,
   introPublication: publication,
   contact: str,

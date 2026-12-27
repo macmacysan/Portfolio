@@ -18,7 +18,7 @@
     "contact": true,
     "time": false,
     "faq": true,
-    "risk": true,
+    "risk": false,
     "principles": true
   },
   "navigation": [

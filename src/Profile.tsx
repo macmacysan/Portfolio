@@ -11,13 +11,6 @@ export function ProfessionalProfile() {
     ].filter((l) => l.url);
   return (
     <div className="profile">
-      {!visible("hero") && p.image && (
-        <img
-          loading="lazy"
-          src={p.image}
-          alt={p.fullName || "Profile portrait"}
-        />
-      )}
       <div>
       {p.fullName && <h3>{p.fullName}</h3>}
       {p.professionalTitle && <strong>{p.professionalTitle}</strong>}

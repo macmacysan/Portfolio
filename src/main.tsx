@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { site } from "./content";
 import { PersonalOS } from "./PersonalOS";
 import "./style.css";
+import "./motion.css";
 
 function App() {
   const [hash, setHash] = useState(location.hash);

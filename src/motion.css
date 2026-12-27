@@ -1,0 +1,117 @@
+/* Scroll motion. Every movement is tied to the scroll position, so it plays forwards and backwards with the wheel.
+   Browsers without scroll timelines, reduced motion and print all get the finished layout. */
+@media screen and (prefers-reduced-motion:no-preference) {
+ @supports (animation-timeline:view()) and (animation-range:exit) {
+
+  /* Leaving: a chapter recedes under the next one. The last chapter, an open case and a focused chapter stay put. */
+  #hero > * {--exit:coverExit}
+  #hero > :is(:last-child,#case,:has(:focus-visible)) {--exit:none}
+  #hero > * > :not(#work,#tools), .workCover > #work > * {
+    animation:var(--exit) linear;
+    animation-timeline:--chapter;
+    animation-range:exit;
+  }
+
+  /* Hero: headline lines slide apart, the slab turns and the keys lift away. */
+  .scene h1 > span {animation:lineDrift linear;animation-timeline:--chapter;animation-range:exit;--drift:-7vw}
+  .scene h1 > span:nth-child(even) {--drift:7vw}
+  .heroSlab {animation:slabTurn linear;animation-timeline:--chapter;animation-range:exit}
+  .heroFigure .white {animation:keyLift linear;animation-timeline:--chapter;animation-range:exit;--lift:35% -150%;--spin:46deg}
+  .heroFigure .dark {
+    animation:pressKey .62s cubic-bezier(.22,1,.36,1) .5s, keyLift linear;
+    animation-timeline:auto, --chapter;
+    animation-range:normal, exit;
+    --lift:-90% -110%;--spin:-54deg;
+  }
+
+  /* Arriving: headings rise. They also leave with their chapter, so both timelines share the element. */
+  #hero .chapter > h2, #work > .row, #lab > * {
+    animation:var(--exit) linear, rise linear backwards;
+    animation-timeline:--chapter, view();
+    animation-range:exit, entry 0% entry 220px;
+  }
+  .steps > div, .profile > div > *, .decisions h3, .decisions dl > div, .study > * {
+    animation:rise linear backwards;
+    animation-timeline:view();
+    animation-range:entry 0% entry 150px;
+    --rise:32px;
+  }
+  .toolLogos li {animation:rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 100%;--rise:24px}
+  .socialLinks a {animation:rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 100%;--rise:14px}
+
+  /* Projects: each screen opens like a window while its picture settles. */
+  .workItem, .libraryItem {view-timeline:--card block}
+  .workItem .previewMedia {animation:openScreen linear backwards;animation-timeline:--card;animation-range:entry 0% entry min(340px,38svh)}
+  .workItem .previewMedia img {animation:settle linear backwards;animation-timeline:--card;animation-range:entry 0% entry min(420px,44svh)}
+  .workItem .workLink > div:last-child {animation:rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 220px}
+  .libraryItem .previewMedia {animation:openScreen linear backwards;animation-timeline:--card;animation-range:entry 0% entry 180px}
+  .libraryItem .project > div:last-child {animation:slideIn linear backwards;animation-timeline:--card;animation-range:entry 0% entry 180px;--from:48px}
+
+  /* Services: the key rolls in and the words meet it. */
+  .services li {view-timeline:--service block}
+  .services .key {animation:rollIn linear backwards;animation-timeline:--service;animation-range:entry 0% entry 260px}
+  .services li > :is(h3,p) {animation:slideIn linear backwards;animation-timeline:--service;animation-range:entry 30px entry 260px;--from:72px}
+  .services li > p {animation-range:entry 70px entry 300px}
+
+  /* Process: the route draws itself from step to step. */
+  .process ol {view-timeline:--route block}
+  .process li {--at:calc(10% + var(--step)*8%)}
+  .process .stop {
+    animation:stamp linear backwards;animation-timeline:--route;
+    animation-range:cover var(--at) cover calc(var(--at) + 5%);
+  }
+  .process li > :is(h3,p) {
+    animation:rise linear backwards;animation-timeline:--route;--rise:28px;
+    animation-range:cover calc(var(--at) + 1%) cover calc(var(--at) + 9%);
+  }
+  .process li:not(:last-child)::after {
+    animation:drawRoute linear backwards;animation-timeline:--route;
+    animation-range:cover calc(var(--at) + 3%) cover calc(var(--at) + 10%);
+  }
+
+  /* About: the portrait opens beside the biography. */
+  .aboutMe > img {animation:openPortrait linear backwards;animation-timeline:view();animation-range:entry 0% entry min(420px,44svh)}
+  .aboutMe > div > h2 {animation:rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 220px}
+
+  /* FAQ: the two columns slide in from their own side. */
+  .faq details {animation:slideIn linear backwards;animation-timeline:view();animation-range:entry 0% entry 200px;--from:-64px}
+  .faq .topics > :last-child details {--from:64px}
+
+  /* Contact: the invitation rises and the calendar slides up behind it. */
+  #contact > div:first-child > * {animation:rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 180px}
+  #contact > .scheduler {animation:panelUp linear backwards;animation-timeline:view();animation-range:entry 0% entry min(320px,38svh)}
+
+  @media(max-width:900px) {
+    .process li {view-timeline:--stop block}
+    .process .stop {animation-timeline:--stop;animation-range:entry 0% entry 130px}
+    .process li > :is(h3,p) {animation-timeline:--stop;animation-range:entry 20px entry 170px}
+    .process li:not(:last-child)::after {animation-name:drawDown;animation-timeline:--stop;animation-range:entry 90px entry 330px}
+    .faq .topics details {--from:-32px}
+    .faq .topics > :last-child details {--from:32px}
+    .services li > :is(h3,p) {--from:36px}
+  }
+
+  /* Anything reached by keyboard is shown at once, wherever it sits on screen. */
+  #hero > :not(.lead):has(:focus-visible) :not(.scheduler *),
+  :is(.libraryItem,.study,.socialLinks):has(:focus-visible) * {animation-name:none!important}
+ }
+}
+
+@keyframes coverExit {to {transform:translateY(42svh) scale(.9);opacity:.25}}
+@keyframes lineDrift {to {translate:var(--drift)}}
+@keyframes slabTurn {to {rotate:-16deg;scale:1.06}}
+@keyframes keyLift {to {translate:var(--lift);rotate:var(--spin)}}
+@keyframes rise {from {opacity:0;translate:0 var(--rise,56px)}}
+@keyframes slideIn {from {opacity:0;translate:var(--from)}}
+@keyframes openScreen {from {opacity:.2;clip-path:inset(22% 16% round 20px)} to {opacity:1;clip-path:inset(0 round 8px)}}
+@keyframes settle {from {scale:1.28}}
+@keyframes rollIn {from {opacity:0;translate:-70% 0;rotate:-110deg;scale:.7}}
+@keyframes stamp {from {opacity:0;scale:.4}}
+@keyframes drawRoute {
+  from {clip-path:inset(0 100% calc(100% - 20px) 0)}
+  70% {clip-path:inset(0 0 calc(100% - 20px) 0)}
+  to {clip-path:inset(0)}
+}
+@keyframes drawDown {from {clip-path:inset(0 0 100% 0)} to {clip-path:inset(0)}}
+@keyframes openPortrait {from {opacity:.2;clip-path:inset(24% 20% round 40px)} to {opacity:1;clip-path:inset(0 round 12px)}}
+@keyframes panelUp {from {opacity:0;translate:0 120px;scale:.94}}

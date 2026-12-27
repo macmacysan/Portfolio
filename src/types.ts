@@ -4,6 +4,7 @@ import type {
   projectSchema,
   skillSchema,
   demoSchema,
+  siteSchema,
 } from "../content/schema.mjs";
 import type siteData from "./content/site.json";
 export interface Profile extends z.infer<typeof profileSchema> {}
@@ -16,7 +17,8 @@ export type Demo = z.infer<typeof demoSchema>;
 type Lists = typeof siteData.lists;
 export interface PortfolioContent {
   preview: boolean;
-  site: Omit<typeof siteData, "lists"> & {
+  site: Omit<z.infer<typeof siteSchema>, "lists" | "sections"> & {
+    sections: typeof siteData.sections;
     lists: {
       [K in keyof Lists]: K extends "resources"
         ? { label: string; file: string }[]

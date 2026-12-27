@@ -15,11 +15,18 @@ import {
   profileSchema,
   skillSchema,
   demoSchema,
+  siteSchema,
 } from "./content/schema.mjs";
 const json = (file) => JSON.parse(readFileSync(file, "utf8"));
 test("current authoring files pass validation in both modes", () => {
   readContent(false);
   readContent(true);
+});
+test("hero endings are optional, nonblank and preserved in publication order", () => {
+  const { titleEndings, ...site } = json("src/content/site.json");
+  assert.deepEqual(siteSchema.parse(site).titleEndings, []);
+  assert.throws(() => siteSchema.parse({ ...site, titleEndings: [" "] }));
+  assert.deepEqual(readContent(true).site.titleEndings, titleEndings ?? []);
 });
 test("reusable examples match the content schemas", () => {
   profileSchema.parse(json("examples/profile.json"));

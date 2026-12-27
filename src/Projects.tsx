@@ -5,7 +5,10 @@ import { ReportingExample } from "./components";
 import { ProjectFigure } from "./Figures";
 function Artwork({ p }: { p: Project }) {
   return p.cover ? (
-    <img src={p.cover.src} alt={p.cover.alt} loading="lazy" />
+    <figure>
+      <img src={p.cover.src} alt={p.cover.alt} loading="lazy" />
+      {p.cover.label && <figcaption>{p.cover.label}</figcaption>}
+    </figure>
   ) : p.figure ? (
     <ProjectFigure kind={p.figure} />
   ) : null;
@@ -19,6 +22,7 @@ function PreviewCard({href,title,technologies,label,summary,cover,previewVideo,a
   const [manual, setManual] = useState(false);
   const [playing, setPlaying] = useState(false);
   const show = manual || hover;
+  const Title = compact ? "h2" : "h3";
   function start() {
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setHover(true);
   }
@@ -31,10 +35,11 @@ function PreviewCard({href,title,technologies,label,summary,cover,previewVideo,a
       onFocus={e=>{if(e.currentTarget.matches(":focus-visible")) start();}} onBlur={stop}>
       {cover && <div className="previewMedia">
         <img loading="lazy" src={cover.src} alt={cover.alt}/>
+        {cover.label && <span className="coverLabel">{cover.label}</span>}
         {previewVideo && show && <video src={previewVideo} muted autoPlay playsInline loop aria-hidden="true"
           onPlaying={()=>setPlaying(true)} onError={stop} style={{opacity:playing?1:0}}/>}
       </div>}
-      <div>{label && <small>{label}</small>}<h3>{title}</h3>
+      <div>{label && <small>{label}</small>}<Title>{title}</Title>
         {summary && <p>{summary}</p>}{!!technologies.length && <small>{technologies.join(" · ")}</small>}<span className="projectAction">{action} ↗</span>
       </div>
     </a>

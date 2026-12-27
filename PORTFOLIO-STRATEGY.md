@@ -34,7 +34,7 @@ Every major section should help clients recognize their problem, assess Mark’s
 
 ## Homepage sequence
 
-Lead with Mark and an illustrative n8n workflow. Keep the interactive five-store diagram inside its delivered case study. Show up to three featured published cases, then services, the interactive Lab, delivery and risk questions, biography, FAQ and discovery invitation. Keep the toolkit, inline case studies and discovery calendar on the homepage. Only All projects opens a separate view. After time selection, collect required booking details in one form with optional questions collapsed.
+Lead with Mark and an illustrative n8n workflow. Keep the interactive five-store diagram inside its delivered case study. Show up to three featured published cases, then services, the interactive Lab, delivery steps, biography with decision principles, FAQ and discovery invitation. The FAQ answers the risk questions, so the separate `risk` section is switched off. Keep the toolkit, inline case studies and discovery calendar on the homepage. Only All projects opens a separate view. After time selection, collect required booking details in one form with optional questions collapsed.
 
 ## Historical copy explorations
 
@@ -97,13 +97,13 @@ The working collection has 15 projects, including 12 pending review. The product
 
 The [older design brief](DESIGN.md) describes a previous visual direction. Photography informs the composition. Use a fixed MV lens, fine viewfinder corners and leading lines for three five-second examples (booking, email and sales). Keep the left-aligned message dominant. Use Space Grotesk headings, Manrope body text, deep plum and orchid with sparse amber details in dark mode, lavender white, deep orchid and burnt amber in light mode, and keep the portrait in About. Preserve keyboard access, theme controls and responsive behavior. Check the first screen at 1362 × 633 so both actions and the demo remain visible. On phones, prioritize readable text and natural scrolling.
 
-### [Jose Adrian Buctuanon](https://www.joseadrianbuctuanon.dev/) — 26 December 2026
+### [Jose Adrian Buctuanon](https://www.joseadrianbuctuanon.dev/) — 27 December 2026
 
-- **Source** — Homepage text and markup. Visual rendering and interactions were unavailable.
-- **Audience and promise** — Jose introduces himself to product teams as a full-stack engineer who started in graphic design. His greeting invites visitors to interact with his portrait.
+- **Source** — Revisited the live homepage at 1362 × 720 and 390 × 844 after the text review on 26 December.
+- **Audience and promise** — Jose introduces himself to product teams as a full-stack engineer who started in graphic design. His headline keeps a steady opening and changes the final role. An illustrated character shares the desktop hero. On mobile the headline and actions come first.
 - **Evidence and next step** — He cites shipped products and teams, then offers selected work and a project or role inquiry.
-- **Lesson for Mark** — Keep the general automation offer. Add a personal question about where staff enter the same information twice. Connect it to the five-store checkout and reporting case to show how Mark thinks about systems.
-- **Decision** — Proposed. Test the question against the current introduction without adding more hero controls.
+- **Lesson for Mark** — Let business owners recognize tasks in the changing line. Keep Mark’s portrait and show how a single offer covers follow-ups, bookings and reports. The five-store case supports reporting. Booking and follow-up examples describe services.
+- **Decision** — Adopted on 27 December 2026. “You run the business. I automate…” cycles through follow-ups, bookings, reports, paperwork and busywork in sync with Mark’s showreel. Later that day the boxed showreel was replaced by a scene that overlaps Mark’s portrait, the headline and 3D keys, because the separate square looked generic. Earlier captures: [desktop](.impeccable/hero-review/rotating-desktop.png) and [phone](.impeccable/hero-review/rotating-mobile.png). Test whether a visitor who sees just one example understands the broader offer.
 
 ### Future portfolio reference template
 

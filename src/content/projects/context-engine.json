@@ -15,8 +15,9 @@
   ],
   "integrations": [],
   "cover": {
-    "src": "/previews/report.svg",
-    "alt": "Illustrated sales dashboard with sample figures"
+    "src": "/previews/sample-dashboard.webp",
+    "alt": "Sample dashboard comparing sales from five branches, with recent sales listed below",
+    "label": "Sample screen"
   },
   "stages": [
     [

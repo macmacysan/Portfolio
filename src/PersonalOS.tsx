@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { profile, site, visible, projects, accessibleProject, demos, preview } from "./content";
 import { ProjectShowcase, ProjectCaseStudy } from "./Projects";
 import { ProfessionalProfile, ToolStrip } from "./Profile";
@@ -7,7 +7,7 @@ import { AgentDemo } from "./Lab";
 
 import { moveWorkflow } from "./WorkflowIllustration";
 import { KeyFlow } from "./KeyFlow";
-import { HeroReel } from "./HeroReel";
+import { EndingsToggle, HeroFigure, Key, useEndings } from "./HeroScene";
 
 const work = visible("featured_projects") || visible("project_library");
 const about = visible("about_me") || visible("principles") || visible("experience") || visible("education") || visible("resources") || visible("certifications");
@@ -19,16 +19,55 @@ const panels = [
 ] as const;
 const simulations = demos.filter(d=>d.kind==="simulation");
 const inquiry = simulations.find(d=>d.scenarios && d.publication==="published");
-function Topics({section}:{section:"services"|"methodology"|"risk"|"faq"|"principles"|"experience"|"education"|"certifications"}){
+function Topics({section}:{section:"risk"|"principles"|"experience"|"education"|"certifications"}){
   if(!visible(section)) return null;
-  const expandable = section==="faq";
   return <section className="chapter" id={section} tabIndex={-1}>
     <h2>{site.sections[section]}</h2>
-    <div className={expandable?"topics":"steps"}>
-      {site.lists[section].map(({heading,text},i)=>expandable ?
-        <details key={i}><summary>{heading}</summary><p>{text}</p>
-        </details> :
-        <div key={i}><span className="caption">0{i+1}</span><div><h3>{heading}</h3><p>{text}</p></div></div>)}
+    <div className="steps">
+      {site.lists[section].map(({heading,text},i)=>
+        <div key={i}><div>{heading && <h3>{heading}</h3>}<p>{text}</p></div></div>)}
+    </div>
+  </section>
+}
+function Services(){
+  if(!visible("services")) return null;
+  return <section className="chapter services" id="services" tabIndex={-1}>
+    <h2>{site.sections.services}</h2>
+    <ul>{site.lists.services.map(({heading="",text},i)=><li key={i}>
+      <Key cap={(["white","dark","lime"] as const)[i%3]} icon={heading}/>
+      <h3>{heading}</h3><p>{text}</p>
+    </li>)}</ul>
+  </section>
+}
+function Process(){
+  if(!visible("methodology")) return null;
+  return <section className="chapter process" id="methodology" tabIndex={-1}>
+    <h2>{site.sections.methodology}</h2>
+    <ol>{site.lists.methodology.map(({heading,text},i)=><li key={i} style={{"--step":i} as CSSProperties}>
+      <span className="stop" aria-hidden="true">{i+1}</span><h3>{heading}</h3><p>{text}</p>
+    </li>)}</ol>
+  </section>
+}
+function Faq(){
+  if(!visible("faq")) return null;
+  const items = site.lists.faq, half = Math.ceil(items.length/2);
+  return <section className="chapter faq" id="faq" tabIndex={-1}>
+    <h2>{site.sections.faq}</h2>
+    <div className="topics">{[items.slice(0,half),items.slice(half)].map((column,c)=><div key={c}>
+      {column.map(({heading,text},i)=><details key={i}><summary>{heading}</summary><p>{text}</p></details>)}
+    </div>)}</div>
+  </section>
+}
+function About(){
+  return <section className="chapter aboutMe">
+    {profile?.image && <img src={profile.image} loading="lazy" width="1086" height="1086" alt={"Portrait of "+(profile.fullName || site.brand)}/>}
+    <div>
+      <h2>A little about me</h2>
+      <ProfessionalProfile/>
+      {visible("principles") && <div className="decisions" id="principles" tabIndex={-1}>
+        <h3>{site.sections.principles}</h3>
+        <dl>{site.lists.principles.map(({heading,text},i)=><div key={i}><dt>{heading}</dt><dd>{text}</dd></div>)}</dl>
+      </div>}
     </div>
   </section>
 }
@@ -53,27 +92,43 @@ function Monogram() {
         </svg>
 }
 
-function Overview({hash,estimate}:{hash:string;estimate:string}){
-  const showReel = profile?.image === "/images/mark-joseph-verdadero.jpg";
-  const demo = simulations.find(d=>hash==="#demo/"+encodeURIComponent(d.name)) ?? inquiry ?? simulations[0];
-  const caseOpen = hash.startsWith("#/project/");
-  return <>
-    {visible("hero") && <section className="lead" onPointerMove={showReel ? undefined : moveWorkflow} onPointerLeave={showReel ? undefined : moveWorkflow}>
-      {showReel ? <HeroReel/> : <div className="leadPortrait">
+const displayName = site.brand.replace(" Joseph ", " ");
+const headline = site.titleEndings.length
+  ? site.title.join(" ") + " " + new Intl.ListFormat("en").format(site.titleEndings) + "."
+  : undefined;
+
+function Lead(){
+  const {hero, index: ending, playing, toggle} = useEndings(site.titleEndings.length);
+  const scene = profile?.image === "/images/mark-joseph-verdadero.jpg";
+  return <section ref={hero} className={scene ? "lead scene" : "lead"} onPointerMove={scene ? undefined : moveWorkflow} onPointerLeave={scene ? undefined : moveWorkflow}>
+      <div className="leadCopy">
+        <div className="leadIdentity"><strong>{displayName}</strong> {site.role}</div>
+        <h1 aria-label={headline}>
+          {site.title.map(line => <span key={line}>{line} </span>)}
+          {headline && <span className="leadEnding" aria-hidden="true">
+            {site.titleEndings.map((text, i) => <span key={text} className={i === ending ? "active" : undefined}>{text}.{scene && <Key cap="lime" icon={text}/>}</span>)}
+          </span>}
+        </h1>
+        {site.intro && <p>{site.intro}</p>}
+        <div className="leadActions">
+          {visible("contact") && <a href="#contact">Let’s talk ↗</a>}
+          {work && <a href={workLink}>Explore my work ↓</a>}
+        </div>
+      </div>
+      {site.titleEndings.length > 1 && <EndingsToggle playing={playing} onClick={toggle}/>}
+      {scene ? <HeroFigure name={site.brand} index={ending}/> : <div className="leadPortrait">
         <Monogram/>
         {profile?.image && <img src={profile.image} fetchPriority="high" alt={profile.fullName || site.brand}/>}
         <KeyFlow/>
       </div>}
-      <div className="leadCopy">
-        <div className="caption">{site.role}</div>
-        <h1>{site.title.map(line => <span key={line}>{line} </span>)}</h1>
-        <p>{site.intro}</p>
-        <div className="leadActions">
-          {work && <a className="workIndex" href={workLink}>Explore my work ↓</a>}
-          {visible("contact") && <a className="callLink" href="#contact">Book a call ↗</a>}
-        </div>
-      </div>
-    </section>}
+    </section>
+}
+
+function Overview({hash,estimate}:{hash:string;estimate:string}){
+  const demo = simulations.find(d=>hash==="#demo/"+encodeURIComponent(d.name)) ?? inquiry ?? simulations[0];
+  const caseOpen = hash.startsWith("#/project/");
+  return <>
+    {visible("hero") && <Lead/>}
     {(visible("technical_stack") || visible("featured_projects")) && <div className="workCover">
       {visible("technical_stack") && <ToolStrip/>}
       {visible("featured_projects") && <section id="work" tabIndex={-1} className="chapter selected">
@@ -83,7 +138,7 @@ function Overview({hash,estimate}:{hash:string;estimate:string}){
       </section>}
     </div>}
     {caseOpen && <CaseDetails slug={hash.slice(10)}/> }
-    <Topics section="services"/>
+    <Services/>
     {visible("automation_lab") && demo && <section id="lab" tabIndex={-1} className="chapter">
       <div>
         <h2>{site.sections.automation_lab}</h2>
@@ -93,15 +148,15 @@ function Overview({hash,estimate}:{hash:string;estimate:string}){
       </div>
       <AgentDemo key={demo.name} demo={demo}/>
     </section>}
-    <Topics section="methodology"/>
+    <Process/>
     <Topics section="risk"/>
     {about && <div id="about_me" tabIndex={-1}>
-      {visible("about_me") && <section className="chapter"><h2>A little about me</h2><ProfessionalProfile/></section>}
-      <Topics section="experience"/><Topics section="principles"/>
+      {visible("about_me") ? <About/> : <Topics section="principles"/>}
+      <Topics section="experience"/>
       <Topics section="education"/><Topics section="certifications"/>
       {visible("resources") && site.lists.resources.map(r=><a key={r.file} href={r.file} download>{r.label} ↓</a>)}
     </div>}
-    <Topics section="faq"/>
+    <Faq/>
     {visible("contact") && <section id="contact" className="chapter" tabIndex={-1}>
       <div><Invitation/>
         {!live && !preview && profile?.email && <p>Email me to arrange a call. Online booking is currently unavailable.</p>}
@@ -117,7 +172,6 @@ export function PersonalOS({hash,estimate}:{hash:string;estimate:string}){
     hash.startsWith("#demo/") || hash==="#/demos" || hash==="#automation_lab" ? "lab" :
     hash==="#featured_projects" ? "work" : hash==="#/tools" ? "tools" :
     hash==="#discovery" ? "contact" : hash.slice(1) || "hero";
-  const [theme,setTheme]=useState(document.documentElement.dataset.theme || "system");
   useEffect(()=>{
     if(!hash) { window.scrollTo(0,0); return; }
     const section = document.getElementById(target) ?? document.getElementById("main");
@@ -129,7 +183,6 @@ export function PersonalOS({hash,estimate}:{hash:string;estimate:string}){
     <header className="osBar">
       <a className="osIdentity" href="#hero" aria-label={site.brand + " home"}>
         <Monogram/>
-        <span>{site.brand.replace(" Joseph ", " ")}</span>
       </a>
       <nav className="topNav" aria-label="Portfolio">
         {panels.map(([label,url,enabled])=>enabled &&
@@ -137,15 +190,7 @@ export function PersonalOS({hash,estimate}:{hash:string;estimate:string}){
       </nav>
       <div className="osBarActions">
         {profile?.availability && <span className="availability">{profile.availability}</span>}
-        <label className="osTheme" title="Color theme"><span aria-hidden="true">◐</span>
-          <select aria-label="Color theme" value={theme} onChange={e=>{
-            const value=e.target.value;
-            setTheme(value);
-            document.documentElement.dataset.theme=value;
-            try{localStorage.setItem("portfolio-theme",value)}catch{}
-          }}><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
-        </label>
-        {visible("contact") && <a className="osContact" href="#contact" aria-current={target==="contact"?"location":undefined}>{live?"Book a call":"Let’s talk"} ↗</a>}
+        {visible("contact") && <a className="osContact" href="#contact" aria-current={target==="contact"?"location":undefined}>{live?"Book a call":"Contact"}</a>}
       </div>
     </header>
     <div className="osFrame">

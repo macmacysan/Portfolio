@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="screen.css"><style>
+body{background:#f4f3ee;color:#1b1d1a;display:grid;grid-template-columns:92px 1fr}
+aside{background:#1f2a24;color:#9db0a4;display:flex;flex-direction:column;align-items:center;gap:20px;padding-top:28px}
+aside b{width:44px;height:44px;border-radius:11px;background:#e9efe9;color:#1f2a24;display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+aside i{width:52px;height:52px;border-radius:12px;display:grid;place-items:center}aside .on{background:#34453b;color:#fff}
+main{padding:26px 32px 0;display:grid;grid-template-rows:auto auto 1fr;gap:17px}
+header{display:flex;align-items:center;justify-content:space-between}h1{font-size:30px;font-weight:650;letter-spacing:-.03em}
+.date{border:1.5px solid #cfcec5;background:#fff;border-radius:9px;padding:9px 15px;display:flex;gap:10px;align-items:center}
+.top{display:grid;grid-template-columns:250px 1fr;gap:28px}
+.total small{color:#62685f;font-size:18px}.total strong{display:block;font-size:48px;font-weight:680;letter-spacing:-.045em;line-height:1.15}
+.total p{margin-top:14px;font-size:18px;color:#62685f;display:flex;gap:8px;align-items:center}.total p svg{color:#28704a}
+.bars{display:grid;gap:9px}.bars div{display:grid;grid-template-columns:86px 1fr 84px;gap:12px;align-items:center;font-size:18px}
+.bars span{height:22px;border-radius:4px;background:#8fb09c}.bars .hi span{background:#28704a}.bars b{text-align:right;font-weight:600}.hi{font-weight:650}
+table{width:100%;align-self:start;border-collapse:collapse;background:#fff;border:1.5px solid #dddcd3}
+th{font-weight:550;color:#62685f;text-align:left;font-size:17px}th,td{padding:11px 16px;border-bottom:1.5px solid #e8e7df}td{font-size:19px}
+:is(th,td):last-child{text-align:right}tr.new td{background:#eaf3ed;font-weight:600}
+</style><aside><b>S</b><i class="on"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg></i><i><svg width="26" height="26" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></i><i><svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-6h4v6"/></svg></i></aside>
+<main><header><h1>Sales today</h1><div class="date"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>All branches</div></header>
+<section class="top"><div class="total"><small>Five branches</small><strong>₱188,700</strong><p><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg>5 of 5 reported</p></div>
+<div class="bars"><div>Branch 1<span style="width:87%"></span><b>42,300</b></div><div>Branch 2<span style="width:65.5%"></span><b>31,850</b></div><div class="hi">Branch 3<span style="width:100%"></span><b>48,600</b></div><div>Branch 4<span style="width:74.5%"></span><b>36,200</b></div><div>Branch 5<span style="width:61.2%"></span><b>29,750</b></div></div></section>
+<table><tr><th>Time<th>Branch<th>Items<th>Payment<th>Total</tr><tr class="new"><td>10:42<td>Branch 3<td>7 items<td>Cash<td>₱7,750</tr><tr><td>10:38<td>Branch 1<td>1 item<td>Installment<td>₱12,400</tr><tr><td>10:31<td>Branch 4<td>2 items<td>Cash<td>₱3,150</tr></table></main>

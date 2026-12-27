@@ -14,7 +14,8 @@
   ],
   "integrations": [],
   "cover": {
-    "src": "/previews/mobile.svg",
-    "alt": "Illustrated checkout on a phone"
+    "src": "/previews/sample-pos.webp",
+    "alt": "Sample phone screens: choosing furniture items, then a checkout totaling ₱7,750",
+    "label": "Sample screen"
   }
 }

@@ -18,7 +18,8 @@
   ],
   "cover": {
     "src": "/previews/report.svg",
-    "alt": "Illustrated sales dashboard with sample figures"
+    "alt": "Illustrated sales dashboard with sample figures",
+    "label": "Sample screen"
   },
   "screenshots": [
     {

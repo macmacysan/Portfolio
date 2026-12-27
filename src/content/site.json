@@ -1,12 +1,19 @@
 {
   "brand": "Mark Joseph Verdadero",
-  "role": "AI Automation / Systems Development",
+  "role": "AI Automation & Custom Software",
   "title": [
-    "Your tools,",
-    "working",
-    "together."
+    "You run",
+    "the business.",
+    "I automate"
   ],
-  "intro": "I'm Mark. I build custom software and automations that keep your team from doing the same work twice.",
+  "titleEndings": [
+    "the follow-ups",
+    "the bookings",
+    "the reports",
+    "the paperwork",
+    "the busywork"
+  ],
+  "intro": "I connect the tools you already use and build custom software where they fall short.",
   "contact": "Tell me where your team gets stuck. In 30 minutes, we can sketch out what to build, what to connect and what to leave alone.",
   "sections": {
     "services": "What I can help you with",
@@ -25,7 +32,7 @@
     "resources": "Resources",
     "testimonials": "Testimonials",
     "articles": "Articles",
-    "contact": "What would you like to build?",
+    "contact": "Which task would you like to automate?",
     "risk": "What happens after launch?",
     "principles": "How I make decisions"
   },
@@ -136,7 +143,7 @@
       {
         "publication": "published",
         "heading": "What support is available after launch?",
-        "text": "I document how the system works and walk your team through it. We can agree on maintenance, troubleshooting and future updates before the project begins."
+        "text": "I document how the system works and walk your team through it. Before launch, we clarify who controls the accounts. We can agree on maintenance, troubleshooting and future updates before the project begins."
       },
       {
         "publication": "published",
