@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 160" preserveAspectRatio="none" fill="none" stroke="black">
+  <defs>
+    <path id="wave" vector-effect="non-scaling-stroke" d="M-30 155C180 155 208 10 416 10S714 155 910 155 1150 44 1250 44 1380 100 1470 90"/>
+    <g id="bundle">
+      <use href="#wave"/>
+      <use href="#wave" transform="translate(0 5) scale(1 .965)"/>
+      <use href="#wave" transform="translate(0 10) scale(1 .93)"/>
+      <use href="#wave" transform="translate(0 15) scale(1 .895)"/>
+      <use href="#wave" transform="translate(0 20) scale(1 .86)"/>
+    </g>
+  </defs>
+  <use href="#bundle"/>
+  <use href="#bundle" transform="translate(0 25) scale(1 .825)"/>
+  <use href="#bundle" transform="translate(0 46) scale(1 .68)"/>
+  <use href="#bundle" transform="translate(0 63) scale(1 .56)"/>
+  <use href="#bundle" transform="translate(0 77) scale(1 .46)"/>
+</svg>

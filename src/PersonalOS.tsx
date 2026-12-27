@@ -7,6 +7,7 @@ import { AgentDemo } from "./Lab";
 
 import { moveWorkflow } from "./WorkflowIllustration";
 import { KeyFlow } from "./KeyFlow";
+import { HeroReel } from "./HeroReel";
 
 const work = visible("featured_projects") || visible("project_library");
 const about = visible("about_me") || visible("principles") || visible("experience") || visible("education") || visible("resources") || visible("certifications");
@@ -53,15 +54,16 @@ function Monogram() {
 }
 
 function Overview({hash,estimate}:{hash:string;estimate:string}){
+  const showReel = profile?.image === "/images/mark-joseph-verdadero.jpg";
   const demo = simulations.find(d=>hash==="#demo/"+encodeURIComponent(d.name)) ?? inquiry ?? simulations[0];
   const caseOpen = hash.startsWith("#/project/");
   return <>
-    {visible("hero") && <section className="lead" onPointerMove={moveWorkflow} onPointerLeave={moveWorkflow}>
-      <div className="leadPortrait">
+    {visible("hero") && <section className="lead" onPointerMove={showReel ? undefined : moveWorkflow} onPointerLeave={showReel ? undefined : moveWorkflow}>
+      {showReel ? <HeroReel/> : <div className="leadPortrait">
         <Monogram/>
         {profile?.image && <img src={profile.image} fetchPriority="high" alt={profile.fullName || site.brand}/>}
         <KeyFlow/>
-      </div>
+      </div>}
       <div className="leadCopy">
         <div className="caption">{site.role}</div>
         <h1>{site.title.map(line => <span key={line}>{line} </span>)}</h1>
@@ -72,12 +74,14 @@ function Overview({hash,estimate}:{hash:string;estimate:string}){
         </div>
       </div>
     </section>}
-    {visible("technical_stack") && <ToolStrip/>}
-    {visible("featured_projects") && <section id="work" tabIndex={-1} className="chapter selected">
-      <div className="row"><h2>{site.sections.featured_projects}</h2>
-        {visible("project_library") && <a className="inline" href="#project_library">All projects ↗</a>}</div>
-      <ProjectShowcase overview/>
-    </section>}
+    {(visible("technical_stack") || visible("featured_projects")) && <div className="workCover">
+      {visible("technical_stack") && <ToolStrip/>}
+      {visible("featured_projects") && <section id="work" tabIndex={-1} className="chapter selected">
+        <div className="row"><h2>{site.sections.featured_projects}</h2>
+          {visible("project_library") && <a className="inline" href="#project_library">All projects ↗</a>}</div>
+        <ProjectShowcase overview/>
+      </section>}
+    </div>}
     {caseOpen && <CaseDetails slug={hash.slice(10)}/> }
     <Topics section="services"/>
     {visible("automation_lab") && demo && <section id="lab" tabIndex={-1} className="chapter">

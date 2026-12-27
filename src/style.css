@@ -1278,6 +1278,17 @@ body { margin:0; background:var(--bg); }
 .availability {font-size:13px}
 .availability:before {content:"";display:inline-block;background:var(--accent);width:7px;height:7px;border-radius:50%;margin-right:8px}
 .lead {display:grid;grid-template-columns:54% 46%;align-items:center;min-height:calc(100dvh - var(--bar-height))}
+.heroReel {width:min(96%, 100svh - var(--bar-height) - 64px);justify-self:center;margin-block:20px;min-width:min(100%,380px)}
+.heroReel :is(video,img) {display:block;width:100%;aspect-ratio:1;border-radius:12px;background:#101010}
+.heroReel button {
+ display:flex;align-items:center;gap:10px;margin:0 auto;padding:0 12px;background:none;border:0;
+ color:var(--text);font:600 14px var(--sans)
+}
+.heroReel button span {color:var(--muted);font:12px var(--mono)}
+.heroReel button svg {color:var(--accent);transition:transform .2s}
+.heroReel button:hover {color:var(--accent)}
+.heroReel button:hover svg {transform:scale(1.16)}
+.heroReel button:active svg {transform:scale(.95)}
 .leadPortrait {position:relative;align-self:stretch;margin-left:max(-5vw,-84px);isolation:isolate}
 .leadPortrait>svg:first-child {position:absolute;top:7%;left:4%;width:93%;height:auto;opacity:.09}
 .leadPortrait img {
@@ -1347,4 +1358,82 @@ body { margin:0; background:var(--bg); }
  .osRoot {--bar-height:100px}
  .osBar {padding-block:6px;row-gap:0}
  .topNav a {padding-block:7px}
+}
+@media(max-width:740px), (max-width:900px) and (orientation:portrait){
+ .lead:has(.heroReel) {display:flex;flex-direction:column;justify-content:center;padding-block:12px 24px}
+ .heroReel {width:min(100%,clamp(264px,39svh,480px));min-width:0;margin:0}
+ .heroReel + .leadCopy {padding:10px 0 0;width:min(100%,540px)}
+ .heroReel + .leadCopy h1 {font-size:clamp(44px,min(14vw,6.7svh),74px);margin:12px 0 14px}
+ .heroReel + .leadCopy .leadActions {margin-top:16px}
+}
+
+/* Keep the chapter anchors in normal flow while their contents recede. */
+@media (prefers-reduced-motion:no-preference) {
+ @supports (animation-timeline:view()) and (animation-range:exit) {
+  #hero {
+    --crest:clamp(62px,9vw,118px);
+    margin-inline:calc(50% - 50vw);
+    padding-inline:calc(50vw - 50%);
+    overflow:clip;
+  }
+  #hero > * {
+    position:relative;
+    isolation:isolate;
+    view-timeline:--chapter block;
+    view-timeline-inset:var(--bar-height) 0;
+  }
+  #hero > :not(:first-child,#case) {
+    padding-top:calc(var(--crest) + 20px);
+    border-top:0;
+  }
+  #hero > .chapter:not(:last-child) {
+    min-height:calc(100svh - var(--bar-height));
+    align-content:center;
+  }
+  .workCover .toolLogos {border-top:0;padding-top:0}
+  .workCover #work {border-top:0}
+  #about_me > .chapter:first-child {padding-top:0;border-top:0}
+  #hero > :nth-child(even) {--paper:var(--surface);--direction:-1}
+  #hero > :not(:first-child)::before {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    inset:-1px calc(50% - 50vw) 0;
+    background:var(--paper,var(--bg));
+    border-top:1px solid var(--line);
+    box-shadow:0 -18px 60px #0002;
+    pointer-events:none;
+  }
+  #hero > :not(:first-child,#case)::after {
+    content:"";
+    position:absolute;
+    pointer-events:none;
+    top:0;
+    left:50%;
+    width:140vw;
+    height:var(--crest);
+    background:var(--accent);
+    mask:url("./cover-signal.svg") center / 100% 100% no-repeat;
+    transform-origin:top;
+    translate:-50% 0;
+    scale:var(--direction,1) 1;
+    animation:coverSignal linear both;
+    animation-timeline:--chapter;
+    animation-range:entry;
+  }
+  #hero > :not(:last-child,#case):not(:has(:focus-visible)) > :not(#work,#tools),
+  .workCover:not(:last-child,:has(:focus-visible)) > #work > * {
+    animation:coverExit linear;
+    animation-timeline:--chapter;
+    animation-range:exit;
+  }
+  @keyframes coverExit {
+    to {transform:translateY(42svh) scale(.9);opacity:.25}
+  }
+  @keyframes coverSignal {
+    from {transform:translateX(-10%) scaleY(0);opacity:0}
+    45% {transform:scaleY(1);opacity:.86}
+    to {transform:translateX(10%) scaleY(.52);opacity:.48}
+  }
+ }
 }
