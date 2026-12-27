@@ -1,6 +1,6 @@
 {
-  "title": "Booking appointments without the back-and-forth",
-  "summary": "Uses an AI agent to collect booking details, check availability, and help schedule appointments.",
+  "title": "An AI agent for booking appointments",
+  "summary": "I built an AI agent in n8n that collects booking details, checks availability and helps schedule the appointment.",
   "category": "Scheduling",
   "publication": "sample",
   "status": "Unverified draft",
@@ -13,6 +13,7 @@
   "integrations": [],
   "cover": {
     "src": "/previews/booking.svg",
-    "alt": "Illustrated calendar with a new time for a booking"
+    "alt": "Illustrated calendar with a new time for a booking",
+    "label": "Illustration"
   }
 }
