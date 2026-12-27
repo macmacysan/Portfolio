@@ -7,8 +7,8 @@
   max-width:760px;
   justify-self:end;
   padding:clamp(20px,2.4vw,36px);
-  background:var(--panel);
-  border-radius:12px;
+  background:#191c1a;
+  border-radius:clamp(18px,2vw,28px);
   scroll-margin-top:16px;
 }
 .sessionTitle { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }

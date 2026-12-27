@@ -8,11 +8,12 @@ The portfolio behaves like a small, legible software product built by its subjec
 
 ## Visual language
 
-- Use a consistent near-black background with warm off-white text.
-- Electric leaf green is reserved for focus, active states, execution and primary actions. Fine green-gray dividers structure the interface.
+- Use one near-black background with warm off-white text for every section. Sections fade into each other; no rules, borders or alternating backgrounds between them.
+- Section titles use `Heading` in `src/HeroScene.tsx`: Geist, tight leading, two lines with the second stepped in, like the hero. Lines under them stay muted Nunito Sans.
+- Electric leaf green is reserved for focus, active states, execution and primary actions. Spacing and graphite tiles structure the interface.
 - Geist sets headlines. Nunito Sans carries the header, the hero identity line, actions and body copy. Monospace labels are limited to state, provenance and technical annotations. Serif italics are reserved for occasional emphasis, never interface labels.
 - Use compact top navigation and an open canvas. Place annotations beside the work they explain.
-- Give each homepage section its own layout: services as large rows led by a 3D key, process as one connected route, About as a portrait beside the biography and decisions, FAQ as two columns. Don’t return to a left heading with a numbered list on the right.
+- Give each homepage section its own layout, built from the hero’s parts (graphite shapes, 3D keys, a black-and-white portrait): project screens alternate sides on a tilted graphite slab with one key over the lower corner, services are large rows led by a key, process is one connected route of numbered keys, About is a portrait beside the biography and decisions, FAQ is two columns of graphite tiles, and the closing section repeats the hero scene without the portrait. Keys must not cover figures or labels in a screen.
 - In the discovery call calendar, everything you can choose is a keycap: available days, times, meeting apps and tasks. The chosen one is lime and pressed in; unavailable days are plain numbers. The details step shows the date on the lime 3D key, and confirmation uses the dark key with its tick.
 - No decorative waves between sections, grid texture, gradient wash, generic terminal, or disconnected diagram. Workflow visualizations must explain a request, a decision, a route, or an outcome.
 

@@ -7,7 +7,7 @@ import { AgentDemo } from "./Lab";
 
 import { moveWorkflow } from "./WorkflowIllustration";
 import { KeyFlow } from "./KeyFlow";
-import { EndingsToggle, HeroFigure, Key, useEndings } from "./HeroScene";
+import { EndingsToggle, Heading, HeroFigure, Key, useEndings } from "./HeroScene";
 
 const work = visible("featured_projects") || visible("project_library");
 const about = visible("about_me") || visible("principles") || visible("experience") || visible("education") || visible("resources") || visible("certifications");
@@ -22,7 +22,7 @@ const inquiry = simulations.find(d=>d.scenarios && d.publication==="published");
 function Topics({section}:{section:"risk"|"principles"|"experience"|"education"|"certifications"}){
   if(!visible(section)) return null;
   return <section className="chapter" id={section} tabIndex={-1}>
-    <h2>{site.sections[section]}</h2>
+    <Heading>{site.sections[section] ?? ""}</Heading>
     <div className="steps">
       {site.lists[section].map(({heading,text},i)=>
         <div key={i}><div>{heading && <h3>{heading}</h3>}<p>{text}</p></div></div>)}
@@ -32,7 +32,7 @@ function Topics({section}:{section:"risk"|"principles"|"experience"|"education"|
 function Services(){
   if(!visible("services")) return null;
   return <section className="chapter services" id="services" tabIndex={-1}>
-    <h2>{site.sections.services}</h2>
+    <Heading>{site.sections.services}</Heading>
     <ul>{site.lists.services.map(({heading="",text},i)=><li key={i}>
       <Key cap={(["white","dark","lime"] as const)[i%3]} icon={heading}/>
       <h3>{heading}</h3><p>{text}</p>
@@ -42,9 +42,9 @@ function Services(){
 function Process(){
   if(!visible("methodology")) return null;
   return <section className="chapter process" id="methodology" tabIndex={-1}>
-    <h2>{site.sections.methodology}</h2>
+    <Heading>{site.sections.methodology}</Heading>
     <ol>{site.lists.methodology.map(({heading,text},i)=><li key={i} style={{"--step":i} as CSSProperties}>
-      <span className="stop" aria-hidden="true">{i+1}</span><h3>{heading}</h3><p>{text}</p>
+      <Key className="stop" cap={i===site.lists.methodology.length-1 ? "lime" : "white"} text={String(i+1)}/><h3>{heading}</h3><p>{text}</p>
     </li>)}</ol>
   </section>
 }
@@ -52,7 +52,7 @@ function Faq(){
   if(!visible("faq")) return null;
   const items = site.lists.faq, half = Math.ceil(items.length/2);
   return <section className="chapter faq" id="faq" tabIndex={-1}>
-    <h2>{site.sections.faq}</h2>
+    <Heading>{site.sections.faq}</Heading>
     <div className="topics">{[items.slice(0,half),items.slice(half)].map((column,c)=><div key={c}>
       {column.map(({heading,text},i)=><details key={i}><summary>{heading}</summary><p>{text}</p></details>)}
     </div>)}</div>
@@ -62,7 +62,7 @@ function About(){
   return <section className="chapter aboutMe">
     {profile?.image && <img src={profile.image} loading="lazy" width="1086" height="1086" alt={"Portrait of "+(profile.fullName || site.brand)}/>}
     <div>
-      <h2>A little about me</h2>
+      <Heading>A little about me</Heading>
       <ProfessionalProfile/>
       {visible("principles") && <div className="decisions" id="principles" tabIndex={-1}>
         <h3>{site.sections.principles}</h3>
@@ -71,10 +71,14 @@ function About(){
     </div>
   </section>
 }
+const bookable = live || preview;
 function Invitation(){
   return <div className="invitation">
-    <h2>{site.sections.contact}</h2><p>{site.contact}</p>
-    {profile?.email && <a className="inline" href={"mailto:"+profile.email}>{profile.email} ↗</a>}
+    <Heading>{site.sections.contact}</Heading><p>{site.contact}</p>
+    {profile?.email && (bookable ? <a className="inline" href={"mailto:"+profile.email}>{profile.email} ↗</a> : <div className="leadActions">
+      <a href={"mailto:"+profile.email}>Email me to arrange a call ↗</a>
+      <a href={"mailto:"+profile.email}>{profile.email}</a>
+    </div>)}
   </div>
 }
 function CaseDetails({slug,library=false}:{slug:string;library?:boolean}){
@@ -131,7 +135,7 @@ function Overview({hash,estimate}:{hash:string;estimate:string}){
     {(visible("technical_stack") || visible("featured_projects")) && <div className="workCover">
       {visible("technical_stack") && <ToolStrip/>}
       {visible("featured_projects") && <section id="work" tabIndex={-1} className="chapter selected">
-        <div className="row"><h2>{site.sections.featured_projects}</h2>
+        <div className="row"><Heading>{site.sections.featured_projects}</Heading>
           {visible("project_library") && <a className="inline" href="#project_library">All projects ↗</a>}</div>
         <ProjectShowcase overview/>
       </section>}
@@ -156,11 +160,12 @@ function Overview({hash,estimate}:{hash:string;estimate:string}){
       {visible("resources") && site.lists.resources.map(r=><a key={r.file} href={r.file} download>{r.label} ↓</a>)}
     </div>}
     <Faq/>
-    {visible("contact") && <section id="contact" className="chapter" tabIndex={-1}>
-      <div><Invitation/>
-        {!live && !preview && profile?.email && <p>Email me to arrange a call. Online booking is currently unavailable.</p>}
-      </div>
-      {(live || preview) && <Scheduler estimate={estimate}/>}
+    {visible("contact") && <section id="contact" className={bookable ? "chapter" : "chapter closing"} tabIndex={-1}>
+      <div><Invitation/></div>
+      {bookable ? <Scheduler estimate={estimate}/> : <div className="closingFigure" aria-hidden="true">
+        <img src="/images/hero/key-slab.webp" width="1000" height="1044" loading="lazy" alt=""/>
+        <Key cap="lime" icon="mail"/><Key cap="white" icon="the bookings"/><Key cap="dark" icon="done"/>
+      </div>}
     </section>}
   </>
 }
@@ -223,7 +228,7 @@ export function PersonalOS({hash,estimate}:{hash:string;estimate:string}){
     <div className="osFrame">
       <main id="main" className="osMain" tabIndex={-1}>
         {library ? <section id="project_library" tabIndex={-1} className="page">
-          <h1>All projects</h1>
+          <Heading as="h1">All projects</Heading>
           <ProjectShowcase/>
           {target==="case" && <CaseDetails library slug={hash.slice("#project_library/".length)}/>}
         </section> : <div id="hero" tabIndex={-1}><Overview hash={hash} estimate={estimate}/></div>}
