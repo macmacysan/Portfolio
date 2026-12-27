@@ -12,10 +12,17 @@
     animation-range:exit;
   }
 
-  /* Hero: headline words slide apart and the row of keys lifts off the panel. */
-  .scene h1 > span {animation:lineDrift linear;animation-timeline:--chapter;animation-range:exit;--drift:-5vw}
-  .scene h1 > span:nth-child(even) {--drift:5vw}
-  .heroCaps {animation:keyLift linear;animation-timeline:--chapter;animation-range:exit}
+  /* Hero: headline lines slide apart, the slab turns and the keys lift away. */
+  .scene h1 > span {animation:lineDrift linear;animation-timeline:--chapter;animation-range:exit;--drift:-7vw}
+  .scene h1 > span:nth-child(even) {--drift:7vw}
+  .heroSlab {animation:slabTurn linear;animation-timeline:--chapter;animation-range:exit}
+  .heroFigure .white {animation:keyLift linear;animation-timeline:--chapter;animation-range:exit;--lift:35% -150%;--spin:46deg}
+  .heroFigure .dark {
+    animation:pressKey .62s cubic-bezier(.22,1,.36,1) .5s, keyLift linear;
+    animation-timeline:auto, --chapter;
+    animation-range:normal, exit;
+    --lift:-90% -110%;--spin:-54deg;
+  }
 
   /* Arriving: headings rise. They also leave with their chapter, so both timelines share the element. */
   #hero .chapter > h2, #work > .row, #lab > * {
@@ -92,7 +99,8 @@
 
 @keyframes coverExit {to {transform:translateY(42svh) scale(.9);opacity:.25}}
 @keyframes lineDrift {to {translate:var(--drift)}}
-@keyframes keyLift {to {translate:0 -120%}}
+@keyframes slabTurn {to {rotate:-16deg;scale:1.06}}
+@keyframes keyLift {to {translate:var(--lift);rotate:var(--spin)}}
 @keyframes rise {from {opacity:0;translate:0 var(--rise,56px)}}
 @keyframes slideIn {from {opacity:0;translate:var(--from)}}
 @keyframes openScreen {from {opacity:.2;clip-path:inset(22% 16% round 20px)} to {opacity:1;clip-path:inset(0 round 8px)}}

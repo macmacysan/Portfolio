@@ -7,7 +7,7 @@ import { AgentDemo } from "./Lab";
 
 import { moveWorkflow } from "./WorkflowIllustration";
 import { KeyFlow } from "./KeyFlow";
-import { Arrow, EndingsToggle, HeroFigure, Key, useEndings } from "./HeroScene";
+import { EndingsToggle, HeroFigure, Key, useEndings } from "./HeroScene";
 
 const work = visible("featured_projects") || visible("project_library");
 const about = visible("about_me") || visible("principles") || visible("experience") || visible("education") || visible("resources") || visible("certifications");
@@ -100,27 +100,23 @@ const headline = site.titleEndings.length
 function Lead(){
   const {hero, index: ending, playing, toggle} = useEndings(site.titleEndings.length);
   const scene = profile?.image === "/images/mark-joseph-verdadero.jpg";
-  const toggleButton = site.titleEndings.length > 1 && <EndingsToggle playing={playing} onClick={toggle}/>;
   return <section ref={hero} className={scene ? "lead scene" : "lead"} onPointerMove={scene ? undefined : moveWorkflow} onPointerLeave={scene ? undefined : moveWorkflow}>
       <div className="leadCopy">
         <div className="leadIdentity"><strong>{displayName}</strong> {site.role}</div>
         <h1 aria-label={headline}>
           {site.title.map(line => <span key={line}>{line} </span>)}
           {headline && <span className="leadEnding" aria-hidden="true">
-            {site.titleEndings.map((text, i) => <span key={text} className={i === ending ? "active" : undefined}>{text}.</span>)}
+            {site.titleEndings.map((text, i) => <span key={text} className={i === ending ? "active" : undefined}>{text}.{scene && <Key cap="lime" icon={text}/>}</span>)}
           </span>}
         </h1>
         {site.intro && <p>{site.intro}</p>}
         <div className="leadActions">
-          {visible("contact") && <a href="#contact">Let’s talk <Arrow/></a>}
-          {work && <a href={workLink}>Explore my work <Arrow down/></a>}
+          {visible("contact") && <a href="#contact">Let’s talk ↗</a>}
+          {work && <a href={workLink}>Explore my work ↓</a>}
         </div>
-        {scene && (profile?.tagline || profile?.location) && <ul className="leadFacts">
-          {[profile.tagline, profile.location].filter(Boolean).map(fact => <li key={fact}>{fact}</li>)}
-        </ul>}
       </div>
-      {!scene && toggleButton}
-      {scene ? <HeroFigure name={site.brand} index={ending} task={site.titleEndings[ending]}>{toggleButton}</HeroFigure> : <div className="leadPortrait">
+      {site.titleEndings.length > 1 && <EndingsToggle playing={playing} onClick={toggle}/>}
+      {scene ? <HeroFigure name={site.brand} index={ending}/> : <div className="leadPortrait">
         <Monogram/>
         {profile?.image && <img src={profile.image} fetchPriority="high" alt={profile.fullName || site.brand}/>}
         <KeyFlow/>
