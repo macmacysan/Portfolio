@@ -1328,7 +1328,7 @@ body { margin:0; background:var(--bg); }
 .scene .leadCopy {position:relative;z-index:1;padding-block:clamp(20px,4svh,48px);pointer-events:none}
 .scene .leadCopy a {pointer-events:auto}
 .scene .leadIdentity {font-size:clamp(16px,1.3vw,21px)}
-.scene h1 {font-size:var(--type);line-height:.98;letter-spacing:-.04em;font-weight:700;margin:clamp(20px,3.4svh,36px) 0;width:max-content}
+.scene h1 {font-size:var(--type);line-height:.87;letter-spacing:-.04em;font-weight:700;margin:clamp(20px,3.4svh,36px) 0;width:max-content}
 .lead.scene h1 > span:last-child {color:inherit}
 .scene h1 > span:nth-child(2) {margin-left:1.05em}
 .scene .leadEnding > span {white-space:nowrap}
