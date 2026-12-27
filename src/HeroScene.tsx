@@ -67,8 +67,8 @@ export function HeroFigure({ name, index }: { name: string; index: number }) {
   </div>;
 }
 
-export function EndingsToggle({ playing, onClick }: { playing: boolean; onClick: () => void }) {
-  return <button className="heroToggle" type="button" aria-label={(playing ? "Pause" : "Play") + " rotating headline"} onClick={onClick}>
+export function PauseToggle({ playing, label, onClick }: { playing: boolean; label: string; onClick: () => void }) {
+  return <button className="pauseToggle" type="button" aria-label={(playing ? "Pause " : "Play ") + label} onClick={onClick}>
     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
       <path fill="currentColor" d={playing ? "M3 2h3v12H3zM10 2h3v12h-3z" : "M4 2v12l10-6z"}/>
     </svg>

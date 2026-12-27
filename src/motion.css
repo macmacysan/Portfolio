@@ -43,7 +43,6 @@
     animation-range:entry 0% entry 150px;
     --rise:32px;
   }
-  .toolLogos li {animation:rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 100%;--rise:24px}
   .socialLinks a {animation:rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 100%;--rise:14px}
 
   /* Projects: each screen opens like a window while its picture settles. */

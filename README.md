@@ -51,7 +51,7 @@ Add `cover.label` to print a short note on the image, such as `"label": "Sample 
 
 For a public, silent preview, put a short 16:9 MP4 in public/previews and add `"previewVideo": "/previews/booking.mp4"` beside the cover object. This optional field is separate from the full case study video links. The poster remains until playback starts. Mouse hover and keyboard focus start the clip, Escape stops it, and Play works on touch and with reduced motion. Keep essential information in the text and alt description. Never put private recordings or unredacted client data in public, even for drafts.
 
-Set `highlight` to true on published skills for the static logo row below the hero. Use a root-relative `icon` path or omit it to display the name.
+Set `highlight` to true on published skills to place them first in the scrolling tools row below the hero. Use a root-relative `icon` path or omit it to display the name. The apps after them come from `src/integrations.json`; list only apps with an official n8n node.
 
 ## Projects and tools
 

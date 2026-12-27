@@ -7,7 +7,7 @@ import { AgentDemo } from "./Lab";
 
 import { moveWorkflow } from "./WorkflowIllustration";
 import { KeyFlow } from "./KeyFlow";
-import { EndingsToggle, Heading, HeroFigure, Key, useEndings } from "./HeroScene";
+import { Heading, HeroFigure, Key, PauseToggle, useEndings } from "./HeroScene";
 
 const work = visible("featured_projects") || visible("project_library");
 const about = visible("about_me") || visible("principles") || visible("experience") || visible("education") || visible("resources") || visible("certifications");
@@ -118,7 +118,7 @@ function Lead(){
           {work && <a href={workLink}>Explore my work ↓</a>}
         </div>
       </div>
-      {site.titleEndings.length > 1 && <EndingsToggle playing={playing} onClick={toggle}/>}
+      {site.titleEndings.length > 1 && <PauseToggle label="rotating headline" playing={playing} onClick={toggle}/>}
       {scene ? <HeroFigure name={site.brand} index={ending}/> : <div className="leadPortrait">
         <Monogram/>
         {profile?.image && <img src={profile.image} fetchPriority="high" alt={profile.fullName || site.brand}/>}
