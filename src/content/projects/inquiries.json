@@ -1,6 +1,6 @@
 {
-  "title": "Sorting sales inquiries for follow-up",
-  "summary": "Checks lead details against rules and routes suitable leads for follow-up.",
+  "title": "Screening sales leads for follow-up",
+  "summary": "I built a Zapier workflow that checks each lead against set rules and routes suitable ones for follow-up.",
   "category": "Sales",
   "publication": "sample",
   "status": "Unverified draft",
@@ -12,6 +12,7 @@
   "integrations": [],
   "cover": {
     "src": "/previews/flow.svg",
-    "alt": "Illustrated workflow connecting three steps"
+    "alt": "Illustrated workflow connecting three steps",
+    "label": "Illustration"
   }
 }

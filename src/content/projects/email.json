@@ -1,6 +1,6 @@
 {
-  "title": "Finding important emails faster",
-  "summary": "Sorts Gmail messages and sends relevant emails to other workflows.",
+  "title": "Sorting a busy Gmail inbox",
+  "summary": "I built a Make workflow that sorts incoming Gmail messages and passes the relevant ones to other workflows.",
   "category": "Email",
   "publication": "sample",
   "status": "Unverified draft",
@@ -13,6 +13,7 @@
   "integrations": [],
   "cover": {
     "src": "/previews/email.svg",
-    "alt": "Illustrated inbox sorting messages by task"
+    "alt": "Illustrated inbox sorting messages by task",
+    "label": "Illustration"
   }
 }
