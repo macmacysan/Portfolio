@@ -4,10 +4,33 @@ The default browser demo creates fictional weekday slots in the visitor’s time
 
 ## Connect
 
-1. In n8n, create a POST Webhook with Header Auth. Set the header name to X-Booking-Key and use a new secret. Set response mode to Respond to Webhook. Activate the production workflow.
-2. Reverse proxy its production path, for example /webhook/portfolio-booking, under the same HTTPS origin as the portfolio. Route only that path to n8n. Keep its editor private. The proxy must pass X-Booking-Key through and the webhook must reject requests without valid authentication. A local n8n instance needs a reachable server-side connection.
-3. Deploy functions/api/booking.js as a Pages Function or serve an equivalent POST /api/booking. Configure server-only BOOKING_ENABLED=true, N8N_BOOKING_PATH=/webhook/portfolio-booking and N8N_BOOKING_SECRET matching Header Auth. Rate limit requests at the edge. Keep calendar tokens in n8n. Never put secrets in VITE variables.
-4. Set VITE_BOOKING_ENABLED=true at build time and rebuild only after the server is ready. Vite by itself does not run Pages Functions. Unset this flag and rebuild to return to the simulation.
+The live site is markverdadero.pages.dev on Cloudflare Pages, which runs functions/api/booking.js at /api/booking. Copies on Vercel or GitHub Pages do not run it. Leave booking off there.
+
+1. In n8n, create a POST Webhook with the path portfolio-booking and Header Auth. Set the header name to X-Booking-Key and use a new long random secret. Set the response mode to use a Respond to Webhook node. Build the [workflow](#workflow) and publish it. n8n must be reachable from the internet over HTTPS.
+2. In Cloudflare, open Workers & Pages, the markverdadero project, then Settings > Variables and Secrets. Add these for Production:
+
+   | Name | Value |
+   | --- | --- |
+   | BOOKING_ENABLED | true |
+   | N8N_BOOKING_URL | The webhook's production URL, for example https://your-n8n-address/webhook/portfolio-booking. The /webhook-test/ address is rejected. |
+   | N8N_BOOKING_SECRET | The Header Auth value from step 1. Select Encrypt. |
+
+3. Redeploy so the function receives the settings, then test it against a private calendar.
+4. Add VITE_BOOKING_ENABLED=true in the same place and redeploy. This shows the calendar and changes the Contact button to Book a call. It is public and read at build time, so never put a secret in a VITE variable. To turn booking off, remove it and redeploy.
+
+Visitors only ever call /api/booking on the portfolio's own origin. The n8n address and secret stay on the server. Keep calendar tokens in n8n.
+
+Cloudflare's rate limiting rules need a custom domain on your Cloudflare account and cannot be added to a pages.dev address. Until you have one, limit requests in n8n or its own proxy.
+
+If n8n is already proxied under the portfolio's own domain, leave N8N_BOOKING_URL unset and use N8N_BOOKING_PATH=/webhook/portfolio-booking instead. The proxy must pass X-Booking-Key through.
+
+## Test locally
+
+Build with VITE_BOOKING_ENABLED=true, then serve `dist` with Cloudflare's local server and a stand-in for n8n. Plain http is accepted for localhost only.
+
+    npx wrangler pages dev dist -b BOOKING_ENABLED=true -b N8N_BOOKING_URL=http://localhost:5678/webhook/portfolio-booking -b N8N_BOOKING_SECRET=stand-in
+
+`npm run dev` does not run Pages Functions.
 
 ## Workflow
 

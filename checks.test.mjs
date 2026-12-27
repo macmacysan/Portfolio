@@ -168,8 +168,22 @@ test("booking requires opt-in, filters slots, rejects conflicts and checks confi
   assert.equal((await run(booking,mock)).status,502);
   assert.equal((await run(booking,async()=>new Response(null,{status:409}))).status,409);
   assert.deepEqual(await (await run(booking,async()=>Response.json({confirmed:true}))).json(),{confirmed:true});
+  assert.equal((await run(booking,async()=>new Response(null,{status:302,headers:{location:"/"}}))).status,502);
   env.N8N_BOOKING_PATH="//external.example";
   assert.equal((await run(list,mock)).status,503);
+  env.N8N_BOOKING_URL="https://n8n.example/webhook/portfolio";
+  const direct=await run(list,async(url,options)=>{
+    assert.equal(url,env.N8N_BOOKING_URL);
+    assert.equal(options.headers["X-Booking-Key"],"test");
+    assert.equal(options.redirect,"manual");
+    return Response.json({slots:[start]});
+  });
+  assert.deepEqual(await direct.json(),{slots:[start]});
+  for (const url of ["http://n8n.example/webhook/portfolio","https://n8n.example/webhook-test/portfolio",
+    "https://user:pass@n8n.example/webhook/portfolio","n8n.example"]) {
+    env.N8N_BOOKING_URL=url;
+    assert.equal((await run(list,mock)).status,503);
+  }
 });
 
 test("inquiry walkthroughs include distinct outcomes and a required engineering note", () => {
