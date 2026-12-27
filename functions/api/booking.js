@@ -23,11 +23,21 @@ const input = z.discriminatedUnion("action", [
 const reply = (body,status=200) => Response.json(body,{status,headers:{"Cache-Control":"no-store"}});
 const fail = status => reply({ok:false},status);
 
-// The public Pages Function and authenticated n8n reverse proxy share an origin.
+// Visitors only call /api/booking. N8N_BOOKING_URL is a full server-side address;
+// N8N_BOOKING_PATH is for n8n proxied under the portfolio's own origin.
+function webhookUrl(env,origin) {
+  const path = /^\/webhook\/[a-zA-Z0-9_-]+$/;
+  if (!env.N8N_BOOKING_URL) return path.test(env.N8N_BOOKING_PATH) ? origin+env.N8N_BOOKING_PATH : null;
+  if (!URL.canParse(env.N8N_BOOKING_URL)) return null;
+  const url = new URL(env.N8N_BOOKING_URL);
+  const secure = url.protocol==="https:" || (url.protocol==="http:" && url.hostname==="localhost");
+  return secure && path.test(url.pathname) && !url.username && !url.password && !url.search && !url.hash ? url.href : null;
+}
+
 export async function onRequestPost({request,env},send=fetch) {
-  if (env.BOOKING_ENABLED !== "true" || !env.N8N_BOOKING_SECRET ||
-      !/^\/webhook\/[a-zA-Z0-9_-]+$/.test(env.N8N_BOOKING_PATH)) return fail(503);
   const origin = new URL(request.url).origin;
+  const webhook = webhookUrl(env,origin);
+  if (env.BOOKING_ENABLED !== "true" || !env.N8N_BOOKING_SECRET || !webhook) return fail(503);
   if (request.headers.get("origin") !== origin) return fail(403);
   if (request.headers.get("content-type")?.split(";")[0] !== "application/json") return fail(415);
   const length = Number(request.headers.get("content-length"));
@@ -42,8 +52,9 @@ export async function onRequestPost({request,env},send=fetch) {
     ? {...payload,from:new Date(now).toISOString(),to:new Date(end).toISOString()}
     : payload;
   try {
-    const response = await send(origin + env.N8N_BOOKING_PATH,{
-      method:"POST",redirect:"error",signal:AbortSignal.timeout(12000),
+    // Cloudflare rejects redirect:"error". With "manual", a redirect fails the ok check below.
+    const response = await send(webhook,{
+      method:"POST",redirect:"manual",signal:AbortSignal.timeout(12000),
       headers:{"Content-Type":"application/json","X-Booking-Key":env.N8N_BOOKING_SECRET},
       body:JSON.stringify({...body,durationMinutes:30})
     });
